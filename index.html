@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>My Feed Off Line — Seu Conteúdo. Suas Escolhas.</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg-deep: #090d0c;
+      --bg-surface: #111917;
+      --bg-card: rgba(17, 25, 23, 0.9);
+      --emerald: #35d39a;
+      --emerald-dim: rgba(53, 211, 154, 0.16);
+      --gold: #e8bd67;
+      --gold-dim: rgba(232, 189, 103, 0.18);
+      --text-main: #f2f5f4;
+      --text-muted: #93a39e;
+      --border-subtle: rgba(232, 189, 103, 0.22);
+      --danger: #ff6b6b;
+      --slide-gap: 4px;
+      --card-edge-x: 4px;
+      --card-edge-y: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TELA 01: SPLASH SCREEN */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #13241f 0%, var(--bg-deep) 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .crown-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #162621, #0b110f);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 28px rgba(232, 189, 103, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 38px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO */
+    #auth-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-deep);
+      z-index: 500;
+      overflow-y: auto;
+      padding: 28px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #auth-screen.hidden {
+      display: none;
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-surface);
+      border-radius: 12px;
+      padding: 4px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--emerald);
+      color: #06140f;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--emerald);
+    }
+
+    textarea.form-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--emerald), #24b47e);
+      color: #05130e;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 6px 20px rgba(53, 211, 154, 0.25);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold), #cfa046);
+      color: #140f03;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 20px 0 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .providers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-provider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-provider:hover {
+      border-color: var(--gold);
+      background: #16211e;
+    }
+
+    .lgpd-note {
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* TELA 04: FEED IMERSIVO COM GAP MÍNIMO E CARDS RENTES ÀS BORDAS */
+    #app-shell {
+      display: none;
+      flex-direction: column;
+      height: 100dvh;
+      position: relative;
+    }
+
+    #app-shell.active {
+      display: flex;
+    }
+
+    .top-bar-header {
+      position: absolute;
+      top: var(--card-edge-y);
+      left: var(--card-edge-x);
+      right: var(--card-edge-x);
+      z-index: 30;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .top-bar-header.zen-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .header-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(53, 211, 154, 0.7);
+    }
+
+    .btn-user-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feed-viewport {
+      flex: 1;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      gap: var(--slide-gap);
+      padding-bottom: 60px;
+    }
+
+    .feed-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .video-slide {
+      min-height: calc(100dvh - 60px);
+      height: calc(100dvh - 60px);
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-media-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    .video-slide video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .empty-feed {
+      min-height: calc(100dvh - 60px);
+      height: calc(100dvh - 60px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 12px;
+      background: var(--bg-deep);
+    }
+
+    .slide-card-top {
+      position: absolute;
+      top: calc(var(--card-edge-y) + 42px);
+      left: var(--card-edge-x);
+      right: var(--card-edge-x);
+      z-index: 20;
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 10px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .slide-card-bottom {
+      position: absolute;
+      bottom: var(--card-edge-y);
+      left: var(--card-edge-x);
+      right: var(--card-edge-x);
+      z-index: 20;
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 10px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .video-slide.cards-hidden .slide-card-top,
+    .video-slide.cards-hidden .slide-card-bottom {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.99);
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .badge-profile {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .badge-cat {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(53, 211, 154, 0.45);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .video-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .video-note {
+      font-size: 11px;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .chip-action {
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-action.gold {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .chip-action.edit {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+      margin-left: auto;
+    }
+
+    .chip-action.danger {
+      background: rgba(255, 107, 107, 0.14);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* BARRA DE NAVEGAÇÃO INFERIOR */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 35;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    /* TELAS INTERNAS */
+    .drawer-view {
+      position: fixed;
+      inset: 0 0 60px 0;
+      background: var(--bg-deep);
+      z-index: 25;
+      overflow-y: auto;
+      padding: 18px 14px 28px;
+      display: none;
+    }
+
+    .drawer-view.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-card.selected {
+      border-color: var(--emerald);
+      background: rgba(53, 211, 154, 0.08);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .warning-box {
+      background: rgba(232, 189, 103, 0.12);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 11px;
+    }
+
+    .warning-box ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      color: var(--text-main);
+    }
+
+    .comment-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      position: relative;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      color: #04130d;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- TELA 01: SPLASH SCREEN -->
+  <section id="splash-screen">
+    <div class="crown-badge">👑</div>
+    <div class="brand-title">MY FEED OFF LINE</div>
+    <div class="brand-sub">Conhecimento • Diversão • Evolução</div>
+  </section>
+
+  <!-- TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO -->
+  <section id="auth-screen">
+    <div class="auth-container">
+      <div class="auth-header">
+        <div class="crown-badge" style="margin: 0 auto 12px; width: 64px; height: 64px; font-size: 28px;">👑</div>
+        <div class="brand-title" style="font-size: 20px;">MY FEED OFF LINE</div>
+        <div class="brand-sub">Seu conteúdo. Suas escolhas.</div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab" id="tab-login" onclick="switchAuthTab('login')">Entrar</button>
+        <button class="auth-tab active" id="tab-register" onclick="switchAuthTab('register')">Criar Conta</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleLocalAuth(event)">
+        <div class="form-group" id="group-name">
+          <label for="input-name">Nome Completo</label>
+          <input type="text" id="input-name" class="form-control" placeholder="Ex: Joas Santos" />
+        </div>
+
+        <div class="form-group">
+          <label for="input-contact">E-mail ou Telefone</label>
+          <input type="text" id="input-contact" class="form-control" placeholder="seu@email.com ou (11) 99999-9999" required />
+        </div>
+
+        <div class="form-group">
+          <label for="input-pass">Senha de Acesso Local</label>
+          <input type="password" id="input-pass" class="form-control" placeholder="Mínimo 6 caracteres" required minlength="6" />
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-auth-submit">INICIAR ACESSO SOBERANO</button>
+      </form>
+
+      <div class="divider">Ou entre com provedor rápido</div>
+
+      <div class="providers-grid">
+        <button type="button" class="btn-provider" onclick="openProviderModal('Google')">🔵 Google</button>
+        <button type="button" class="btn-provider" onclick="openProviderModal('WhatsApp')">🟢 WhatsApp</button>
+        <button type="button" class="btn-provider" onclick="openProviderModal('Instagram')">🟣 Instagram</button>
+        <button type="button" class="btn-provider" onclick="openProviderModal('TikTok')">⚫ TikTok</button>
+      </div>
+
+      <p class="lgpd-note">
+        🔒 <strong>Privacidade Local (LGPD):</strong> Seus vídeos, perfis e categorias permanecem armazenados exclusivamente no banco local (IndexedDB) do seu dispositivo, sem rastreamento algorítmico.
+      </p>
+    </div>
+  </section>
+
+  <!-- TELA 03: MODAL OTP / PROVEDOR -->
+  <div id="provider-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="section-title" id="provider-title">Verificação de Segurança</div>
+      <p class="section-sub" id="provider-desc">Confirme o código de 6 dígitos ou valide sua sessão local.</p>
+      <div class="form-group">
+        <label for="otp-code">Código de Verificação (6 dígitos)</label>
+        <input type="text" id="otp-code" class="form-control" maxlength="6" placeholder="Ex: 482910" value="482910" />
+      </div>
+      <button type="button" class="btn-gold" onclick="confirmProviderLogin()">CONFIRMAR E ACESSAR</button>
+      <button type="button" class="btn-provider" style="width:100%;" onclick="closeProviderModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- SHELL PRINCIPAL DO APLICATIVO -->
+  <main id="app-shell">
+    <!-- CABEÇALHO SUPERIOR COMPACTO -->
+    <header class="top-bar-header" id="top-bar-header">
+      <div class="header-brand-mini">
+        <span class="live-dot"></span>
+        <span>MY FEED OFF LINE</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="chip-action gold" id="filter-chip-btn" onclick="clearCategoryFilter()" style="display:none;">
+          🌐 Todas
+        </button>
+        <button type="button" class="btn-user-pill" onclick="openUserMenu()">
+          <span>👤</span>
+          <span id="user-badge-header">Soberano</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TELA 04: FEED VERTICAL IMERSIVO -->
+    <section class="feed-viewport" id="feed-viewport"></section>
+
+    <!-- TELA 05: ACERVO DO PERFIL -->
+    <section id="view-acervo" class="drawer-view">
+      <div class="section-title">Acervo do Perfil <span id="acervo-profile-label" style="color:var(--emerald);"></span></div>
+      <div class="section-sub">Toque no vídeo para rodar no feed, editar ou remover do perfil.</div>
+      <button type="button" class="btn-primary" style="margin-bottom:14px;" onclick="navigateTo('upload')">
+        📂 Adicionar Vários Vídeos (Lote)
+      </button>
+      <div id="acervo-list"></div>
+    </section>
+
+    <!-- TELA 06: CATEGORIAS / DOMÍNIOS -->
+    <section id="view-categories" class="drawer-view">
+      <div class="section-title">Gerenciar Domínios</div>
+      <div class="section-sub">Crie, renomeie, exclua ou filtre categorias do seu acervo.</div>
+
+      <div class="item-card">
+        <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVA CATEGORIA</label>
+        <input type="text" id="new-cat-name" class="form-control" placeholder="Nome (Ex: Direito Constitucional)" />
+        <input type="text" id="new-cat-desc" class="form-control" placeholder="Descrição curta (Ex: Leis Fundamentais)" />
+        <button type="button" class="btn-primary" onclick="createCategory()">+ Criar Categoria</button>
+      </div>
+
+      <div class="item-card selected" style="cursor:pointer; flex-direction:row; align-items:center;" onclick="selectCategoryFilter('ALL')">
+        <div>
+          <strong style="color:var(--emerald);">🌐 Todas as Categorias</strong>
+          <div style="font-size:11px; color:var(--text-muted);">Exibir todos os vídeos do perfil ativo</div>
+        </div>
+      </div>
+
+      <div id="categories-list"></div>
+    </section>
+
+    <!-- TELA 07: ADICIONAR VÍDEOS EM LOTE -->
+    <section id="view-upload" class="drawer-view">
+      <div class="section-title">Adicionar Lote de Vídeos</div>
+      <div class="section-sub">Selecione múltiplos vídeos e configure categoria, duplicados e nota geral.</div>
+
+      <div class="item-card">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="batch-files">1. Selecionar Arquivos de Vídeo</label>
+          <input type="file" id="batch-files" class="form-control" accept="video/*" multiple onchange="handleBatchFilesChange()" />
+        </div>
+
+        <p id="batch-file-summary" style="font-size:12px; color:var(--emerald); font-weight:700;"></p>
+
+        <div id="duplicate-warning-box" class="warning-box" style="display:none;">
+          <strong>⚠️ Vídeo(s) já existente(s) neste perfil:</strong>
+          <ul id="duplicate-file-list"></ul>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="batch-category">2. Categoria / Domínio de Destino</label>
+          <select id="batch-category" class="form-control"></select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="batch-note">3. Nota / Descrição Geral do Lote</label>
+          <textarea id="batch-note" class="form-control" placeholder="Ex: Pack de aulas para revisão offline..."></textarea>
+        </div>
+
+        <button type="button" id="btn-confirm-batch" class="btn-primary" onclick="processBatchUpload()">CONFIRMAR E GRAVAR LOTE</button>
+      </div>
+    </section>
+
+    <!-- TELA 08: PERFIS SOBERANOS -->
+    <section id="view-profiles" class="drawer-view">
+      <div class="section-title">Perfis Soberanos</div>
+      <div class="section-sub">Crie, alterne, renomeie ou remova perfis independentes.</div>
+
+      <div class="item-card">
+        <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVO PERFIL</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="new-profile-input" class="form-control" placeholder="Ex: Inglês, Direito, Lazer..." />
+          <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 16px;" onclick="createProfile()">+ Criar</button>
+        </div>
+      </div>
+
+      <div id="profiles-list"></div>
+    </section>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav class="nav-bar">
+      <button type="button" class="nav-item active" id="nav-feed" onclick="navigateTo('feed')">⌂<span>Feed</span></button>
+      <button type="button" class="nav-item" id="nav-acervo" onclick="navigateTo('acervo')">🔍<span>Acervo</span></button>
+      <button type="button" class="nav-item" id="nav-categories" onclick="navigateTo('categories')">+<span>Categorias</span></button>
+      <button type="button" class="nav-item" id="nav-profiles" onclick="navigateTo('profiles')">👤<span>Perfis</span></button>
+    </nav>
+  </main>
+
+  <!-- MODAL DE NOTAS DE IMPACTO (MÚLTIPLAS POR VÍDEO) -->
+  <div id="comments-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">💬 NOTAS DE IMPACTO</strong>
+        <button type="button" class="chip-action danger" onclick="closeCommentsModal()">✕</button>
+      </div>
+      <input type="hidden" id="current-comment-video-id" />
+      <div id="comments-list-container" style="display:flex; flex-direction:column; gap:8px; max-height:42dvh; overflow-y:auto;"></div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="new-comment-input" class="form-control" placeholder="Digite uma frase ou ideia marcante..." />
+        <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 14px;" onclick="addCommentSubmit()">Anotar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE VÍDEO -->
+  <div id="edit-video-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">✏️ GERENCIAR VÍDEO</strong>
+        <button type="button" class="chip-action danger" onclick="closeEditVideoModal()">✕</button>
+      </div>
+      <input type="hidden" id="edit-video-id" />
+      <div class="form-group" style="margin-bottom:4px;">
+        <label for="edit-video-title">Título do Vídeo</label>
+        <input type="text" id="edit-video-title" class="form-control" />
+      </div>
+      <div class="form-group" style="margin-bottom:4px;">
+        <label for="edit-video-category">Categoria</label>
+        <select id="edit-video-category" class="form-control"></select>
+      </div>
+      <div class="form-group" style="margin-bottom:4px;">
+        <label for="edit-video-desc">Descrição / Nota Geral</label>
+        <textarea id="edit-video-desc" class="form-control"></textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-primary" style="margin-top:0;" onclick="confirmVideoEdit()">Salvar</button>
+        <button type="button" class="chip-action danger" onclick="confirmVideoDeleteFromModal()">🗑 Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DO USUÁRIO -->
+  <div id="user-menu-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">👤 CONTA DO USUÁRIO</strong>
+        <button type="button" class="chip-action danger" onclick="closeUserMenu()">✕</button>
+      </div>
+      <div class="item-card" style="margin-bottom:0;">
+        <div style="font-size:11px; color:var(--text-muted);">USUÁRIO CONECTADO</div>
+        <div id="modal-user-name" style="font-size:13px; font-weight:700; color:var(--emerald);">Soberano</div>
+        <div id="modal-user-plan" style="font-size:11px; color:var(--gold);">Plano: Trial 7 Dias</div>
+      </div>
+      <button type="button" class="btn-gold" onclick="openSecurityModal()">🔒 Alterar Senha de Acesso</button>
+      <button type="button" class="chip-action danger" style="padding:10px; text-align:center;" onclick="handleLogout()">🚪 Sair da Conta</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE SEGURANÇA / SENHA -->
+  <div id="security-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">🔒 ALTERAR SENHA</strong>
+        <button type="button" class="chip-action danger" onclick="closeSecurityModal()">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:4px;">
+        <label for="new-security-pass">Nova Senha (mínimo 6 caracteres)</label>
+        <input type="password" id="new-security-pass" class="form-control" minlength="6" placeholder="Nova senha..." />
+      </div>
+      <button type="button" class="btn-primary" style="margin-top:0;" onclick="saveNewPassword()">Atualizar Senha</button>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = "MyFeedOfflineDB";
+    const DB_VERSION = 2;
+    let db = null;
+    let authMode = "register";
+    let selectedProvider = "Google";
+    let currentVideos = [];
+    let currentIndex = 0;
+    let targetVideoIdToPlay = null;
+    let pendingFilesBatch = [];
+    const memoryMediaCache = new Map();
+    const activeObjectUrls = [];
+
+    const DEFAULT_STATE = {
+      account: null,
+      session: null,
+      passHash: null,
+      activeProfile: "Estudos",
+      activeCategoryFilter: "ALL",
+      profiles: ["Estudos", "Inglês", "Lazer"],
+      categories: [
+        { name: "Geral & Insights", desc: "Vídeos selecionados sem ruído" },
+        { name: "Direito & Estudo", desc: "Conteúdos de revisão" },
+        { name: "Coleção Favorita", desc: "Cortes e curadoria pessoal" }
+      ],
+      videosMeta: []
+    };
+
+    function loadInitialState() {
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem("mfo_state") || "null");
+      } catch (_) {
+        saved = null;
+      }
+      if (saved) {
+        return {
+          ...DEFAULT_STATE,
+          ...saved,
+          profiles: Array.isArray(saved.profiles) && saved.profiles.length ? saved.profiles : DEFAULT_STATE.profiles,
+          categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : DEFAULT_STATE.categories,
+          videosMeta: Array.isArray(saved.videosMeta) ? saved.videosMeta : []
+        };
+      }
+      return { ...DEFAULT_STATE };
+    }
+
+    let appState = loadInitialState();
+
+    function saveState() {
+      try {
+        localStorage.setItem("mfo_state", JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Falha ao persistir estado no localStorage:", err);
+      }
+    }
+
+    async function requestDurableStorage() {
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === "function") {
+          await navigator.storage.persist();
+        }
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function openDatabaseInstance() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains("media")) {
+              database.createObjectStore("media", { keyPath: "id" });
+            }
+            if (!database.objectStoreNames.contains("videos")) {
+              database.createObjectStore("videos", { keyPath: "id" });
+            }
+            if (!database.objectStoreNames.contains("app_state")) {
+              database.createObjectStore("app_state", { keyPath: "key" });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function initDB() {
+      db = await openDatabaseInstance();
+      await requestDurableStorage();
+      return db;
+    }
+
+    async function ensureDB() {
+      if (db) return db;
+      return await initDB();
+    }
+
+    async function persistStateSnapshotToIDB(stateObj) {
+      const database = await ensureDB();
+      if (!database || !database.objectStoreNames.contains("app_state")) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["app_state"], "readwrite");
+          tx.objectStore("app_state").put({
+            key: "main",
+            data: JSON.parse(JSON.stringify(stateObj))
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          tx.onabort = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function loadStateSnapshotFromIDB() {
+      const database = await ensureDB();
+      if (!database || !database.objectStoreNames.contains("app_state")) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["app_state"], "readonly");
+          const req = tx.objectStore("app_state").get("main");
+          req.onsuccess = () => resolve(req.result ? req.result.data : null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function getAllIDBMediaMap() {
+      const database = await ensureDB();
+      const map = new Map();
+      if (!database || !database.objectStoreNames.contains("media")) return map;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["media"], "readonly");
+          const req = tx.objectStore("media").getAll();
+          req.onsuccess = () => {
+            const rows = req.result || [];
+            rows.forEach((row) => {
+              if (row && row.id != null && row.blob) {
+                const numId = Number(row.id);
+                const keyId = Number.isNaN(numId) ? row.id : numId;
+                map.set(keyId, row.blob);
+                memoryMediaCache.set(keyId, row.blob);
+              }
+            });
+            resolve(map);
+          };
+          req.onerror = () => resolve(map);
+        } catch (_) {
+          resolve(map);
+        }
+      });
+    }
+
+    async function hydratePersistentData() {
+      const idbState = await loadStateSnapshotFromIDB();
+      const mediaMap = await getAllIDBMediaMap();
+
+      if (idbState && typeof idbState === "object") {
+        const localCount = Array.isArray(appState.videosMeta) ? appState.videosMeta.length : 0;
+        const idbCount = Array.isArray(idbState.videosMeta) ? idbState.videosMeta.length : 0;
+        const mergedMeta = idbCount >= localCount ? idbState.videosMeta : appState.videosMeta;
+
+        appState = {
+          ...DEFAULT_STATE,
+          ...appState,
+          ...idbState,
+          profiles: Array.isArray(idbState.profiles) && idbState.profiles.length
+            ? idbState.profiles
+            : appState.profiles,
+          categories: Array.isArray(idbState.categories) && idbState.categories.length
+            ? idbState.categories
+            : appState.categories,
+          videosMeta: Array.isArray(mergedMeta) ? mergedMeta : []
+        };
+      }
+
+      if (mediaMap.size > 0) {
+        const knownIds = new Set(appState.videosMeta.map((v) => v.id));
+        mediaMap.forEach((blob, id) => {
+          if (!knownIds.has(id)) {
+            appState.videosMeta.push({
+              id,
+              profile: appState.activeProfile || DEFAULT_STATE.activeProfile,
+              category: (appState.categories[0] && appState.categories[0].name) || "Geral & Insights",
+              title: `Vídeo #${id}`,
+              description: "Recuperado do armazenamento local",
+              reviews: 0,
+              comments: []
+            });
+          }
+        });
+      }
+
+      saveState();
+      await persistStateSnapshotToIDB(appState);
+    }
+
+    async function saveAllPersistence(stateObj = appState) {
+      saveState();
+      await persistStateSnapshotToIDB(stateObj);
+    }
+
+    async function putMediaBlob(id, fileOrBlob) {
+      const persistentBlob = fileOrBlob instanceof Blob
+        ? new Blob([await fileOrBlob.arrayBuffer()], { type: fileOrBlob.type || "video/mp4" })
+        : fileOrBlob;
+      memoryMediaCache.set(id, persistentBlob);
+
+      const database = await ensureDB();
+      if (!database) return true;
+
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["media"], "readwrite");
+          tx.objectStore("media").put({ id, blob: persistentBlob });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          tx.onabort = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getMediaBlob(id) {
+      if (memoryMediaCache.has(id)) {
+        return memoryMediaCache.get(id);
+      }
+      const database = await ensureDB();
+      if (!database) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["media"], "readonly");
+          const req = tx.objectStore("media").get(id);
+          req.onsuccess = () => {
+            const blob = req.result ? req.result.blob : null;
+            if (blob) memoryMediaCache.set(id, blob);
+            resolve(blob);
+          };
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function removeMediaBlob(id) {
+      memoryMediaCache.delete(id);
+      const database = await ensureDB();
+      if (!database) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["media"], "readwrite");
+          tx.objectStore("media").delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (_) {
+          resolve();
+        }
+      });
+    }
+
+    async function hashSecret(text) {
+      try {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(text + "_mfo_salt_2026");
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      } catch (_) {
+        return "local_" + btoa(unescape(encodeURIComponent(text)));
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initDB();
+      await hydratePersistentData();
+      setTimeout(async () => {
+        document.getElementById("splash-screen").classList.add("hidden");
+        if (appState.session) {
+          await enterApp();
+        }
+      }, 1200);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        saveAllPersistence(appState);
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      saveAllPersistence(appState);
+    });
+
+    window.addEventListener("beforeunload", () => {
+      saveState();
+    });
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("group-name").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("btn-auth-submit").textContent =
+        mode === "register" ? "INICIAR ACESSO SOBERANO" : "ENTRAR NO MEU FEED";
+    }
+
+    async function handleLocalAuth(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("input-name").value.trim();
+      const contact = document.getElementById("input-contact").value.trim();
+      const pass = document.getElementById("input-pass").value;
+      const hash = await hashSecret(pass);
+
+      if (authMode === "login" && appState.account) {
+        const normInput = contact.toLocaleLowerCase("pt-BR").replace(/\s+/g, " ");
+        const normName = (appState.account.name || "").toLocaleLowerCase("pt-BR").replace(/\s+/g, " ");
+        const normContact = (appState.account.contact || "").toLocaleLowerCase("pt-BR");
+        const matchesUser = normInput === normName || normInput === normContact;
+        const matchesPass = !appState.passHash || appState.passHash === hash;
+        if (!matchesUser || !matchesPass) {
+          showToast("Dados ou senha incorretos.");
+          return;
+        }
+        appState.session = { ...appState.account };
+      } else {
+        const account = {
+          name: nameInput || "Usuário Soberano",
+          contact,
+          provider: "Local",
+          plan: "Trial 7 Dias"
+        };
+        appState.account = account;
+        appState.session = { ...account };
+        appState.passHash = hash;
+      }
+
+      await saveAllPersistence(appState);
+      showToast("Acesso liberado!");
+      await enterApp();
+    }
+
+    function openProviderModal(provider) {
+      selectedProvider = provider;
+      document.getElementById("provider-title").textContent = `Conectar via ${provider}`;
+      document.getElementById("provider-desc").textContent =
+        provider === "WhatsApp"
+          ? "Digite o código de 6 dígitos enviado para seu WhatsApp:"
+          : `Confirme o código de validação rápida para vincular sua sessão ${provider} localmente:`;
+      document.getElementById("provider-modal").classList.add("active");
+    }
+
+    function closeProviderModal() {
+      document.getElementById("provider-modal").classList.remove("active");
+    }
+
+    async function confirmProviderLogin() {
+      const code = document.getElementById("otp-code").value.trim();
+      if (code.length < 4) {
+        showToast("Informe o código de verificação.");
+        return;
+      }
+      const sessionUser = {
+        name: `Membro ${selectedProvider}`,
+        contact: `${selectedProvider.toLowerCase()}@offline.local`,
+        provider: selectedProvider,
+        plan: "Trial 7 Dias"
+      };
+      if (!appState.account) appState.account = sessionUser;
+      appState.session = sessionUser;
+      await saveAllPersistence(appState);
+      closeProviderModal();
+      showToast(`Conectado com ${selectedProvider}!`);
+      await enterApp();
+    }
+
+    async function handleLogout() {
+      appState.session = null;
+      await saveAllPersistence(appState);
+      closeUserMenu();
+      document.getElementById("app-shell").classList.remove("active");
+      document.getElementById("auth-screen").classList.remove("hidden");
+    }
+
+    function updateHeaderUserBadge() {
+      const firstName = (appState.session && appState.session.name) ? appState.session.name.split(" ")[0] : "Soberano";
+      document.getElementById("user-badge-header").textContent = firstName;
+
+      const filterBtn = document.getElementById("filter-chip-btn");
+      if (appState.activeCategoryFilter !== "ALL") {
+        filterBtn.style.display = "inline-block";
+        filterBtn.textContent = `📁 ${appState.activeCategoryFilter} ✕`;
+      } else {
+        filterBtn.style.display = "none";
+      }
+    }
+
+    async function clearCategoryFilter() {
+      appState.activeCategoryFilter = "ALL";
+      await saveAllPersistence(appState);
+      updateHeaderUserBadge();
+      renderCategories();
+      if (document.getElementById("view-acervo").classList.contains("active")) {
+        renderAcervo();
+      } else {
+        await renderFeedSlides();
+      }
+    }
+
+    async function enterApp() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.add("active");
+      updateHeaderUserBadge();
+      renderProfiles();
+      renderCategories();
+      populateCategorySelects();
+      await renderFeedSlides();
+    }
+
+    function navigateTo(view) {
+      document.querySelectorAll(".drawer-view").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
+
+      if (view === "feed") {
+        document.getElementById("nav-feed").classList.add("active");
+        renderFeedSlides();
+      } else {
+        document.getElementById(`view-${view}`).classList.add("active");
+        document.getElementById(`nav-${view}`).classList.add("active");
+        if (view === "acervo") renderAcervo();
+        if (view === "categories") renderCategories();
+        if (view === "upload") populateCategorySelects();
+        if (view === "profiles") renderProfiles();
+      }
+    }
+
+    function clearFeedObjectUrls() {
+      while (activeObjectUrls.length) {
+        const url = activeObjectUrls.pop();
+        try { URL.revokeObjectURL(url); } catch (_) {}
+      }
+    }
+
+    function playVideoAuto(videoEl) {
+      if (!videoEl) return;
+      videoEl.play().catch(() => {
+        videoEl.muted = true;
+        videoEl.play().catch(() => {});
+      });
+    }
+
+    async function playVideoInFeed(videoId, profileName = null) {
+      if (profileName && appState.activeProfile !== profileName) {
+        appState.activeProfile = profileName;
+        appState.activeCategoryFilter = "ALL";
+        await saveAllPersistence(appState);
+      }
+      const vid = appState.videosMeta.find((v) => v.id === videoId);
+      if (vid && appState.activeCategoryFilter !== "ALL" && vid.category !== appState.activeCategoryFilter) {
+        appState.activeCategoryFilter = "ALL";
+        await saveAllPersistence(appState);
+      }
+      targetVideoIdToPlay = videoId;
+      navigateTo("feed");
+    }
+
+    /* TELA 04: FEED COM GAP MÍNIMO, CARDS RENTES E TAMANHO NATURAL DO VÍDEO */
+    async function renderFeedSlides() {
+      updateHeaderUserBadge();
+      clearFeedObjectUrls();
+      const viewport = document.getElementById("feed-viewport");
+      viewport.innerHTML = "";
+
+      let list = appState.videosMeta.filter((v) => v.profile === appState.activeProfile);
+      if (appState.activeCategoryFilter !== "ALL") {
+        list = list.filter((v) => v.category === appState.activeCategoryFilter);
+      }
+      currentVideos = list;
+      currentIndex = 0;
+
+      if (currentVideos.length === 0) {
+        viewport.innerHTML = `
+          <div class="empty-feed">
+            <div style="font-size:44px;">🎬</div>
+            <div style="color:var(--gold); font-weight:800; font-size:16px;">Nenhum vídeo neste filtro</div>
+            <div style="color:var(--text-muted); font-size:12px; max-width:280px;">
+              Perfil ativo: <strong style="color:var(--emerald);">${escapeHtml(appState.activeProfile)}</strong>. Importe vídeos em lote para começar.
+            </div>
+            <button type="button" class="btn-primary" style="max-width:230px;" onclick="navigateTo('upload')">+ Importar Vídeos</button>
+          </div>
+        `;
+        return;
+      }
+
+      let focusIndex = 0;
+      if (targetVideoIdToPlay !== null) {
+        const foundIdx = currentVideos.findIndex((v) => v.id === targetVideoIdToPlay);
+        if (foundIdx >= 0) focusIndex = foundIdx;
+        targetVideoIdToPlay = null;
+      }
+
+      for (let i = 0; i < currentVideos.length; i++) {
+        const vid = currentVideos[i];
+        const blob = await getMediaBlob(vid.id);
+        const slide = document.createElement("div");
+        slide.className = "video-slide";
+        slide.dataset.index = i;
+        slide.dataset.videoId = vid.id;
+        slide.onclick = (ev) => toggleSlideCards(ev, slide);
+
+        let mediaHtml = `<div style="padding:20px; text-align:center; color:var(--gold); font-size:12px;">⚠️ Mídia não encontrada no banco local.</div>`;
+        if (blob) {
+          const objUrl = URL.createObjectURL(blob);
+          activeObjectUrls.push(objUrl);
+          mediaHtml = `<video src="${objUrl}" loop playsinline controls></video>`;
+        }
+
+        slide.innerHTML = `
+          <div class="video-media-wrap">${mediaHtml}</div>
+
+          <div class="slide-card-top">
+            <div class="hud-row">
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="badge-profile">👤 ${escapeHtml(vid.profile)}</span>
+                <span class="badge-cat">📁 ${escapeHtml(vid.category)}</span>
+              </div>
+              <span style="color:var(--gold); font-weight:700;">[${i + 1}/${currentVideos.length}]</span>
+            </div>
+            <div class="video-title">${escapeHtml(vid.title)}</div>
+            ${vid.description ? `<div class="video-note">${escapeHtml(vid.description)}</div>` : ""}
+          </div>
+
+          <div class="slide-card-bottom">
+            <div class="video-actions">
+              <button type="button" class="chip-action" onclick="event.stopPropagation(); markVideoReviewed(${vid.id})">
+                ❤️ Revisado (<span id="rev-count-${vid.id}">${vid.reviews || 0}</span>)
+              </button>
+              <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openCommentsModal(${vid.id})">
+                💬 Notas (<span id="note-count-${vid.id}">${(vid.comments || []).length}</span>)
+              </button>
+              <button type="button" class="chip-action edit" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">
+                ✏️ Editar
+              </button>
+            </div>
+          </div>
+        `;
+
+        const videoEl = slide.querySelector("video");
+        if (videoEl) {
+          videoEl.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (videoEl.paused) {
+              playVideoAuto(videoEl);
+            }
+          });
+        }
+
+        viewport.appendChild(slide);
+      }
+
+      const slides = viewport.querySelectorAll(".video-slide");
+      if (focusIndex > 0 && slides[focusIndex]) {
+        currentIndex = focusIndex;
+        viewport.scrollTop = slides[focusIndex].offsetTop;
+      }
+
+      const activeSlide = slides[currentIndex];
+      if (activeSlide) {
+        playVideoAuto(activeSlide.querySelector("video"));
+      }
+
+      setupFeedObserver();
+    }
+
+    function toggleSlideCards(event, slideEl) {
+      if (event.target.closest("button") || event.target.tagName === "VIDEO") return;
+      const videoEl = slideEl.querySelector("video");
+      if (videoEl && videoEl.paused) {
+        playVideoAuto(videoEl);
+      }
+      slideEl.classList.toggle("cards-hidden");
+      const anyHidden = slideEl.classList.contains("cards-hidden");
+      document.getElementById("top-bar-header").classList.toggle("zen-hidden", anyHidden);
+    }
+
+    function setupFeedObserver() {
+      const viewport = document.getElementById("feed-viewport");
+      const slides = viewport.querySelectorAll(".video-slide");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target.querySelector("video");
+          if (entry.isIntersecting) {
+            currentIndex = Number(entry.target.dataset.index) || 0;
+            playVideoAuto(video);
+          } else if (video) {
+            video.pause();
+          }
+        });
+      }, { root: viewport, threshold: 0.65 });
+
+      slides.forEach((s) => observer.observe(s));
+    }
+
+    async function markVideoReviewed(id) {
+      const vid = appState.videosMeta.find((v) => v.id === id);
+      if (!vid) return;
+      vid.reviews = (vid.reviews || 0) + 1;
+      await saveAllPersistence(appState);
+      const el = document.getElementById(`rev-count-${id}`);
+      if (el) el.textContent = vid.reviews;
+      showToast("Revisão registrada!");
+    }
+
+    /* NOTAS DE IMPACTO MÚLTIPLAS */
+    function openCommentsModal(videoId) {
+      const vid = appState.videosMeta.find((v) => v.id === videoId);
+      if (!vid) return;
+      if (!Array.isArray(vid.comments)) vid.comments = [];
+      document.getElementById("current-comment-video-id").value = videoId;
+      renderCommentsList(vid);
+      document.getElementById("comments-modal").classList.add("active");
+    }
+
+    function closeCommentsModal() {
+      document.getElementById("comments-modal").classList.remove("active");
+    }
+
+    function renderCommentsList(vid) {
+      const container = document.getElementById("comments-list-container");
+      container.innerHTML = "";
+      if (!vid.comments || vid.comments.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:12px;">Nenhuma nota de impacto registrada neste vídeo.</div>`;
+        return;
+      }
+      vid.comments.forEach((c, idx) => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--gold); margin-bottom:4px;">
+            <strong>👤 ${escapeHtml(c.user || "Soberano")}</strong>
+            <span style="color:var(--text-muted); margin-right:18px;">${escapeHtml(c.date || "")}</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-main); line-height:1.4;">${escapeHtml(c.text)}</div>
+          <button type="button" onclick="deleteComment(${vid.id}, ${idx})" style="position:absolute; top:8px; right:8px; background:none; border:none; color:var(--danger); font-size:11px; cursor:pointer;">✕</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function addCommentSubmit() {
+      const videoId = Number(document.getElementById("current-comment-video-id").value);
+      const input = document.getElementById("new-comment-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const vid = appState.videosMeta.find((v) => v.id === videoId);
+      if (!vid) return;
+      if (!Array.isArray(vid.comments)) vid.comments = [];
+
+      const now = new Date();
+      vid.comments.unshift({
+        user: (appState.session && appState.session.name) ? appState.session.name.split(" ")[0] : "Soberano",
+        text,
+        date: `${now.toLocaleDateString()} ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+      });
+
+      await saveAllPersistence(appState);
+      input.value = "";
+      renderCommentsList(vid);
+      const badge = document.getElementById(`note-count-${videoId}`);
+      if (badge) badge.textContent = vid.comments.length;
+    }
+
+    async function deleteComment(videoId, idx) {
+      const vid = appState.videosMeta.find((v) => v.id === videoId);
+      if (!vid || !Array.isArray(vid.comments)) return;
+      vid.comments.splice(idx, 1);
+      await saveAllPersistence(appState);
+      renderCommentsList(vid);
+      const badge = document.getElementById(`note-count-${videoId}`);
+      if (badge) badge.textContent = vid.comments.length;
+    }
+
+    /* EDIÇÃO COMPLETA E EXCLUSÃO DE VÍDEO */
+    function openEditVideoModal(videoId) {
+      const vid = appState.videosMeta.find((v) => v.id === videoId);
+      if (!vid) return;
+      document.getElementById("edit-video-id").value = vid.id;
+      document.getElementById("edit-video-title").value = vid.title;
+      document.getElementById("edit-video-desc").value = vid.description || "";
+
+      const sel = document.getElementById("edit-video-category");
+      sel.innerHTML = "";
+      appState.categories.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.name;
+        opt.textContent = c.name;
+        if (c.name === vid.category) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      document.getElementById("edit-video-modal").classList.add("active");
+    }
+
+    function closeEditVideoModal() {
+      document.getElementById("edit-video-modal").classList.remove("active");
+    }
+
+    async function confirmVideoEdit() {
+      const id = Number(document.getElementById("edit-video-id").value);
+      const newTitle = document.getElementById("edit-video-title").value.trim();
+      const newCat = document.getElementById("edit-video-category").value;
+      const newDesc = document.getElementById("edit-video-desc").value.trim();
+      const vid = appState.videosMeta.find((v) => v.id === id);
+      if (!vid || !newTitle) return;
+
+      vid.title = newTitle;
+      vid.category = newCat;
+      vid.description = newDesc;
+      await saveAllPersistence(appState);
+      closeEditVideoModal();
+      showToast("Vídeo atualizado!");
+      if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
+      await renderFeedSlides();
+    }
+
+    async function confirmVideoDeleteFromModal() {
+      const id = Number(document.getElementById("edit-video-id").value);
+      await deleteVideoById(id);
+      closeEditVideoModal();
+    }
+
+    async function deleteVideoById(id) {
+      await removeMediaBlob(id);
+      appState.videosMeta = appState.videosMeta.filter((v) => v.id !== id);
+      await saveAllPersistence(appState);
+      showToast("Vídeo removido!");
+      if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
+      await renderFeedSlides();
+    }
+
+    /* ACERVO DO PERFIL */
+    function renderAcervo() {
+      document.getElementById("acervo-profile-label").textContent = `[${appState.activeProfile}]`;
+      const container = document.getElementById("acervo-list");
+      container.innerHTML = "";
+
+      const list = appState.videosMeta.filter((v) => v.profile === appState.activeProfile);
+      if (list.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:12px;">Nenhum vídeo neste perfil.</div>`;
+        return;
+      }
+
+      list.forEach((vid) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.style.flexDirection = "row";
+        card.style.alignItems = "center";
+        card.style.cursor = "pointer";
+        card.onclick = () => playVideoInFeed(vid.id, vid.profile);
+        card.innerHTML = `
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:10px; color:var(--emerald); font-weight:700;">📁 ${escapeHtml(vid.category)} • ▶ Toque para rodar</div>
+            <div style="font-size:13px; font-weight:700; color:var(--gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(vid.title)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">Notas: ${(vid.comments || []).length} • Revisões: ${vid.reviews || 0}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(vid.profile)}')">▶ Rodar</button>
+            <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
+            <button type="button" class="chip-action danger" onclick="event.stopPropagation(); deleteVideoById(${vid.id})">🗑</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* CATEGORIAS (CRIAR, RENOMEAR, EXCLUIR E FILTRAR) */
+    function renderCategories() {
+      const container = document.getElementById("categories-list");
+      container.innerHTML = "";
+      appState.categories.forEach((cat, idx) => {
+        const isSelected = appState.activeCategoryFilter === cat.name;
+        const card = document.createElement("div");
+        card.className = `item-card ${isSelected ? "selected" : ""}`;
+        card.innerHTML = `
+          <input type="text" id="cat-name-${idx}" class="form-control" value="${escapeAttr(cat.name)}" />
+          <input type="text" id="cat-desc-${idx}" class="form-control" value="${escapeAttr(cat.desc || "")}" placeholder="Descrição..." />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip-action" onclick="selectCategoryFilterByIndex(${idx})">${isSelected ? "● Filtrando" : "Filtrar no Feed"}</button>
+            <button type="button" class="chip-action gold" onclick="renameCategory(${idx})">Salvar</button>
+            ${appState.categories.length > 1 ? `<button type="button" class="chip-action danger" onclick="deleteCategory(${idx})">Excluir</button>` : ""}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function createCategory() {
+      const nameEl = document.getElementById("new-cat-name");
+      const descEl = document.getElementById("new-cat-desc");
+      const name = nameEl.value.trim();
+      if (!name) return;
+      if (appState.categories.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
+        showToast("Essa categoria já existe.");
+        return;
+      }
+      appState.categories.push({ name, desc: descEl.value.trim() || "Domínio curado" });
+      nameEl.value = "";
+      descEl.value = "";
+      await saveAllPersistence(appState);
+      renderCategories();
+      populateCategorySelects();
+      showToast("Categoria criada!");
+    }
+
+    function selectCategoryFilterByIndex(idx) {
+      const cat = appState.categories[idx];
+      if (!cat) return;
+      selectCategoryFilter(cat.name);
+    }
+
+    async function selectCategoryFilter(name) {
+      appState.activeCategoryFilter = name;
+      await saveAllPersistence(appState);
+      updateHeaderUserBadge();
+      renderCategories();
+      navigateTo("feed");
+    }
+
+    async function renameCategory(idx) {
+      const cat = appState.categories[idx];
+      if (!cat) return;
+      const newName = document.getElementById(`cat-name-${idx}`).value.trim();
+      const newDesc = document.getElementById(`cat-desc-${idx}`).value.trim();
+      if (!newName) return;
+      const oldName = cat.name;
+      cat.name = newName;
+      cat.desc = newDesc;
+      appState.videosMeta.forEach((v) => {
+        if (v.category === oldName) v.category = newName;
+      });
+      if (appState.activeCategoryFilter === oldName) appState.activeCategoryFilter = newName;
+      await saveAllPersistence(appState);
+      renderCategories();
+      populateCategorySelects();
+      showToast("Categoria salva!");
+    }
+
+    async function deleteCategory(idx) {
+      if (appState.categories.length <= 1) return;
+      const removed = appState.categories[idx];
+      appState.categories.splice(idx, 1);
+      if (appState.activeCategoryFilter === removed.name) appState.activeCategoryFilter = "ALL";
+      await saveAllPersistence(appState);
+      renderCategories();
+      populateCategorySelects();
+      showToast("Categoria excluída.");
+    }
+
+    function populateCategorySelects() {
+      const batchSel = document.getElementById("batch-category");
+      if (!batchSel) return;
+      batchSel.innerHTML = "";
+      appState.categories.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.name;
+        opt.textContent = c.name;
+        batchSel.appendChild(opt);
+      });
+    }
+
+    /* UPLOAD EM LOTE COM ALERTA DE DUPLICADOS */
+    function handleBatchFilesChange() {
+      const files = Array.from(document.getElementById("batch-files").files || []);
+      pendingFilesBatch = files;
+      const summaryEl = document.getElementById("batch-file-summary");
+      const warnBox = document.getElementById("duplicate-warning-box");
+      const warnList = document.getElementById("duplicate-file-list");
+
+      if (!files.length) {
+        summaryEl.textContent = "";
+        warnBox.style.display = "none";
+        return;
+      }
+
+      summaryEl.textContent = `${files.length} arquivo(s) selecionado(s).`;
+      const existingTitles = appState.videosMeta
+        .filter((v) => v.profile === appState.activeProfile)
+        .map((v) => v.title);
+
+      const duplicates = files
+        .map((f) => f.name)
+        .filter((name) => existingTitles.includes(name));
+
+      if (duplicates.length > 0) {
+        warnList.innerHTML = duplicates.map((d) => `<li>${escapeHtml(d)}</li>`).join("");
+        warnBox.style.display = "block";
+      } else {
+        warnBox.style.display = "none";
+      }
+    }
+
+    async function processBatchUpload() {
+      const btn = document.getElementById("btn-confirm-batch");
+      const files = pendingFilesBatch.length
+        ? pendingFilesBatch
+        : Array.from(document.getElementById("batch-files").files || []);
+
+      if (!files.length) {
+        showToast("Selecione pelo menos um vídeo.");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "GRAVANDO VÍDEOS...";
+      }
+
+      try {
+        const category = document.getElementById("batch-category").value || (appState.categories[0] && appState.categories[0].name) || "Geral & Insights";
+        const note = document.getElementById("batch-note").value.trim();
+        let firstAddedId = null;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const id = Date.now() + i;
+          if (i === 0) firstAddedId = id;
+          await putMediaBlob(id, file);
+          appState.videosMeta.unshift({
+            id,
+            profile: appState.activeProfile,
+            category,
+            title: file.name,
+            description: note,
+            reviews: 0,
+            comments: []
+          });
+        }
+
+        if (appState.activeCategoryFilter !== "ALL" && appState.activeCategoryFilter !== category) {
+          appState.activeCategoryFilter = "ALL";
+        }
+
+        await saveAllPersistence(appState);
+        document.getElementById("batch-files").value = "";
+        document.getElementById("batch-note").value = "";
+        document.getElementById("batch-file-summary").textContent = "";
+        document.getElementById("duplicate-warning-box").style.display = "none";
+        pendingFilesBatch = [];
+
+        showToast(`${files.length} vídeo(s) gravados permanentemente!`);
+        if (firstAddedId !== null) {
+          await playVideoInFeed(firstAddedId, appState.activeProfile);
+        } else {
+          navigateTo("feed");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao gravar vídeo. Tente novamente.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "CONFIRMAR E GRAVAR LOTE";
+        }
+      }
+    }
+
+    /* PERFIS SOBERANOS (CRIAR, ATIVAR, RENOMEAR, EXCLUIR) */
+    function renderProfiles() {
+      const container = document.getElementById("profiles-list");
+      container.innerHTML = "";
+      appState.profiles.forEach((prof, idx) => {
+        const isActive = prof === appState.activeProfile;
+        const countInProfile = appState.videosMeta.filter((v) => v.profile === prof).length;
+        const card = document.createElement("div");
+        card.className = `item-card ${isActive ? "selected" : ""}`;
+        card.innerHTML = `
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span>👤</span>
+            <input type="text" id="prof-edit-${idx}" class="form-control" value="${escapeAttr(prof)}" />
+          </div>
+          <div style="font-size:11px; color:var(--text-muted);">Vídeos no perfil: <strong style="color:var(--emerald);">${countInProfile}</strong></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="chip-action" onclick="switchProfile('${escapeAttr(prof)}')">${isActive ? "▶ Rodar Perfil" : "Ativar & Rodar"}</button>
+            <button type="button" class="chip-action gold" onclick="renameProfile(${idx})">Salvar Nome</button>
+            ${appState.profiles.length > 1 ? `<button type="button" class="chip-action danger" onclick="deleteProfile(${idx})">Excluir</button>` : ""}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function createProfile() {
+      const input = document.getElementById("new-profile-input");
+      const name = input.value.trim();
+      if (!name || appState.profiles.includes(name)) return;
+      appState.profiles.push(name);
+      appState.activeProfile = name;
+      appState.activeCategoryFilter = "ALL";
+      input.value = "";
+      await saveAllPersistence(appState);
+      renderProfiles();
+      updateHeaderUserBadge();
+      showToast(`Perfil "${name}" ativado!`);
+    }
+
+    async function switchProfile(name) {
+      appState.activeProfile = name;
+      appState.activeCategoryFilter = "ALL";
+      await saveAllPersistence(appState);
+      renderProfiles();
+      updateHeaderUserBadge();
+      navigateTo("feed");
+      showToast(`Perfil "${name}" ativo!`);
+    }
+
+    async function renameProfile(idx) {
+      const oldName = appState.profiles[idx];
+      const newName = document.getElementById(`prof-edit-${idx}`).value.trim();
+      if (!newName || newName === oldName || appState.profiles.includes(newName)) return;
+      appState.profiles[idx] = newName;
+      appState.videosMeta.forEach((v) => {
+        if (v.profile === oldName) v.profile = newName;
+      });
+      if (appState.activeProfile === oldName) appState.activeProfile = newName;
+      await saveAllPersistence(appState);
+      renderProfiles();
+      showToast("Perfil renomeado!");
+    }
+
+    async function deleteProfile(idx) {
+      if (appState.profiles.length <= 1) return;
+      const target = appState.profiles[idx];
+      appState.profiles.splice(idx, 1);
+      const toRemove = appState.videosMeta.filter((v) => v.profile === target);
+      for (const vid of toRemove) {
+        await removeMediaBlob(vid.id);
+      }
+      appState.videosMeta = appState.videosMeta.filter((v) => v.profile !== target);
+      if (appState.activeProfile === target) appState.activeProfile = appState.profiles[0];
+      appState.activeCategoryFilter = "ALL";
+      await saveAllPersistence(appState);
+      renderProfiles();
+      showToast("Perfil removido.");
+    }
+
+    /* MENU DE CONTA E SENHA */
+    function openUserMenu() {
+      const u = appState.session || appState.account || { name: "Soberano", plan: "Trial 7 Dias" };
+      document.getElementById("modal-user-name").textContent = u.name;
+      document.getElementById("modal-user-plan").textContent = `Plano: ${u.plan || "Trial 7 Dias"}`;
+      document.getElementById("user-menu-modal").classList.add("active");
+    }
+
+    function closeUserMenu() {
+      document.getElementById("user-menu-modal").classList.remove("active");
+    }
+
+    function openSecurityModal() {
+      closeUserMenu();
+      document.getElementById("new-security-pass").value = "";
+      document.getElementById("security-modal").classList.add("active");
+    }
+
+    function closeSecurityModal() {
+      document.getElementById("security-modal").classList.remove("active");
+    }
+
+    async function saveNewPassword() {
+      const pass = document.getElementById("new-security-pass").value.trim();
+      if (pass.length < 6) {
+        showToast("Use pelo menos 6 caracteres.");
+        return;
+      }
+      appState.passHash = await hashSecret(pass);
+      await saveAllPersistence(appState);
+      closeSecurityModal();
+      showToast("Senha atualizada!");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
