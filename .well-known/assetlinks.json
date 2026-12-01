@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.maestrojoas.myfeedoffline",
+        "sha256_cert_fingerprints": ["31:A2:3C:5C:8B:DD:B2:59:CD:4C:46:66:18:82:0F:3E:A9:0B:B5:21:10:A5:F5:73:1F:8E:74:D1:3B:99:02:27"]
+      }
+    }]
