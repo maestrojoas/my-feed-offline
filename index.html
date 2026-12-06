@@ -17,6 +17,10 @@
       --emerald-dim: rgba(53, 211, 154, 0.16);
       --gold: #e8bd67;
       --gold-dim: rgba(232, 189, 103, 0.18);
+      --ekeep-blue-bg: #0b1628;
+      --ekeep-blue-surface: #10213b;
+      --ekeep-blue-border: rgba(96, 165, 250, 0.34);
+      --ekeep-blue-accent: #7cc0ff;
       --text-main: #f2f5f4;
       --text-muted: #93a39e;
       --border-subtle: rgba(232, 189, 103, 0.22);
@@ -92,14 +96,14 @@
       text-transform: uppercase;
     }
 
-    /* TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO */
+    /* TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO (COM IDENTIDADE INSTITUCIONAL E-KEEP LABS) */
     #auth-screen {
       position: fixed;
       inset: 0;
-      background: var(--bg-deep);
+      background: radial-gradient(circle at top, #102038 0%, var(--bg-deep) 68%);
       z-index: 500;
       overflow-y: auto;
-      padding: 28px 20px 40px;
+      padding: 24px 18px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -116,7 +120,52 @@
 
     .auth-header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
+    }
+
+    .ekeep-product-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--ekeep-blue-surface);
+      border: 1px solid var(--ekeep-blue-border);
+      color: var(--ekeep-blue-accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .audience-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--ekeep-blue-bg);
+      border: 1px solid var(--ekeep-blue-border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .audience-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .audience-btn.active {
+      background: var(--ekeep-blue-surface);
+      border: 1px solid var(--ekeep-blue-border);
+      color: var(--ekeep-blue-accent);
     }
 
     .auth-tabs {
@@ -126,7 +175,7 @@
       border-radius: 12px;
       padding: 4px;
       border: 1px solid var(--border-subtle);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .auth-tab {
@@ -207,7 +256,7 @@
 
     .divider {
       text-align: center;
-      margin: 20px 0 14px;
+      margin: 18px 0 12px;
       font-size: 12px;
       color: var(--text-muted);
       position: relative;
@@ -241,11 +290,128 @@
     }
 
     .lgpd-note {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 11px;
       color: var(--text-muted);
       text-align: center;
       line-height: 1.45;
+    }
+
+    /* BLOCO INSTITUCIONAL OFICIAL E-KEEP LABS (ENTRADA E RODAPÉ) */
+    .ekeep-institutional-box {
+      margin-top: 16px;
+      background: linear-gradient(180deg, var(--ekeep-blue-surface), var(--ekeep-blue-bg));
+      border: 1px solid var(--ekeep-blue-border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ekeep-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ekeep-text-link {
+      background: none;
+      border: none;
+      color: var(--ekeep-blue-accent);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .ekeep-channels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ekeep-channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--ekeep-blue-border);
+      background: rgba(11, 22, 40, 0.85);
+      color: #e6f1ff;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .ekeep-channel-btn:hover {
+      border-color: var(--ekeep-blue-accent);
+      background: #152b4d;
+    }
+
+    .official-copyright-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(96, 165, 250, 0.18);
+      font-size: 10.5px;
+      color: #a9bfd8;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .ekeep-modal-box {
+      background: linear-gradient(180deg, var(--ekeep-blue-surface), var(--ekeep-blue-bg));
+      border: 1px solid var(--ekeep-blue-border);
+    }
+
+    .ekeep-tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(8, 16, 30, 0.75);
+      border: 1px solid var(--ekeep-blue-border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .ekeep-tab-btn {
+      border: none;
+      background: transparent;
+      color: #9bb4d1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .ekeep-tab-btn.active {
+      background: #1b3863;
+      color: #ffffff;
+      border: 1px solid var(--ekeep-blue-border);
+    }
+
+    .ekeep-info-card {
+      background: rgba(9, 18, 34, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      color: #dce9f8;
+      line-height: 1.5;
+    }
+
+    .ekeep-info-card h4 {
+      color: var(--ekeep-blue-accent);
+      font-size: 12px;
+      margin-bottom: 4px;
     }
 
     /* TELA 04: FEED IMERSIVO COM GAP MÍNIMO E CARDS RENTES ÀS BORDAS */
@@ -490,7 +656,7 @@
       color: var(--danger);
     }
 
-    /* BARRA DE NAVEGAÇÃO INFERIOR */
+    /* BARRA DE NAVEGAÇÃO INFERIOR — CAP. 4 · V. 2 (MODO ELEGANTE: 5 ÍCONES GRANDES SEM TEXTO) */
     .nav-bar {
       position: fixed;
       bottom: 0;
@@ -500,7 +666,7 @@
       background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       z-index: 35;
     }
 
@@ -509,17 +675,110 @@
       border: none;
       color: var(--text-muted);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
       cursor: pointer;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-item svg {
+      width: 27px;
+      height: 27px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item:active {
+      transform: scale(0.92);
     }
 
     .nav-item.active {
       color: var(--gold);
+    }
+
+    .nav-item.nav-camera {
+      color: var(--emerald);
+      position: relative;
+    }
+
+    .nav-item.nav-camera .cam-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1.5px solid var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(53, 211, 154, 0.28);
+    }
+
+    .nav-item.nav-camera svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* MODAL CÂMERA AO VIVO (CAP. 4 · V. 2) */
+    .camera-stage {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 52dvh;
+      background: #000;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .camera-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rec-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 13, 12, 0.85);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rec-badge.active {
+      display: inline-flex;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--danger);
+      animation: pulseRec 1s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .camera-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     /* TELAS INTERNAS */
@@ -587,12 +846,37 @@
       border-radius: 16px;
       padding: 18px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       max-height: 85dvh;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .action-mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-pill input {
+      accent-color: var(--emerald);
     }
 
     .warning-box {
@@ -616,6 +900,39 @@
       border-radius: 10px;
       padding: 10px;
       position: relative;
+    }
+
+    .cap3-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cap3-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .cap3-pill {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .cap3-report {
+      background: var(--bg-deep);
+      border: 1px solid rgba(53, 211, 154, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 11px;
+      color: var(--text-main);
+      line-height: 1.45;
+      white-space: pre-line;
     }
 
     .toast {
@@ -644,6 +961,7 @@
     <div class="crown-badge">👑</div>
     <div class="brand-title">MY FEED OFF LINE</div>
     <div class="brand-sub">Conhecimento • Diversão • Evolução</div>
+    <div class="ekeep-product-pill">Um produto E-KEEP LABS</div>
   </section>
 
   <!-- TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO -->
@@ -652,7 +970,14 @@
       <div class="auth-header">
         <div class="crown-badge" style="margin: 0 auto 12px; width: 64px; height: 64px; font-size: 28px;">👑</div>
         <div class="brand-title" style="font-size: 20px;">MY FEED OFF LINE</div>
-        <div class="brand-sub">Seu conteúdo. Suas escolhas.</div>
+        <div class="brand-sub">Seu conteúdo. Suas escolhas. Sem ruído.</div>
+        <div class="ekeep-product-pill">Um produto E-KEEP LABS</div>
+      </div>
+
+      <div class="audience-selector" role="group" aria-label="Tipo de uso">
+        <button type="button" class="audience-btn active" data-audience="Indivíduo" onclick="selectAudienceType('Indivíduo', this)">INDIVÍDUO</button>
+        <button type="button" class="audience-btn" data-audience="Escolas" onclick="selectAudienceType('Escolas', this)">ESCOLAS</button>
+        <button type="button" class="audience-btn" data-audience="Organizações & Grupos" onclick="selectAudienceType('Organizações & Grupos', this)">ORGANIZAÇÕES</button>
       </div>
 
       <div class="auth-tabs">
@@ -662,13 +987,13 @@
 
       <form id="auth-form" onsubmit="handleLocalAuth(event)">
         <div class="form-group" id="group-name">
-          <label for="input-name">Nome Completo</label>
-          <input type="text" id="input-name" class="form-control" placeholder="Ex: Joas Santos" />
+          <label for="input-name" id="label-input-name">Nome Completo</label>
+          <input type="text" id="input-name" class="form-control" placeholder="Ex: Joas Cruz de Sousa" />
         </div>
 
         <div class="form-group">
           <label for="input-contact">E-mail ou Telefone</label>
-          <input type="text" id="input-contact" class="form-control" placeholder="seu@email.com ou (11) 99999-9999" required />
+          <input type="text" id="input-contact" class="form-control" placeholder="seu@email.com ou (99) 98170-8409" required />
         </div>
 
         <div class="form-group">
@@ -691,8 +1016,80 @@
       <p class="lgpd-note">
         🔒 <strong>Privacidade Local (LGPD):</strong> Seus vídeos, perfis e categorias permanecem armazenados exclusivamente no banco local (IndexedDB) do seu dispositivo, sem rastreamento algorítmico.
       </p>
+
+      <!-- BLOCO INSTITUCIONAL OFICIAL E-KEEP LABS -->
+      <footer class="ekeep-institutional-box" aria-label="Informações institucionais E-KEEP LABS">
+        <div class="ekeep-links-row">
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('about')">Sobre / Quem Somos</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Serviço</button>
+        </div>
+
+        <div class="ekeep-channels-grid">
+          <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial @ekeeplabs">
+            📷 @ekeeplabs
+          </a>
+          <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp oficial +55 99 8170-8409">
+            💬 +55 99 8170-8409
+          </a>
+        </div>
+
+        <div class="official-copyright-footer">
+          My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
+        </div>
+      </footer>
     </div>
   </section>
+
+  <!-- MODAL INSTITUCIONAL: SOBRE / QUEM SOMOS & TERMOS DE SERVIÇO (E-KEEP LABS) -->
+  <div id="institutional-modal" class="modal-overlay">
+    <div class="modal-box ekeep-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--ekeep-blue-border); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--ekeep-blue-accent);">🛡️ E-KEEP LABS • INSTITUCIONAL</strong>
+        <button type="button" class="chip-action danger" onclick="closeInstitutionalModal()">✕</button>
+      </div>
+
+      <div class="ekeep-tabs-row">
+        <button type="button" class="ekeep-tab-btn active" id="inst-tab-about" onclick="switchInstitutionalTab('about')">Sobre / Quem Somos</button>
+        <button type="button" class="ekeep-tab-btn" id="inst-tab-terms" onclick="switchInstitutionalTab('terms')">Termos de Serviço</button>
+      </div>
+
+      <div id="inst-content-about" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="ekeep-info-card">
+          <h4>Alimentação de Conhecimento Sem Ruído</h4>
+          O <strong>My Feed Off Line</strong> nasceu para devolver o controle da atenção ao usuário. Aqui, "Off Line" significa sair do ruído, da manipulação algorítmica e das distrações externas — mantendo resiliência local total com ou sem conexão.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>Para Indivíduos, Escolas, Organizações e Grupos</h4>
+          Projetado para pessoas que organizam seus próprios estudos, escolas que entregam conteúdos curados aos alunos com foco total, e organizações ou grupos que distribuem acervos próprios em uma experiência familiar e limpa.
+        </div>
+      </div>
+
+      <div id="inst-content-terms" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ekeep-info-card">
+          <h4>1. Soberania e Armazenamento Local</h4>
+          Os arquivos de mídia e metadados curados permanecem sob responsabilidade e posse do usuário ou da instituição titular no dispositivo local, com exportação leve via <strong>Playlist Mestre (.json)</strong> para backups e migrações.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>2. Uso Individual e Institucional</h4>
+          O usuário, escola ou organização compromete-se a utilizar apenas acervos autorizados ou de uso legítimo. Serviços online futuros (autenticação, assinaturas e licenças) destinam-se exclusivamente à gestão de acesso sem rastreamento publicitário.
+        </div>
+      </div>
+
+      <div class="ekeep-channels-grid">
+        <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer">
+          📷 Instagram: @ekeeplabs
+        </a>
+        <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer">
+          💬 WhatsApp: +55 99 8170-8409
+        </a>
+      </div>
+
+      <div class="official-copyright-footer" style="margin-top:2px;">
+        My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
+      </div>
+    </div>
+  </div>
 
   <!-- TELA 03: MODAL OTP / PROVEDOR -->
   <div id="provider-modal" class="modal-overlay">
@@ -794,10 +1191,21 @@
       </div>
     </section>
 
-    <!-- TELA 08: PERFIS SOBERANOS -->
+    <!-- TELA 08: PERFIS SOBERANOS + ACESSO CAPÍTULO 3 (PLAYLIST MESTRE .JSON) -->
     <section id="view-profiles" class="drawer-view">
       <div class="section-title">Perfis Soberanos</div>
-      <div class="section-sub">Crie, alterne, renomeie ou remova perfis independentes.</div>
+      <div class="section-sub">Crie, alterne, renomeie, remova perfis ou gerencie a Playlist Mestre (.JSON).</div>
+
+      <div class="item-card" style="border-color: var(--emerald);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--emerald);">🗂️ PLAYLIST MESTRE (.JSON) &amp; RECONHECIMENTO</div>
+            <div style="font-size:11px; color:var(--text-muted);">Exporta mapa leve sem vídeos • Mescla sem apagar dados • Pendentes</div>
+          </div>
+          <button type="button" class="chip-action" onclick="openPlaylistMasterModal()">Abrir</button>
+        </div>
+        <div class="cap3-stat-row" id="cap3-profiles-summary"></div>
+      </div>
 
       <div class="item-card">
         <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVO PERFIL</label>
@@ -808,16 +1216,121 @@
       </div>
 
       <div id="profiles-list"></div>
+
+      <footer class="ekeep-institutional-box" style="margin-top:16px;">
+        <div class="ekeep-links-row">
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('about')">Sobre / Quem Somos</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Serviço</button>
+        </div>
+        <div class="ekeep-channels-grid">
+          <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer">📷 @ekeeplabs</a>
+          <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer">💬 +55 99 8170-8409</a>
+        </div>
+        <div class="official-copyright-footer">
+          My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
+        </div>
+      </footer>
     </section>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
-    <nav class="nav-bar">
-      <button type="button" class="nav-item active" id="nav-feed" onclick="navigateTo('feed')">⌂<span>Feed</span></button>
-      <button type="button" class="nav-item" id="nav-acervo" onclick="navigateTo('acervo')">🔍<span>Acervo</span></button>
-      <button type="button" class="nav-item" id="nav-categories" onclick="navigateTo('categories')">+<span>Categorias</span></button>
-      <button type="button" class="nav-item" id="nav-profiles" onclick="navigateTo('profiles')">👤<span>Perfis</span></button>
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR — CAP. 4 · V. 2 (MODO ELEGANTE: 5 ÍCONES GRANDES SEM TEXTO) -->
+    <nav class="nav-bar" aria-label="Navegação principal">
+      <button type="button" class="nav-item active" id="nav-feed" aria-label="Feed" onclick="navigateTo('feed')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </button>
+      <button type="button" class="nav-item" id="nav-acervo" aria-label="Acervo" onclick="navigateTo('acervo')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="nav-item nav-camera" id="nav-camera" aria-label="Câmera ao vivo" onclick="openLiveCameraModal()">
+        <span class="cam-ring">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>
+        </span>
+      </button>
+      <button type="button" class="nav-item" id="nav-categories" aria-label="Categorias" onclick="navigateTo('categories')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+      <button type="button" class="nav-item" id="nav-profiles" aria-label="Perfis" onclick="navigateTo('profiles')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+      </button>
     </nav>
   </main>
+
+  <!-- MODAL PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE — LIVRO 4, CAP. 3 -->
+  <div id="playlist-master-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--emerald);">🗂️ PLAYLIST MESTRE (.JSON) • CAP. 3</strong>
+        <button type="button" class="chip-action danger" onclick="closePlaylistMasterModal()">✕</button>
+      </div>
+
+      <div class="cap3-stat-row" id="cap3-modal-stats"></div>
+
+      <div class="cap3-grid-2">
+        <button type="button" class="btn-gold" style="padding:10px; font-size:12px;" onclick="exportMasterPlaylistJson()">
+          ⬇ Exportar .JSON
+        </button>
+        <button type="button" class="btn-provider" style="padding:10px; font-size:12px;" onclick="triggerImportMasterJson()">
+          ⬆ Restaurar / Mesclar
+        </button>
+      </div>
+
+      <button type="button" class="btn-primary" style="margin-top:0; padding:11px; font-size:13px;" onclick="triggerOfflineVideoRecognition()">
+        🎯 Reconhecer Vídeos Offline (Lote / Individual)
+      </button>
+
+      <button type="button" class="chip-action gold" style="padding:8px 10px; text-align:left;" onclick="togglePendingResolverView()">
+        ⏳ Pendentes de Encaixe (<span id="cap3-pending-badge">0</span>) — Toque para resolver
+      </button>
+
+      <input type="file" id="cap3-json-file-input" accept=".json,application/json" style="display:none;" onchange="handleImportMasterJsonFile(event)" />
+      <input type="file" id="cap3-video-batch-input" accept="video/*,.mp4,.mkv,.webm,.mov,.3gp" multiple style="display:none;" onchange="handleOfflineVideoRecognitionBatch(event)" />
+
+      <div id="cap3-status-report" class="cap3-report">Modo Mesclar e Preservar (Opção B) ativo: o .json salva apenas perfis, categorias, posições e nomes/chaves de vídeo (sem vídeos pesados).</div>
+
+      <div id="cap3-pending-container" style="display:none; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CÂMERA AO VIVO (CAP. 4 · V. 2) -->
+  <div id="camera-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--emerald);">📷 CAPTURA AO VIVO</strong>
+        <button type="button" class="chip-action danger" aria-label="Fechar câmera" onclick="closeLiveCameraModal()">✕</button>
+      </div>
+
+      <div class="camera-stage">
+        <video id="live-camera-preview" autoplay muted playsinline></video>
+        <div id="camera-rec-badge" class="rec-badge">
+          <span class="rec-dot"></span>
+          <span id="camera-rec-timer">GRAVANDO 00:00</span>
+        </div>
+        <div id="camera-fallback-msg" style="display:none; padding:18px; text-align:center; font-size:12px; color:var(--text-muted); line-height:1.45;">
+          Câmera direta indisponível neste navegador. Use a captura nativa abaixo para gravar agora.
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:2px;">
+        <label for="camera-category">Categoria de Destino (<span id="camera-profile-badge"></span>)</label>
+        <select id="camera-category" class="form-control"></select>
+      </div>
+
+      <div class="form-group" style="margin-bottom:2px;">
+        <label for="camera-title">Título / Nota Rápida (Opcional)</label>
+        <input type="text" id="camera-title" class="form-control" placeholder="Ex: Ideia rápida ou resumo..." />
+      </div>
+
+      <div class="camera-controls-row" id="live-rec-buttons">
+        <button type="button" class="btn-gold" id="btn-switch-cam" onclick="switchCameraFacing()">🔄 Virar Câmera</button>
+        <button type="button" class="btn-primary" style="margin-top:0;" id="btn-toggle-rec" onclick="toggleLiveRecording()">⏺ Gravar</button>
+      </div>
+
+      <input type="file" id="native-camera-input" accept="video/*" capture="environment" style="display:none;" onchange="handleNativeCameraCapture(event)" />
+      <button type="button" class="btn-provider" style="width:100%;" onclick="document.getElementById('native-camera-input').click()">
+        📱 Usar Câmera Nativa do Aparelho
+      </button>
+    </div>
+  </div>
 
   <!-- MODAL DE NOTAS DE IMPACTO (MÚLTIPLAS POR VÍDEO) -->
   <div id="comments-modal" class="modal-overlay">
@@ -835,7 +1348,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE EDIÇÃO DE VÍDEO -->
+  <!-- MODAL DE EDIÇÃO DE VÍDEO (COM MOVER / COPIAR ENTRE PERFIS — LIVRO 4, CAP. 1, VERS. 1) -->
   <div id="edit-video-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -850,6 +1363,20 @@
       <div class="form-group" style="margin-bottom:4px;">
         <label for="edit-video-category">Categoria</label>
         <select id="edit-video-category" class="form-control"></select>
+      </div>
+      <div class="form-group" style="margin-bottom:4px;">
+        <label for="edit-video-profile">Perfil de Destino</label>
+        <select id="edit-video-profile" class="form-control"></select>
+        <div class="action-mode-row">
+          <label class="mode-pill">
+            <input type="radio" name="edit-profile-action" id="action-move" value="move" checked />
+            <span>↔️ Mover</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="edit-profile-action" id="action-copy" value="copy" />
+            <span>📋 Copiar</span>
+          </label>
+        </div>
       </div>
       <div class="form-group" style="margin-bottom:4px;">
         <label for="edit-video-desc">Descrição / Nota Geral</label>
@@ -872,10 +1399,18 @@
       <div class="item-card" style="margin-bottom:0;">
         <div style="font-size:11px; color:var(--text-muted);">USUÁRIO CONECTADO</div>
         <div id="modal-user-name" style="font-size:13px; font-weight:700; color:var(--emerald);">Soberano</div>
+        <div id="modal-user-audience" style="font-size:11px; color:var(--ekeep-blue-accent);">Modalidade: Indivíduo</div>
         <div id="modal-user-plan" style="font-size:11px; color:var(--gold);">Plano: Trial 7 Dias</div>
       </div>
       <button type="button" class="btn-gold" onclick="openSecurityModal()">🔒 Alterar Senha de Acesso</button>
+      <div class="ekeep-channels-grid">
+        <button type="button" class="ekeep-channel-btn" style="cursor:pointer;" onclick="closeUserMenu(); openInstitutionalModal('about');">🛡️ Sobre / Quem Somos</button>
+        <button type="button" class="ekeep-channel-btn" style="cursor:pointer;" onclick="closeUserMenu(); openInstitutionalModal('terms');">📄 Termos de Serviço</button>
+      </div>
       <button type="button" class="chip-action danger" style="padding:10px; text-align:center;" onclick="handleLogout()">🚪 Sair da Conta</button>
+      <div class="official-copyright-footer" style="margin-top:2px;">
+        My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
+      </div>
     </div>
   </div>
 
@@ -897,14 +1432,19 @@
   <script>
     const DB_NAME = "MyFeedOfflineDB";
     const DB_VERSION = 2;
+    const VIDEO_EXT_RE = /\.(mp4|mkv|webm|mov|avi|3gp|m4v|ts)$/i;
+    const DUP_SUFFIX_RE = /(?:\s*[\(\[\-_]\s*(\d+)\s*[\)\]]|\s+copia\s*(\d+))$/i;
+
     let db = null;
     let authMode = "register";
+    let selectedAudience = "Indivíduo";
     let selectedProvider = "Google";
     let currentVideos = [];
     let currentIndex = 0;
     let targetVideoIdToPlay = null;
     let pendingFilesBatch = [];
     const memoryMediaCache = new Map();
+    const pendingMatchFileRegistry = new Map();
     const activeObjectUrls = [];
 
     const DEFAULT_STATE = {
@@ -919,8 +1459,96 @@
         { name: "Direito & Estudo", desc: "Conteúdos de revisão" },
         { name: "Coleção Favorita", desc: "Cortes e curadoria pessoal" }
       ],
-      videosMeta: []
+      videosMeta: [],
+      playlistMaster: null,
+      pendingVideos: []
     };
+
+    function selectAudienceType(type, btnEl) {
+      selectedAudience = type;
+      document.querySelectorAll(".audience-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const nameLabel = document.getElementById("label-input-name");
+      const nameInput = document.getElementById("input-name");
+      if (nameLabel && nameInput) {
+        if (type === "Escolas") {
+          nameLabel.textContent = "Nome da Escola ou Responsável";
+          nameInput.placeholder = "Ex: Escola Municipal / Prof. Joas";
+        } else if (type === "Organizações & Grupos") {
+          nameLabel.textContent = "Nome da Organização ou Grupo";
+          nameInput.placeholder = "Ex: Instituto E-KEEP / Grupo de Estudos";
+        } else {
+          nameLabel.textContent = "Nome Completo";
+          nameInput.placeholder = "Ex: Joas Cruz de Sousa";
+        }
+      }
+    }
+
+    function openInstitutionalModal(tab = "about") {
+      switchInstitutionalTab(tab);
+      document.getElementById("institutional-modal").classList.add("active");
+    }
+
+    function closeInstitutionalModal() {
+      document.getElementById("institutional-modal").classList.remove("active");
+    }
+
+    function switchInstitutionalTab(tab) {
+      const isAbout = tab === "about";
+      document.getElementById("inst-tab-about").classList.toggle("active", isAbout);
+      document.getElementById("inst-tab-terms").classList.toggle("active", !isAbout);
+      document.getElementById("inst-content-about").style.display = isAbout ? "flex" : "none";
+      document.getElementById("inst-content-terms").style.display = isAbout ? "none" : "flex";
+    }
+
+    function analyzeVideoName(rawName) {
+      const originalName = String(rawName || "").trim();
+      const withoutExt = originalName.replace(VIDEO_EXT_RE, "").trim();
+
+      let dupIndex = 0;
+      let strippedDup = withoutExt;
+      const match = withoutExt.match(DUP_SUFFIX_RE);
+      if (match) {
+        const parsed = parseInt(match[1] || match[2] || "0", 10);
+        if (!Number.isNaN(parsed) && parsed > 0) {
+          dupIndex = parsed;
+          strippedDup = withoutExt.replace(DUP_SUFFIX_RE, "").trim();
+        }
+      }
+
+      const baseKey = strippedDup
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim()
+        .replace(/\s+/g, "_");
+
+      const exactKey = withoutExt
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      return {
+        originalName,
+        withoutExt,
+        baseKey: baseKey || "sem_nome",
+        exactKey: exactKey || "sem_nome",
+        dupIndex
+      };
+    }
+
+    function ensureVideoMetaFields(vid, fallbackOrder = 1) {
+      const sourceName = vid.fileName || vid.title || `video_${vid.id || fallbackOrder}.mp4`;
+      const info = analyzeVideoName(sourceName);
+      if (!vid.fileName) vid.fileName = sourceName;
+      if (!vid.baseKey) vid.baseKey = info.baseKey;
+      if (typeof vid.dupIndex !== "number") vid.dupIndex = info.dupIndex;
+      if (typeof vid.order !== "number" || vid.order < 1) vid.order = fallbackOrder;
+      return vid;
+    }
 
     function loadInitialState() {
       let saved = null;
@@ -930,12 +1558,16 @@
         saved = null;
       }
       if (saved) {
+        const metaList = Array.isArray(saved.videosMeta)
+          ? saved.videosMeta.map((v, idx) => ensureVideoMetaFields({ ...v }, idx + 1))
+          : [];
         return {
           ...DEFAULT_STATE,
           ...saved,
           profiles: Array.isArray(saved.profiles) && saved.profiles.length ? saved.profiles : DEFAULT_STATE.profiles,
           categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : DEFAULT_STATE.categories,
-          videosMeta: Array.isArray(saved.videosMeta) ? saved.videosMeta : []
+          videosMeta: metaList,
+          pendingVideos: Array.isArray(saved.pendingVideos) ? saved.pendingVideos : []
         };
       }
       return { ...DEFAULT_STATE };
@@ -1086,7 +1718,12 @@
           categories: Array.isArray(idbState.categories) && idbState.categories.length
             ? idbState.categories
             : appState.categories,
-          videosMeta: Array.isArray(mergedMeta) ? mergedMeta : []
+          videosMeta: Array.isArray(mergedMeta)
+            ? mergedMeta.map((v, idx) => ensureVideoMetaFields({ ...v }, idx + 1))
+            : [],
+          pendingVideos: Array.isArray(idbState.pendingVideos)
+            ? idbState.pendingVideos
+            : (Array.isArray(appState.pendingVideos) ? appState.pendingVideos : [])
         };
       }
 
@@ -1094,26 +1731,29 @@
         const knownIds = new Set(appState.videosMeta.map((v) => v.id));
         mediaMap.forEach((blob, id) => {
           if (!knownIds.has(id)) {
-            appState.videosMeta.push({
+            appState.videosMeta.push(ensureVideoMetaFields({
               id,
               profile: appState.activeProfile || DEFAULT_STATE.activeProfile,
               category: (appState.categories[0] && appState.categories[0].name) || "Geral & Insights",
               title: `Vídeo #${id}`,
+              fileName: `video_${id}.mp4`,
               description: "Recuperado do armazenamento local",
               reviews: 0,
               comments: []
-            });
+            }, appState.videosMeta.length + 1));
           }
         });
       }
 
       saveState();
       await persistStateSnapshotToIDB(appState);
+      refreshCap3SummaryBadges();
     }
 
     async function saveAllPersistence(stateObj = appState) {
       saveState();
       await persistStateSnapshotToIDB(stateObj);
+      refreshCap3SummaryBadges();
     }
 
     async function putMediaBlob(id, fileOrBlob) {
@@ -1238,11 +1878,12 @@
           showToast("Dados ou senha incorretos.");
           return;
         }
-        appState.session = { ...appState.account };
+        appState.session = { ...appState.account, audience: appState.account.audience || selectedAudience };
       } else {
         const account = {
-          name: nameInput || "Usuário Soberano",
+          name: nameInput || "Joas Cruz de Sousa",
           contact,
+          audience: selectedAudience,
           provider: "Local",
           plan: "Trial 7 Dias"
         };
@@ -1279,6 +1920,7 @@
       const sessionUser = {
         name: `Membro ${selectedProvider}`,
         contact: `${selectedProvider.toLowerCase()}@offline.local`,
+        audience: selectedAudience,
         provider: selectedProvider,
         plan: "Trial 7 Dias"
       };
@@ -1330,6 +1972,7 @@
       renderProfiles();
       renderCategories();
       populateCategorySelects();
+      refreshCap3SummaryBadges();
       await renderFeedSlides();
     }
 
@@ -1346,7 +1989,10 @@
         if (view === "acervo") renderAcervo();
         if (view === "categories") renderCategories();
         if (view === "upload") populateCategorySelects();
-        if (view === "profiles") renderProfiles();
+        if (view === "profiles") {
+          renderProfiles();
+          refreshCap3SummaryBadges();
+        }
       }
     }
 
@@ -1400,7 +2046,7 @@
             <div style="font-size:44px;">🎬</div>
             <div style="color:var(--gold); font-weight:800; font-size:16px;">Nenhum vídeo neste filtro</div>
             <div style="color:var(--text-muted); font-size:12px; max-width:280px;">
-              Perfil ativo: <strong style="color:var(--emerald);">${escapeHtml(appState.activeProfile)}</strong>. Importe vídeos em lote para começar.
+              Perfil ativo: <strong style="color:var(--emerald);">${escapeHtml(appState.activeProfile)}</strong>. Importe vídeos em lote ou grave pela câmera central.
             </div>
             <button type="button" class="btn-primary" style="max-width:230px;" onclick="navigateTo('upload')">+ Importar Vídeos</button>
           </div>
@@ -1424,7 +2070,7 @@
         slide.dataset.videoId = vid.id;
         slide.onclick = (ev) => toggleSlideCards(ev, slide);
 
-        let mediaHtml = `<div style="padding:20px; text-align:center; color:var(--gold); font-size:12px;">⚠️ Mídia não encontrada no banco local.</div>`;
+        let mediaHtml = `<div style="padding:20px; text-align:center; color:var(--gold); font-size:12px;">⚠️ Mídia não encaixada ainda (${escapeHtml(vid.fileName || vid.title)}). Use Reconhecer Vídeos em Perfis.</div>`;
         if (blob) {
           const objUrl = URL.createObjectURL(blob);
           activeObjectUrls.push(objUrl);
@@ -1527,6 +2173,664 @@
       showToast("Revisão registrada!");
     }
 
+    /* =====================================================================
+       LIVRO 4, CAPÍTULO 3 — PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE
+       Opção B: Mesclar e Preservar | Duplicatas ex.: (1) tratadas separadamente
+       ===================================================================== */
+    function buildMasterPlaylistSnapshot() {
+      const items = appState.videosMeta.map((v, idx) => {
+        const meta = ensureVideoMetaFields({ ...v }, idx + 1);
+        return {
+          id: meta.id,
+          profile: meta.profile,
+          category: meta.category,
+          order: meta.order,
+          title: meta.title,
+          fileName: meta.fileName,
+          baseKey: meta.baseKey,
+          exactKey: analyzeVideoName(meta.fileName).exactKey,
+          dupIndex: meta.dupIndex,
+          description: meta.description || "",
+          reviews: meta.reviews || 0,
+          comments: Array.isArray(meta.comments) ? meta.comments : []
+        };
+      });
+
+      return {
+        app: "My Feed Off Line",
+        product: "Um produto E-KEEP LABS",
+        owner: "Joas Cruz de Sousa",
+        chapter: "Livro 4, Capítulo 3",
+        mergeMode: "B_MERGE_PRESERVE",
+        exportedAt: new Date().toISOString(),
+        activeProfile: appState.activeProfile,
+        profiles: [...appState.profiles],
+        categories: [...appState.categories],
+        items
+      };
+    }
+
+    function refreshCap3SummaryBadges() {
+      const pendingList = Array.isArray(appState.pendingVideos) ? appState.pendingVideos : [];
+      const totalProfiles = appState.profiles.length;
+      const totalVideos = appState.videosMeta.length;
+
+      const summaryEl = document.getElementById("cap3-profiles-summary");
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <span class="cap3-pill">👤 ${totalProfiles} Perfis</span>
+          <span class="cap3-pill">🎬 ${totalVideos} Slots</span>
+          <span class="cap3-pill">⏳ ${pendingList.length} Pendentes</span>
+        `;
+      }
+
+      const modalStatsEl = document.getElementById("cap3-modal-stats");
+      if (modalStatsEl) {
+        modalStatsEl.innerHTML = `
+          <span class="cap3-pill">Perfis: ${totalProfiles}</span>
+          <span class="cap3-pill">Categorias: ${appState.categories.length}</span>
+          <span class="cap3-pill">Slots: ${totalVideos}</span>
+          <span class="cap3-pill">Pendentes: ${pendingList.length}</span>
+        `;
+      }
+
+      const pendingBadge = document.getElementById("cap3-pending-badge");
+      if (pendingBadge) {
+        pendingBadge.textContent = String(pendingList.length);
+      }
+    }
+
+    function setCap3Report(text) {
+      const el = document.getElementById("cap3-status-report");
+      if (el) el.textContent = text;
+    }
+
+    function openPlaylistMasterModal() {
+      refreshCap3SummaryBadges();
+      renderCap3PendingList();
+      document.getElementById("playlist-master-modal").classList.add("active");
+    }
+
+    function closePlaylistMasterModal() {
+      document.getElementById("playlist-master-modal").classList.remove("active");
+    }
+
+    function exportMasterPlaylistJson() {
+      const snapshot = buildMasterPlaylistSnapshot();
+      appState.playlistMaster = snapshot;
+      saveState();
+
+      const jsonText = JSON.stringify(snapshot, null, 2);
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `my-feed-offline-playlist-mestre-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showToast("Playlist Mestre (.json) exportada!");
+      setCap3Report(
+        `Exportado com sucesso (${snapshot.items.length} slots em ${snapshot.profiles.length} perfis).\n` +
+        `Arquivo leve sem blobs de vídeo, pronto para nova versão ou backup em 05_Archive_Versões.`
+      );
+    }
+
+    function triggerImportMasterJson() {
+      const input = document.getElementById("cap3-json-file-input");
+      if (!input) return;
+      input.value = "";
+      input.click();
+    }
+
+    async function handleImportMasterJsonFile(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        await applyMasterPlaylistMerge(parsed);
+      } catch (err) {
+        console.error(err);
+        showToast("Arquivo .json inválido.");
+        setCap3Report("Falha ao ler o arquivo .json selecionado.");
+      }
+    }
+
+    async function applyMasterPlaylistMerge(imported) {
+      if (!imported || !Array.isArray(imported.profiles)) {
+        showToast("Estrutura de perfis ausente no .json.");
+        return;
+      }
+
+      let addedProfiles = 0;
+      let addedCategories = 0;
+      let addedSlots = 0;
+
+      for (const pNameRaw of imported.profiles) {
+        const pName = String(pNameRaw || "").trim();
+        if (!pName) continue;
+        const exists = appState.profiles.some((p) => p.toLowerCase() === pName.toLowerCase());
+        if (!exists) {
+          appState.profiles.push(pName);
+          addedProfiles += 1;
+        }
+      }
+
+      if (Array.isArray(imported.categories)) {
+        for (const catItem of imported.categories) {
+          const catName = typeof catItem === "string"
+            ? catItem.trim()
+            : String((catItem && catItem.name) || "").trim();
+          if (!catName) continue;
+          const catDesc = typeof catItem === "object" && catItem && catItem.desc
+            ? String(catItem.desc)
+            : "Domínio restaurado da Playlist Mestre";
+          const existsCat = appState.categories.some((c) => c.name.toLowerCase() === catName.toLowerCase());
+          if (!existsCat) {
+            appState.categories.push({ name: catName, desc: catDesc });
+            addedCategories += 1;
+          }
+        }
+      }
+
+      const incomingItems = Array.isArray(imported.items) ? imported.items : [];
+      for (let i = 0; i < incomingItems.length; i++) {
+        const rawItem = incomingItems[i];
+        const profileName = String(rawItem.profile || appState.activeProfile || DEFAULT_STATE.activeProfile).trim();
+        if (!appState.profiles.some((p) => p.toLowerCase() === profileName.toLowerCase())) {
+          appState.profiles.push(profileName);
+          addedProfiles += 1;
+        }
+
+        const catName = String(rawItem.category || (appState.categories[0] && appState.categories[0].name) || "Geral & Insights").trim();
+        if (!appState.categories.some((c) => c.name.toLowerCase() === catName.toLowerCase())) {
+          appState.categories.push({ name: catName, desc: "Domínio restaurado da Playlist Mestre" });
+          addedCategories += 1;
+        }
+
+        const fileName = String(rawItem.fileName || rawItem.title || `video_${i + 1}.mp4`).trim();
+        const info = analyzeVideoName(fileName);
+        const order = typeof rawItem.order === "number" && rawItem.order > 0 ? rawItem.order : i + 1;
+        const baseKey = rawItem.baseKey || info.baseKey;
+        const dupIndex = typeof rawItem.dupIndex === "number" ? rawItem.dupIndex : info.dupIndex;
+
+        const alreadyExists = appState.videosMeta.some((existing) => {
+          const exInfo = ensureVideoMetaFields({ ...existing }, 1);
+          return (
+            exInfo.profile.toLowerCase() === profileName.toLowerCase() &&
+            exInfo.category.toLowerCase() === catName.toLowerCase() &&
+            exInfo.baseKey === baseKey &&
+            exInfo.dupIndex === dupIndex
+          );
+        });
+
+        if (!alreadyExists) {
+          const uniqueId = Date.now() + i + Math.floor(Math.random() * 500);
+          appState.videosMeta.push(ensureVideoMetaFields({
+            id: uniqueId,
+            profile: profileName,
+            category: catName,
+            order,
+            title: String(rawItem.title || info.withoutExt || fileName),
+            fileName,
+            baseKey,
+            dupIndex,
+            description: String(rawItem.description || ""),
+            reviews: Number(rawItem.reviews) || 0,
+            comments: Array.isArray(rawItem.comments) ? rawItem.comments : []
+          }, order));
+          addedSlots += 1;
+        }
+      }
+
+      appState.playlistMaster = imported;
+      await saveAllPersistence(appState);
+      renderProfiles();
+      renderCategories();
+      populateCategorySelects();
+
+      showToast("Playlist Mestre mesclada com sucesso!");
+      setCap3Report(
+        `Restauração concluída (Opção B — Mesclar e Preservar): nada local foi apagado.\n` +
+        `+${addedProfiles} perfil(is) • +${addedCategories} categoria(s) • +${addedSlots} slot(s) adicionados.`
+      );
+    }
+
+    function triggerOfflineVideoRecognition() {
+      const input = document.getElementById("cap3-video-batch-input");
+      if (!input) return;
+      input.value = "";
+      input.click();
+    }
+
+    async function handleOfflineVideoRecognitionBatch(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      if (!files.length) return;
+
+      const ordered = files
+        .map((file) => ({ file, info: analyzeVideoName(file.name) }))
+        .sort((a, b) => a.info.dupIndex - b.info.dupIndex);
+
+      let matchedCount = 0;
+      let pendingCount = 0;
+
+      for (const { file, info } of ordered) {
+        const candidates = appState.videosMeta.map((vid, idx) => {
+          const m = ensureVideoMetaFields(vid, idx + 1);
+          return { meta: m, index: idx };
+        }).filter(({ meta }) => {
+          const mInfo = analyzeVideoName(meta.fileName || meta.title);
+          return (
+            meta.baseKey === info.baseKey ||
+            mInfo.exactKey === info.exactKey ||
+            String(meta.title || "").toLowerCase() === file.name.toLowerCase()
+          );
+        });
+
+        let chosenEntry = null;
+        let ambiguous = false;
+
+        if (candidates.length === 1) {
+          chosenEntry = candidates[0];
+        } else if (candidates.length > 1) {
+          const exactDupMatches = candidates.filter(({ meta }) => {
+            const mDup = typeof meta.dupIndex === "number" ? meta.dupIndex : analyzeVideoName(meta.fileName || meta.title).dupIndex;
+            return mDup === info.dupIndex;
+          });
+          if (exactDupMatches.length === 1) {
+            chosenEntry = exactDupMatches[0];
+          } else {
+            ambiguous = true;
+          }
+        }
+
+        const alreadyHasBlob = chosenEntry
+          ? Boolean(memoryMediaCache.has(chosenEntry.meta.id) || (await getMediaBlob(chosenEntry.meta.id)))
+          : false;
+
+        if (chosenEntry && !ambiguous && !alreadyHasBlob) {
+          await putMediaBlob(chosenEntry.meta.id, file);
+          chosenEntry.meta.fileName = file.name;
+          chosenEntry.meta.baseKey = info.baseKey;
+          chosenEntry.meta.dupIndex = info.dupIndex;
+          if (!chosenEntry.meta.title) {
+            chosenEntry.meta.title = info.withoutExt || file.name;
+          }
+          matchedCount += 1;
+        } else {
+          const pendingId = `pend_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          const persistentBlob = new Blob([await file.arrayBuffer()], { type: file.type || "video/mp4" });
+          pendingMatchFileRegistry.set(pendingId, persistentBlob);
+          await putMediaBlob(pendingId, persistentBlob);
+
+          const suggested = chosenEntry ? chosenEntry.meta : (candidates[0] && candidates[0].meta) || null;
+          const reason = !chosenEntry
+            ? "Nome não encontrado na estrutura salva"
+            : ambiguous
+              ? "Duplicata/variação com múltiplos candidatos possíveis"
+              : "Slot correspondente já possui vídeo vinculado";
+
+          appState.pendingVideos.push({
+            id: pendingId,
+            fileName: file.name,
+            withoutExt: info.withoutExt,
+            baseKey: info.baseKey,
+            dupIndex: info.dupIndex,
+            reason,
+            suggestedProfile: suggested ? suggested.profile : appState.activeProfile,
+            suggestedCategory: suggested ? suggested.category : (appState.categories[0] && appState.categories[0].name) || "Geral & Insights",
+            suggestedOrder: suggested ? suggested.order : appState.videosMeta.length + 1
+          });
+          pendingCount += 1;
+        }
+      }
+
+      await saveAllPersistence(appState);
+      renderCap3PendingList();
+      showToast(`Reconhecimento: ${matchedCount} encaixado(s), ${pendingCount} pendente(s).`);
+      setCap3Report(
+        `Lote processado (${files.length} arquivo(s)):\n` +
+        `• Encaixados automaticamente: ${matchedCount}\n` +
+        `• Enviados para Pendentes: ${pendingCount}`
+      );
+    }
+
+    function togglePendingResolverView(forceOpen = false) {
+      const container = document.getElementById("cap3-pending-container");
+      if (!container) return;
+      if (forceOpen) {
+        container.style.display = "flex";
+      } else {
+        container.style.display = container.style.display === "none" ? "flex" : "none";
+      }
+      if (container.style.display === "flex") {
+        renderCap3PendingList();
+      }
+    }
+
+    function renderCap3PendingList() {
+      const container = document.getElementById("cap3-pending-container");
+      refreshCap3SummaryBadges();
+      if (!container) return;
+
+      const list = Array.isArray(appState.pendingVideos) ? appState.pendingVideos : [];
+      if (list.length === 0) {
+        container.innerHTML = `<div class="item-card" style="margin-bottom:0; font-size:12px; color:var(--text-muted);">Nenhum vídeo aguardando encaixe em Pendentes.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const profOpts = appState.profiles.map((p) => {
+          const sel = p === item.suggestedProfile ? "selected" : "";
+          return `<option value="${escapeAttr(p)}" ${sel}>${escapeHtml(p)}</option>`;
+        }).join("");
+
+        const catOpts = appState.categories.map((c) => {
+          const sel = c.name === item.suggestedCategory ? "selected" : "";
+          return `<option value="${escapeAttr(c.name)}" ${sel}>${escapeHtml(c.name)}</option>`;
+        }).join("");
+
+        return `
+          <div class="item-card" style="margin-bottom:0;" data-pending-idx="${idx}">
+            <div style="font-size:12px; font-weight:800; color:var(--gold);">${escapeHtml(item.fileName)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">Motivo: ${escapeHtml(item.reason || "Encaixe manual")}</div>
+            <div class="cap3-grid-2">
+              <div>
+                <label style="font-size:10px; color:var(--gold); font-weight:700;">PERFIL</label>
+                <select class="form-control cap3-p-prof" style="padding:8px; font-size:12px;">${profOpts}</select>
+              </div>
+              <div>
+                <label style="font-size:10px; color:var(--gold); font-weight:700;">CATEGORIA</label>
+                <select class="form-control cap3-p-cat" style="padding:8px; font-size:12px;">${catOpts}</select>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:10px; color:var(--gold); font-weight:700;">POSIÇÃO (#)</label>
+              <input type="number" min="1" class="form-control cap3-p-order" style="padding:8px; font-size:12px;" value="${item.suggestedOrder || 1}" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-primary" style="margin-top:0; padding:9px; font-size:12px;" onclick="confirmPendingPlacement(${idx})">Encaixar Agora</button>
+              <button type="button" class="chip-action danger" onclick="discardPendingItem(${idx})">Remover</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function confirmPendingPlacement(idx) {
+      const list = appState.pendingVideos || [];
+      const item = list[idx];
+      if (!item) return;
+
+      const card = document.querySelector(`#cap3-pending-container [data-pending-idx="${idx}"]`);
+      const profile = card ? card.querySelector(".cap3-p-prof").value : (item.suggestedProfile || appState.activeProfile);
+      const category = card ? card.querySelector(".cap3-p-cat").value : (item.suggestedCategory || (appState.categories[0] && appState.categories[0].name) || "Geral & Insights");
+      const order = card ? Math.max(1, parseInt(card.querySelector(".cap3-p-order").value, 10) || 1) : 1;
+
+      let blob = pendingMatchFileRegistry.get(item.id) || (await getMediaBlob(item.id));
+      const newVideoId = Date.now() + Math.floor(Math.random() * 900 + 100);
+
+      if (blob) {
+        await putMediaBlob(newVideoId, blob);
+        await removeMediaBlob(item.id);
+        pendingMatchFileRegistry.delete(item.id);
+      }
+
+      const info = analyzeVideoName(item.fileName);
+      appState.videosMeta.unshift(ensureVideoMetaFields({
+        id: newVideoId,
+        profile,
+        category,
+        order,
+        title: item.withoutExt || item.fileName,
+        fileName: item.fileName,
+        baseKey: info.baseKey,
+        dupIndex: info.dupIndex,
+        description: "Encaixado manualmente via Pendentes (Cap. 3)",
+        reviews: 0,
+        comments: []
+      }, order));
+
+      appState.pendingVideos.splice(idx, 1);
+      await saveAllPersistence(appState);
+      renderCap3PendingList();
+      showToast(`"${item.fileName}" encaixado em ${profile}!`);
+      setCap3Report(`Encaixado em ${profile} > ${category} (posição #${order}).`);
+    }
+
+    async function discardPendingItem(idx) {
+      const list = appState.pendingVideos || [];
+      const item = list[idx];
+      if (!item) return;
+      pendingMatchFileRegistry.delete(item.id);
+      await removeMediaBlob(item.id);
+      appState.pendingVideos.splice(idx, 1);
+      await saveAllPersistence(appState);
+      renderCap3PendingList();
+      showToast("Item pendente removido.");
+    }
+
+    /* CÂMERA AO VIVO (CAP. 4 · V. 2 — MODO ELEGANTE) */
+    let liveCameraStream = null;
+    let liveMediaRecorder = null;
+    let liveRecordedChunks = [];
+    let cameraFacingMode = "environment";
+    let cameraRecTimerInterval = null;
+    let cameraRecSeconds = 0;
+
+    async function openLiveCameraModal() {
+      document.getElementById("camera-profile-badge").textContent = appState.activeProfile;
+      document.getElementById("camera-title").value = "";
+      const camCatSel = document.getElementById("camera-category");
+      camCatSel.innerHTML = "";
+      appState.categories.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.name;
+        opt.textContent = c.name;
+        if (appState.activeCategoryFilter !== "ALL" && c.name === appState.activeCategoryFilter) {
+          opt.selected = true;
+        }
+        camCatSel.appendChild(opt);
+      });
+
+      document.getElementById("camera-modal").classList.add("active");
+      await startLiveCameraStream();
+    }
+
+    async function startLiveCameraStream() {
+      stopLiveCameraStream();
+      const previewEl = document.getElementById("live-camera-preview");
+      const fallbackMsg = document.getElementById("camera-fallback-msg");
+      const recBtns = document.getElementById("live-rec-buttons");
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        previewEl.style.display = "none";
+        fallbackMsg.style.display = "block";
+        recBtns.style.display = "none";
+        return;
+      }
+
+      try {
+        liveCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: cameraFacingMode },
+          audio: true
+        });
+        previewEl.style.display = "block";
+        fallbackMsg.style.display = "none";
+        recBtns.style.display = "grid";
+        previewEl.srcObject = liveCameraStream;
+        await previewEl.play().catch(() => {});
+      } catch (_) {
+        try {
+          liveCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+          previewEl.style.display = "block";
+          fallbackMsg.style.display = "none";
+          recBtns.style.display = "grid";
+          previewEl.srcObject = liveCameraStream;
+          await previewEl.play().catch(() => {});
+        } catch (err) {
+          previewEl.style.display = "none";
+          fallbackMsg.style.display = "block";
+          recBtns.style.display = "none";
+        }
+      }
+    }
+
+    function stopLiveCameraStream() {
+      clearInterval(cameraRecTimerInterval);
+      document.getElementById("camera-rec-badge").classList.remove("active");
+      const recBtn = document.getElementById("btn-toggle-rec");
+      if (recBtn) recBtn.textContent = "⏺ Gravar";
+
+      if (liveMediaRecorder && liveMediaRecorder.state !== "inactive") {
+        try { liveMediaRecorder.stop(); } catch (_) {}
+      }
+      liveMediaRecorder = null;
+
+      if (liveCameraStream) {
+        liveCameraStream.getTracks().forEach((t) => {
+          try { t.stop(); } catch (_) {}
+        });
+        liveCameraStream = null;
+      }
+      const previewEl = document.getElementById("live-camera-preview");
+      if (previewEl) previewEl.srcObject = null;
+    }
+
+    function closeLiveCameraModal() {
+      stopLiveCameraStream();
+      document.getElementById("camera-modal").classList.remove("active");
+    }
+
+    async function switchCameraFacing() {
+      if (liveMediaRecorder && liveMediaRecorder.state === "recording") {
+        showToast("Pare a gravação antes de virar a câmera.");
+        return;
+      }
+      cameraFacingMode = cameraFacingMode === "environment" ? "user" : "environment";
+      await startLiveCameraStream();
+    }
+
+    function formatRecTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleLiveRecording() {
+      if (!liveCameraStream) {
+        showToast("Use o botão da câmera nativa abaixo.");
+        return;
+      }
+
+      const recBtn = document.getElementById("btn-toggle-rec");
+      const recBadge = document.getElementById("camera-rec-badge");
+      const recTimer = document.getElementById("camera-rec-timer");
+
+      if (liveMediaRecorder && liveMediaRecorder.state === "recording") {
+        liveMediaRecorder.stop();
+        recBtn.textContent = "⏳ Salvando...";
+        recBtn.disabled = true;
+        return;
+      }
+
+      liveRecordedChunks = [];
+      let options = {};
+      if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported) {
+        if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) {
+          options = { mimeType: "video/webm;codecs=vp8,opus" };
+        } else if (MediaRecorder.isTypeSupported("video/webm")) {
+          options = { mimeType: "video/webm" };
+        } else if (MediaRecorder.isTypeSupported("video/mp4")) {
+          options = { mimeType: "video/mp4" };
+        }
+      }
+
+      try {
+        liveMediaRecorder = new MediaRecorder(liveCameraStream, options);
+      } catch (_) {
+        liveMediaRecorder = new MediaRecorder(liveCameraStream);
+      }
+
+      liveMediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) {
+          liveRecordedChunks.push(e.data);
+        }
+      };
+
+      liveMediaRecorder.onstop = async () => {
+        clearInterval(cameraRecTimerInterval);
+        recBadge.classList.remove("active");
+        const mime = (liveMediaRecorder && liveMediaRecorder.mimeType) || "video/webm";
+        const recordedBlob = new Blob(liveRecordedChunks, { type: mime });
+        recBtn.disabled = false;
+        recBtn.textContent = "⏺ Gravar";
+        if (recordedBlob.size > 0) {
+          await saveCapturedVideoBlob(recordedBlob);
+        }
+      };
+
+      liveMediaRecorder.start(250);
+      cameraRecSeconds = 0;
+      recTimer.textContent = "GRAVANDO 00:00";
+      recBadge.classList.add("active");
+      recBtn.textContent = "⏹ Parar & Salvar";
+
+      cameraRecTimerInterval = setInterval(() => {
+        cameraRecSeconds += 1;
+        recTimer.textContent = `GRAVANDO ${formatRecTime(cameraRecSeconds)}`;
+      }, 1000);
+    }
+
+    async function handleNativeCameraCapture(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      await saveCapturedVideoBlob(file);
+    }
+
+    async function saveCapturedVideoBlob(blobOrFile) {
+      const id = Date.now();
+      const category = document.getElementById("camera-category").value || (appState.categories[0] && appState.categories[0].name) || "Geral & Insights";
+      const customTitle = document.getElementById("camera-title").value.trim();
+      const now = new Date();
+      const stamp = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      const title = customTitle || `Captura Ao Vivo (${stamp})`;
+      const fileName = (blobOrFile && blobOrFile.name) ? blobOrFile.name : `${title}.webm`;
+
+      await putMediaBlob(id, blobOrFile);
+      appState.videosMeta.unshift(ensureVideoMetaFields({
+        id,
+        profile: appState.activeProfile,
+        category,
+        order: 1,
+        title,
+        fileName,
+        description: "Gravado ao vivo no app",
+        reviews: 0,
+        comments: []
+      }, 1));
+
+      if (appState.activeCategoryFilter !== "ALL" && appState.activeCategoryFilter !== category) {
+        appState.activeCategoryFilter = "ALL";
+      }
+
+      await saveAllPersistence(appState);
+      closeLiveCameraModal();
+      showToast("Captura salva no feed!");
+      await playVideoInFeed(id, appState.activeProfile);
+    }
+
     /* NOTAS DE IMPACTO MÚLTIPLAS */
     function openCommentsModal(videoId) {
       const vid = appState.videosMeta.find((v) => v.id === videoId);
@@ -1597,7 +2901,7 @@
       if (badge) badge.textContent = vid.comments.length;
     }
 
-    /* EDIÇÃO COMPLETA E EXCLUSÃO DE VÍDEO */
+    /* EDIÇÃO COMPLETA, MOVER/COPIAR ENTRE PERFIS E EXCLUSÃO DE VÍDEO */
     function openEditVideoModal(videoId) {
       const vid = appState.videosMeta.find((v) => v.id === videoId);
       if (!vid) return;
@@ -1615,6 +2919,24 @@
         sel.appendChild(opt);
       });
 
+      const profSel = document.getElementById("edit-video-profile");
+      profSel.innerHTML = "";
+      const profilesList = Array.isArray(appState.profiles) && appState.profiles.length
+        ? appState.profiles
+        : [vid.profile || appState.activeProfile];
+      profilesList.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p === vid.profile ? `${p} (atual)` : p;
+        if (p === vid.profile) opt.selected = true;
+        profSel.appendChild(opt);
+      });
+
+      const moveRadio = document.getElementById("action-move");
+      const copyRadio = document.getElementById("action-copy");
+      if (moveRadio) moveRadio.checked = true;
+      if (copyRadio) copyRadio.checked = false;
+
       document.getElementById("edit-video-modal").classList.add("active");
     }
 
@@ -1626,17 +2948,49 @@
       const id = Number(document.getElementById("edit-video-id").value);
       const newTitle = document.getElementById("edit-video-title").value.trim();
       const newCat = document.getElementById("edit-video-category").value;
+      const targetProfile = document.getElementById("edit-video-profile").value;
+      const actionInput = document.querySelector('input[name="edit-profile-action"]:checked');
+      const profileAction = actionInput ? actionInput.value : "move";
       const newDesc = document.getElementById("edit-video-desc").value.trim();
       const vid = appState.videosMeta.find((v) => v.id === id);
       if (!vid || !newTitle) return;
 
+      const oldProfile = vid.profile;
+      const isDifferentProfile = targetProfile && targetProfile !== oldProfile;
+
       vid.title = newTitle;
       vid.category = newCat;
       vid.description = newDesc;
+
+      let toastMsg = "Vídeo atualizado!";
+
+      if (isDifferentProfile && profileAction === "copy") {
+        const sourceBlob = await getMediaBlob(vid.id);
+        const copiedId = Date.now() + Math.floor(Math.random() * 900 + 100);
+        if (sourceBlob) {
+          await putMediaBlob(copiedId, sourceBlob);
+        }
+        appState.videosMeta.unshift(ensureVideoMetaFields({
+          id: copiedId,
+          profile: targetProfile,
+          category: newCat,
+          title: newTitle,
+          fileName: vid.fileName || newTitle,
+          description: newDesc,
+          reviews: 0,
+          comments: Array.isArray(vid.comments) ? JSON.parse(JSON.stringify(vid.comments)) : []
+        }, 1));
+        toastMsg = `Copiado para "${targetProfile}"!`;
+      } else if (isDifferentProfile) {
+        vid.profile = targetProfile;
+        toastMsg = `Movido para "${targetProfile}"!`;
+      }
+
       await saveAllPersistence(appState);
       closeEditVideoModal();
-      showToast("Vídeo atualizado!");
+      showToast(toastMsg);
       if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
+      if (document.getElementById("view-profiles").classList.contains("active")) renderProfiles();
       await renderFeedSlides();
     }
 
@@ -1647,8 +3001,11 @@
     }
 
     async function deleteVideoById(id) {
-      await removeMediaBlob(id);
       appState.videosMeta = appState.videosMeta.filter((v) => v.id !== id);
+      const anyRemainingWithSameMediaId = appState.videosMeta.some((v) => v.id === id);
+      if (!anyRemainingWithSameMediaId) {
+        await removeMediaBlob(id);
+      }
       await saveAllPersistence(appState);
       showToast("Vídeo removido!");
       if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
@@ -1842,15 +3199,17 @@
           const id = Date.now() + i;
           if (i === 0) firstAddedId = id;
           await putMediaBlob(id, file);
-          appState.videosMeta.unshift({
+          appState.videosMeta.unshift(ensureVideoMetaFields({
             id,
             profile: appState.activeProfile,
             category,
+            order: i + 1,
             title: file.name,
+            fileName: file.name,
             description: note,
             reviews: 0,
             comments: []
-          });
+          }, i + 1));
         }
 
         if (appState.activeCategoryFilter !== "ALL" && appState.activeCategoryFilter !== category) {
@@ -1962,8 +3321,9 @@
 
     /* MENU DE CONTA E SENHA */
     function openUserMenu() {
-      const u = appState.session || appState.account || { name: "Soberano", plan: "Trial 7 Dias" };
+      const u = appState.session || appState.account || { name: "Soberano", audience: "Indivíduo", plan: "Trial 7 Dias" };
       document.getElementById("modal-user-name").textContent = u.name;
+      document.getElementById("modal-user-audience").textContent = `Modalidade: ${u.audience || "Indivíduo"}`;
       document.getElementById("modal-user-plan").textContent = `Plano: ${u.plan || "Trial 7 Dias"}`;
       document.getElementById("user-menu-modal").classList.add("active");
     }
