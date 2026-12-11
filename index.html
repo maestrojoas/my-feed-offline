@@ -414,6 +414,100 @@
       margin-bottom: 4px;
     }
 
+    
+    /* PLANOS & CHECKOUT PIX (ativação por código) */
+    .act-status { font-size: 11.5px; line-height: 1.45; color: var(--text-muted); white-space: pre-line; }
+    .act-id-box { font-family: monospace; font-size: 13px; letter-spacing: 0.5px; color: var(--emerald); background: #111917; border: 1px solid rgba(53, 211, 154, 0.25); border-radius: 8px; padding: 9px; word-break: break-all; text-align: center; user-select: all; }
+    .act-error { color: #ff8a80; font-size: 11.5px; font-weight: 700; line-height: 1.35; min-height: 14px; }
+    details.act-pix summary { cursor: pointer; font-size: 12px; font-weight: 800; color: var(--gold); padding: 6px 0; }
+    .pix-qr-box svg { display: block; width: 210px; height: 210px; }
+    .test-build-badge { position: fixed; top: 4px; left: 4px; z-index: 9999; background: #b3261e; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; pointer-events: none; letter-spacing: 0.5px; }
+
+    .plan-option-card {
+      background: var(--bg-deep);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .plan-option-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .plan-opt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .plan-opt-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .plan-opt-price {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .pix-checkout-box {
+      background: #080c0b;
+      border: 1px dashed var(--emerald);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pix-qr-box {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 0 auto;
+    }
+
+    .pix-code-box {
+      font-family: monospace;
+      font-size: 10px;
+      color: var(--emerald);
+      background: #111917;
+      border: 1px solid rgba(53, 211, 154, 0.25);
+      border-radius: 8px;
+      padding: 8px;
+      word-break: break-all;
+      text-align: left;
+    }
+
+    .pix-receipt-note {
+      font-size: 11px;
+      color: #dce9f8;
+      background: rgba(16, 33, 59, 0.72);
+      border: 1px solid var(--ekeep-blue-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .pix-whatsapp-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
     /* TELA 04: FEED IMERSIVO COM GAP MÍNIMO E CARDS RENTES ÀS BORDAS */
     #app-shell {
       display: none;
@@ -1326,7 +1420,7 @@
       </div>
 
       <input type="file" id="native-camera-input" accept="video/*" capture="environment" style="display:none;" onchange="handleNativeCameraCapture(event)" />
-      <button type="button" class="btn-provider" style="width:100%;" onclick="document.getElementById('native-camera-input').click()">
+      <button type="button" class="btn-provider" style="width:100%;" onclick="openNativeCameraGuarded()">
         📱 Usar Câmera Nativa do Aparelho
       </button>
     </div>
@@ -1345,6 +1439,77 @@
         <input type="text" id="new-comment-input" class="form-control" placeholder="Digite uma frase ou ideia marcante..." />
         <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 14px;" onclick="addCommentSubmit()">Anotar</button>
       </div>
+    </div>
+  </div>
+
+  
+  <!-- MODAL DE ATIVAÇÃO POR CÓDIGO (E-KEEP LABS) -->
+  <div id="activation-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">🔑 ATIVAR PLANO • MY FEED OFF LINE</strong>
+        <button type="button" class="chip-action danger" onclick="closeActivationModal()">✕</button>
+      </div>
+
+      <div class="act-status" id="act-status"></div>
+
+      <div style="font-size:10.5px; color:var(--text-muted); font-weight:700;">ID deste aparelho (informe ao pedir o código):</div>
+      <div class="act-id-box" id="act-device-id"></div>
+      <button type="button" class="btn-provider" style="padding:9px; font-size:12px;" onclick="copyDeviceId()">Copiar ID do aparelho</button>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="act-code-input">Código de ativação</label>
+        <textarea id="act-code-input" class="form-control" rows="3" placeholder="Cole aqui o código recebido (MFO1.…)" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+      <div class="act-error" id="act-code-error"></div>
+      <button type="button" class="btn-gold" id="act-submit-btn" onclick="submitActivationCode()">Validar e ativar</button>
+
+<!--BUILD:PIX:START-->
+      <details class="act-pix">
+        <summary>Ainda não tem código? Pagar via Pix</summary>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+          <div style="font-size:11px; color:var(--text-muted); line-height:1.4;">Escolha o plano, pague o Pix e envie o <strong>comprovante + o ID do aparelho</strong> para receber seu código.</div>
+          <button type="button" class="plan-option-card" id="plan-card-mensal" onclick="selectUpgradePlan('mensal')">
+            <div>
+              <div class="plan-opt-title">Mensal</div>
+              <div class="plan-opt-sub">30 dias • Perfis, categorias e vídeos ilimitados</div>
+            </div>
+            <div class="plan-opt-price">R$ 9,90</div>
+          </button>
+          <button type="button" class="plan-option-card" id="plan-card-trimestral" onclick="selectUpgradePlan('trimestral')">
+            <div>
+              <div class="plan-opt-title">Trimestral</div>
+              <div class="plan-opt-sub">90 dias • R$ 8,30/mês • Economia de 16%</div>
+            </div>
+            <div class="plan-opt-price">R$ 24,90</div>
+          </button>
+          <button type="button" class="plan-option-card selected" id="plan-card-anual" onclick="selectUpgradePlan('anual')">
+            <div>
+              <div class="plan-opt-title">Anual ★ Melhor Valor</div>
+              <div class="plan-opt-sub">365 dias • R$ 6,66/mês • Economia de 33%</div>
+            </div>
+            <div class="plan-opt-price">R$ 79,90</div>
+          </button>
+
+          <div class="pix-checkout-box">
+            <div style="font-size:11px; font-weight:800; color:var(--emerald);" id="upgrade-selected-title">Plano Anual — Valor Fixo R$ 79,90</div>
+            <div class="pix-qr-box" id="upgrade-qr"></div>
+            <div class="pix-receipt-note">
+              <strong>Identificação na câmera e no extrato:</strong> ao apontar a câmera ou conferir o comprovante, o pagamento aparece vinculado a <strong>E-KEEP LABS / MY FEED OFF LINE</strong> e ao recebedor <strong>JOAS CRUZ DE SOUSA</strong> (Bradesco). Este QR Code já possui <strong id="upgrade-fixed-amount-label">valor fixo de R$ 79,90</strong> — não precisa digitar valor na hora.
+            </div>
+            <div style="font-size:10.5px; color:var(--text-muted); text-align:left; font-weight:700;">Pix Copia e Cola (valor pronto):</div>
+            <div class="pix-code-box" id="upgrade-brcode-text"></div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+              <button type="button" class="btn-primary" style="margin-top:0; padding:9px; font-size:12px;" onclick="copyUpgradePixCode()">Copiar Pix</button>
+              <button type="button" class="btn-provider" style="padding:9px; font-size:12px;" onclick="copyUpgradePixKey()">Copiar Chave</button>
+            </div>
+            <div class="pix-whatsapp-hint">
+              Envie o comprovante e o ID do aparelho no WhatsApp (<strong>+55 99 8170-8409</strong>). O código chega pronto para colar acima.
+            </div>
+          </div>
+        </div>
+      </details>
+<!--BUILD:PIX:END-->
     </div>
   </div>
 
@@ -1402,6 +1567,7 @@
         <div id="modal-user-audience" style="font-size:11px; color:var(--ekeep-blue-accent);">Modalidade: Indivíduo</div>
         <div id="modal-user-plan" style="font-size:11px; color:var(--gold);">Plano: Trial 7 Dias</div>
       </div>
+      <button type="button" class="btn-gold" onclick="openActivationModal()">🔑 Ativar Plano / Meu ID</button>
       <button type="button" class="btn-gold" onclick="openSecurityModal()">🔒 Alterar Senha de Acesso</button>
       <div class="ekeep-channels-grid">
         <button type="button" class="ekeep-channel-btn" style="cursor:pointer;" onclick="closeUserMenu(); openInstitutionalModal('about');">🛡️ Sobre / Quem Somos</button>
@@ -1430,8 +1596,16 @@
   </div>
 
   <script>
-    const DB_NAME = "MyFeedOfflineDB";
+    const BUILD_CHANNEL = "direct";
+    const STORAGE_PREFIX = "mfo";
+    const APP_VERSION = "3.0.0";
+    const ACTIVATION_PUBLIC_KEYS = {"1":"BNJts3kaD9xubtj4TPhaY_um5icqF-YtyHw1zNykyw3I9PhrGcgQFjOOemFp5YMGm7yU-NiE_8HpJD42xKwLPqU"};
+    const DB_NAME = STORAGE_PREFIX === "mfo" ? "MyFeedOfflineDB" : STORAGE_PREFIX + "_MyFeedOfflineDB";
     const DB_VERSION = 2;
+    const LS_STATE = STORAGE_PREFIX + "_state";
+    const LS_DEVICE = STORAGE_PREFIX + "_device_id";
+    const LS_LICENSE = STORAGE_PREFIX + "_license";
+    const LS_LAST_SEEN = STORAGE_PREFIX + "_last_seen";
     const VIDEO_EXT_RE = /\.(mp4|mkv|webm|mov|avi|3gp|m4v|ts)$/i;
     const DUP_SUFFIX_RE = /(?:\s*[\(\[\-_]\s*(\d+)\s*[\)\]]|\s+copia\s*(\d+))$/i;
 
@@ -1553,7 +1727,7 @@
     function loadInitialState() {
       let saved = null;
       try {
-        saved = JSON.parse(localStorage.getItem("mfo_state") || "null");
+        saved = JSON.parse(localStorage.getItem(LS_STATE) || "null");
       } catch (_) {
         saved = null;
       }
@@ -1577,7 +1751,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("mfo_state", JSON.stringify(appState));
+        localStorage.setItem(LS_STATE, JSON.stringify(appState));
       } catch (err) {
         console.warn("Falha ao persistir estado no localStorage:", err);
       }
@@ -1830,17 +2004,38 @@
     window.addEventListener("DOMContentLoaded", async () => {
       await initDB();
       await hydratePersistentData();
+      try {
+        await ensureDeviceId();
+        await loadLastSeen();
+        sanitizeLegacyPremium();
+        await loadLicense();
+        await touchLastSeen(true);
+      } catch (err) {
+        console.warn("Ativação indisponível nesta abertura (app segue no plano grátis):", err);
+      }
+      if (STORAGE_PREFIX !== "mfo") {
+        const badge = document.createElement("div");
+        badge.className = "test-build-badge";
+        badge.textContent = "BUILD DE TESTE";
+        document.body.appendChild(badge);
+      }
       setTimeout(async () => {
         document.getElementById("splash-screen").classList.add("hidden");
         if (appState.session) {
           await enterApp();
         }
+        if (licenseState.has && !isUserPremiumActive()) {
+          showToast(`Plano ${licenseState.label} vencido em ${fmtDateMs(licenseState.expiresAtMs)}. Voltou ao grátis; nada foi apagado.`);
+        }
       }, 1200);
+      setInterval(() => { touchLastSeen(); }, 300000);
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         saveAllPersistence(appState);
+      } else {
+        touchLastSeen();
       }
     });
 
@@ -1985,7 +2180,8 @@
         renderFeedSlides();
       } else {
         document.getElementById(`view-${view}`).classList.add("active");
-        document.getElementById(`nav-${view}`).classList.add("active");
+        const navEl = document.getElementById(`nav-${view}`);
+        if (navEl) navEl.classList.add("active");
         if (view === "acervo") renderAcervo();
         if (view === "categories") renderCategories();
         if (view === "upload") populateCategorySelects();
@@ -2092,6 +2288,7 @@
             ${vid.description ? `<div class="video-note">${escapeHtml(vid.description)}</div>` : ""}
           </div>
 
+
           <div class="slide-card-bottom">
             <div class="video-actions">
               <button type="button" class="chip-action" onclick="event.stopPropagation(); markVideoReviewed(${vid.id})">
@@ -2150,9 +2347,10 @@
       const slides = viewport.querySelectorAll(".video-slide");
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
+          const idx = Number(entry.target.dataset.index) || 0;
           const video = entry.target.querySelector("video");
           if (entry.isIntersecting) {
-            currentIndex = Number(entry.target.dataset.index) || 0;
+            currentIndex = idx;
             playVideoAuto(video);
           } else if (video) {
             video.pause();
@@ -2311,6 +2509,7 @@
       let addedProfiles = 0;
       let addedCategories = 0;
       let addedSlots = 0;
+      let skippedByLimit = 0;
 
       for (const pNameRaw of imported.profiles) {
         const pName = String(pNameRaw || "").trim();
@@ -2370,7 +2569,9 @@
           );
         });
 
-        if (!alreadyExists) {
+        if (!alreadyExists && freeSlotsLeft() < 1) {
+          skippedByLimit += 1;
+        } else if (!alreadyExists) {
           const uniqueId = Date.now() + i + Math.floor(Math.random() * 500);
           appState.videosMeta.push(ensureVideoMetaFields({
             id: uniqueId,
@@ -2398,8 +2599,10 @@
       showToast("Playlist Mestre mesclada com sucesso!");
       setCap3Report(
         `Restauração concluída (Opção B — Mesclar e Preservar): nada local foi apagado.\n` +
-        `+${addedProfiles} perfil(is) • +${addedCategories} categoria(s) • +${addedSlots} slot(s) adicionados.`
+        `+${addedProfiles} perfil(is) • +${addedCategories} categoria(s) • +${addedSlots} slot(s) adicionados.` +
+        (skippedByLimit ? `\n⚠ ${skippedByLimit} slot(s) NÃO adicionados: limite de ${FREE_VIDEO_LIMIT} vídeos do plano grátis. Seu .json não foi alterado.` : "")
       );
+      if (skippedByLimit) notifyLimitReached();
     }
 
     function triggerOfflineVideoRecognition() {
@@ -2568,6 +2771,7 @@
       const list = appState.pendingVideos || [];
       const item = list[idx];
       if (!item) return;
+      if (freeSlotsLeft() < 1) { notifyLimitReached(); return; }
 
       const card = document.querySelector(`#cap3-pending-container [data-pending-idx="${idx}"]`);
       const profile = card ? card.querySelector(".cap3-p-prof").value : (item.suggestedProfile || appState.activeProfile);
@@ -2626,6 +2830,7 @@
     let cameraRecSeconds = 0;
 
     async function openLiveCameraModal() {
+      if (freeSlotsLeft() < 1) { notifyLimitReached(); return; }
       document.getElementById("camera-profile-badge").textContent = appState.activeProfile;
       document.getElementById("camera-title").value = "";
       const camCatSel = document.getElementById("camera-category");
@@ -2800,6 +3005,7 @@
     }
 
     async function saveCapturedVideoBlob(blobOrFile) {
+      if (freeSlotsLeft() < 1) { closeLiveCameraModal(); notifyLimitReached(); return; }
       const id = Date.now();
       const category = document.getElementById("camera-category").value || (appState.categories[0] && appState.categories[0].name) || "Geral & Insights";
       const customTitle = document.getElementById("camera-title").value.trim();
@@ -2957,6 +3163,7 @@
 
       const oldProfile = vid.profile;
       const isDifferentProfile = targetProfile && targetProfile !== oldProfile;
+      if (isDifferentProfile && profileAction === "copy" && freeSlotsLeft() < 1) { notifyLimitReached(); return; }
 
       vid.title = newTitle;
       vid.category = newCat;
@@ -3156,7 +3363,8 @@
         return;
       }
 
-      summaryEl.textContent = `${files.length} arquivo(s) selecionado(s).`;
+      summaryEl.textContent = `${files.length} arquivo(s) selecionado(s).` +
+        (Number.isFinite(freeSlotsLeft()) ? ` Vagas no plano grátis: ${freeSlotsLeft()} de ${FREE_VIDEO_LIMIT}${files.length > freeSlotsLeft() ? " — só os primeiros serão gravados." : "."}` : "");
       const existingTitles = appState.videosMeta
         .filter((v) => v.profile === appState.activeProfile)
         .map((v) => v.title);
@@ -3175,14 +3383,19 @@
 
     async function processBatchUpload() {
       const btn = document.getElementById("btn-confirm-batch");
-      const files = pendingFilesBatch.length
+      const selectedFiles = pendingFilesBatch.length
         ? pendingFilesBatch
         : Array.from(document.getElementById("batch-files").files || []);
 
-      if (!files.length) {
+      if (!selectedFiles.length) {
         showToast("Selecione pelo menos um vídeo.");
         return;
       }
+
+      const slotsLeft = freeSlotsLeft();
+      if (slotsLeft < 1) { notifyLimitReached(); return; }
+      const files = Number.isFinite(slotsLeft) ? selectedFiles.slice(0, slotsLeft) : selectedFiles;
+      const skippedFiles = selectedFiles.length - files.length;
 
       if (btn) {
         btn.disabled = true;
@@ -3223,12 +3436,15 @@
         document.getElementById("duplicate-warning-box").style.display = "none";
         pendingFilesBatch = [];
 
-        showToast(`${files.length} vídeo(s) gravados permanentemente!`);
+        showToast(skippedFiles > 0
+          ? `${files.length} gravado(s). ${skippedFiles} não adicionado(s): limite do plano grátis.`
+          : `${files.length} vídeo(s) gravados permanentemente!`);
         if (firstAddedId !== null) {
           await playVideoInFeed(firstAddedId, appState.activeProfile);
         } else {
           navigateTo("feed");
         }
+        if (skippedFiles > 0) openActivationModal(true);
       } catch (err) {
         console.error(err);
         showToast("Erro ao gravar vídeo. Tente novamente.");
@@ -3324,7 +3540,7 @@
       const u = appState.session || appState.account || { name: "Soberano", audience: "Indivíduo", plan: "Trial 7 Dias" };
       document.getElementById("modal-user-name").textContent = u.name;
       document.getElementById("modal-user-audience").textContent = `Modalidade: ${u.audience || "Indivíduo"}`;
-      document.getElementById("modal-user-plan").textContent = `Plano: ${u.plan || "Trial 7 Dias"}`;
+      document.getElementById("modal-user-plan").textContent = `Plano: ${planLabelForUI()}`;
       document.getElementById("user-menu-modal").classList.add("active");
     }
 
@@ -3352,6 +3568,494 @@
       await saveAllPersistence(appState);
       closeSecurityModal();
       showToast("Senha atualizada!");
+    }
+
+
+    /* =====================================================================
+       QR CODE LOCAL (sem internet) — modo byte, ECC M (fallback L), versões 1–20.
+       Estrutura de referência: Project Nayuki QR Code generator (MIT) — reimplementação compacta.
+       ===================================================================== */
+    const QRGen = (() => {
+      const PB = { L: [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28], M: [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26] };
+      const NB = { L: [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8], M: [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16] };
+      const FMT = { L: 1, M: 0 };
+
+      function rawModules(v) {
+        let r = (16 * v + 128) * v + 64;
+        if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+        return r;
+      }
+      function dataCw(v, e) { return Math.floor(rawModules(v) / 8) - PB[e][v] * NB[e][v]; }
+      function gfMul(x, y) { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+      function rsDiv(deg) {
+        const r = new Array(deg).fill(0); r[deg - 1] = 1; let root = 1;
+        for (let i = 0; i < deg; i++) { for (let j = 0; j < deg; j++) { r[j] = gfMul(r[j], root); if (j + 1 < deg) r[j] ^= r[j + 1]; } root = gfMul(root, 2); }
+        return r;
+      }
+      function rsRem(data, div) {
+        const r = div.map(() => 0);
+        for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= gfMul(c, f); }); }
+        return r;
+      }
+      function interleave(data, v, e) {
+        const nb = NB[e][v], eccLen = PB[e][v], raw = Math.floor(rawModules(v) / 8);
+        const nShort = nb - (raw % nb), shortLen = Math.floor(raw / nb);
+        const div = rsDiv(eccLen), blocks = [];
+        for (let i = 0, k = 0; i < nb; i++) {
+          const dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1)); k += dat.length;
+          const ecc = rsRem(dat, div); if (i < nShort) dat.push(0);
+          blocks.push(dat.concat(ecc));
+        }
+        const out = [];
+        for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || j >= nShort) out.push(b[i]); });
+        return out;
+      }
+      function penalty(m, n) {
+        let res = 0, dark = 0;
+        const P1 = [1,0,1,1,1,0,1,0,0,0,0], P2 = [0,0,0,0,1,0,1,1,1,0,1];
+        for (let d = 0; d < 2; d++) for (let a = 0; a < n; a++) {
+          const line = []; for (let b = 0; b < n; b++) line.push((d ? m[b][a] : m[a][b]) ? 1 : 0);
+          let run = 1;
+          for (let i = 1; i < n; i++) { if (line[i] === line[i - 1]) run++; else { if (run >= 5) res += 3 + run - 5; run = 1; } }
+          if (run >= 5) res += 3 + run - 5;
+          for (let i = 0; i + 11 <= n; i++) {
+            let a1 = true, a2 = true;
+            for (let k = 0; k < 11; k++) { if (line[i + k] !== P1[k]) a1 = false; if (line[i + k] !== P2[k]) a2 = false; }
+            if (a1) res += 40; if (a2) res += 40;
+          }
+        }
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+          if (m[y][x]) dark++;
+          if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) res += 3;
+        }
+        const tot = n * n; res += (Math.ceil(Math.abs(dark * 20 - tot * 10) / tot) - 1) * 10;
+        return res;
+      }
+      function encode(text, e) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let v = 1;
+        for (; v <= 20; v++) if (4 + (v < 10 ? 8 : 16) + bytes.length * 8 <= dataCw(v, e) * 8) break;
+        if (v > 20) throw new Error("QR: dado grande demais");
+        const cap = dataCw(v, e) * 8, bb = [];
+        const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bb.push((val >>> i) & 1); };
+        put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8));
+        put(0, Math.min(4, cap - bb.length)); put(0, (8 - (bb.length % 8)) % 8);
+        for (let pad = 0xEC; bb.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+        const data = []; for (let i = 0; i < bb.length; i += 8) { let x = 0; for (let j = 0; j < 8; j++) x = (x << 1) | bb[i + j]; data.push(x); }
+        const cws = interleave(data, v, e);
+
+        const n = v * 4 + 17;
+        const m = Array.from({ length: n }, () => new Array(n).fill(false));
+        const fn = Array.from({ length: n }, () => new Array(n).fill(false));
+        const set = (x, y, val) => { m[y][x] = val; fn[y][x] = true; };
+        for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+        const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4); } };
+        finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+        if (v > 1) {
+          const na = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2;
+          const pos = [6]; for (let p = n - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+          for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+            if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+            for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+        const bit = (x, i) => ((x >>> i) & 1) !== 0;
+        const drawFormat = (mask) => {
+          const d = (FMT[e] << 3) | mask; let rem = d;
+          for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+          const bits = ((d << 10) | rem) ^ 0x5412;
+          for (let i = 0; i <= 5; i++) set(8, i, bit(bits, i));
+          set(8, 7, bit(bits, 6)); set(8, 8, bit(bits, 7)); set(7, 8, bit(bits, 8));
+          for (let i = 9; i < 15; i++) set(14 - i, 8, bit(bits, i));
+          for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(bits, i));
+          for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(bits, i));
+          set(8, n - 8, true);
+        };
+        drawFormat(0);
+        if (v >= 7) {
+          let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+          const bits = (v << 12) | rem;
+          for (let i = 0; i < 18; i++) { const c = bit(bits, i), a = n - 11 + (i % 3), b = Math.floor(i / 3); set(a, b, c); set(b, a, c); }
+        }
+        let k = 0;
+        for (let right = n - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
+            const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
+            if (!fn[y][x] && k < cws.length * 8) { m[y][x] = bit(cws[k >>> 3], 7 - (k & 7)); k++; }
+          }
+        }
+        const applyMask = (mask) => {
+          for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+            let inv;
+            switch (mask) {
+              case 0: inv = (x + y) % 2 === 0; break;
+              case 1: inv = y % 2 === 0; break;
+              case 2: inv = x % 3 === 0; break;
+              case 3: inv = (x + y) % 3 === 0; break;
+              case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+              case 5: inv = ((x * y) % 2) + ((x * y) % 3) === 0; break;
+              case 6: inv = (((x * y) % 2) + ((x * y) % 3)) % 2 === 0; break;
+              default: inv = (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+            }
+            if (!fn[y][x] && inv) m[y][x] = !m[y][x];
+          }
+        };
+        let best = 0, bestP = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          applyMask(mask); drawFormat(mask);
+          const p = penalty(m, n); if (p < bestP) { best = mask; bestP = p; }
+          applyMask(mask);
+        }
+        applyMask(best); drawFormat(best);
+        return { size: n, modules: m, version: v };
+      }
+      function svg(text) {
+        let q; try { q = encode(text, "M"); } catch (_) { q = encode(text, "L"); }
+        const b = 4, t = q.size + 2 * b; let d = "";
+        for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.modules[y][x]) d += `M${x + b},${y + b}h1v1h-1z`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t} ${t}" shape-rendering="crispEdges" role="img" aria-label="QR Code Pix"><rect width="${t}" height="${t}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+      }
+      return { encode, svg, dataCw };
+    })();
+
+    /* =====================================================================
+       ATIVAÇÃO POR CÓDIGO ASSINADO — validação 100% offline (E-KEEP 1)
+       Código: MFO1.<payload_b64url>.<assinatura_b64url>  | ECDSA P-256 + SHA-256
+       Payload: {k: versão da chave, d: ID do aparelho, p: M|T|A, i: emissão (s), e: validade final absoluta (s)}
+       ===================================================================== */
+    const FREE_VIDEO_LIMIT = 30;
+    const PIX_ENABLED = BUILD_CHANNEL !== "play";
+    const LICENSE_PLANS = { M: { label: "Mensal", days: 30 }, T: { label: "Trimestral", days: 90 }, A: { label: "Anual", days: 365 } };
+    /*BUILD:PIX:START*/
+    const PIX_KEY_EVP = "b9db0a32-c260-490b-a4d2-3b477f351f75";
+    const PIX_PLANS = {
+      mensal: {
+        key: "mensal",
+        label: "Plano Mensal",
+        amountText: "R$ 9,90",
+        cardId: "plan-card-mensal",
+        brcode: "00020126910014BR.GOV.BCB.PIX0136b9db0a32-c260-490b-a4d2-3b477f351f750229E-KEEP LABS/MY FEED OFF LINE 52040000530398654049.905802BR5918JOAS CRUZ DE SOUSA6010LAGO VERDE62070503***6304D44A"
+      },
+      trimestral: {
+        key: "trimestral",
+        label: "Plano Trimestral",
+        amountText: "R$ 24,90",
+        cardId: "plan-card-trimestral",
+        brcode: "00020126910014BR.GOV.BCB.PIX0136b9db0a32-c260-490b-a4d2-3b477f351f750229E-KEEP LABS/MY FEED OFF LINE 520400005303986540524.905802BR5918JOAS CRUZ DE SOUSA6010LAGO VERDE62110507riqueza63047756"
+      },
+      anual: {
+        key: "anual",
+        label: "Plano Anual",
+        amountText: "R$ 79,90",
+        cardId: "plan-card-anual",
+        brcode: "00020126910014BR.GOV.BCB.PIX0136b9db0a32-c260-490b-a4d2-3b477f351f750229E-KEEP LABS/MY FEED OFF LINE 520400005303986540579.905802BR5918JOAS CRUZ DE SOUSA6010LAGO VERDE62140510abundancia63046D32"
+      }
+    };
+
+    /*BUILD:PIX:END*/
+
+    let selectedUpgradePlanKey = "anual";
+    let deviceId = "";
+    let lastSeenMs = 0;
+    let licenseState = { has: false, plan: null, label: "", issuedAtMs: 0, expiresAtMs: 0 };
+    const verifyKeyCache = new Map();
+    const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } }
+
+    async function idbGetKV(key) {
+      const database = await ensureDB();
+      if (!database || !database.objectStoreNames.contains("app_state")) return null;
+      return new Promise((resolve) => {
+        try {
+          const req = database.transaction(["app_state"], "readonly").objectStore("app_state").get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+    }
+
+    async function idbPutKV(key, value) {
+      const database = await ensureDB();
+      if (!database || !database.objectStoreNames.contains("app_state")) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = database.transaction(["app_state"], "readwrite");
+          tx.objectStore("app_state").put({ key, value });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          tx.onabort = () => resolve(false);
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function bytesToB32(bytes) {
+      let bits = 0, val = 0, out = "";
+      for (const b of bytes) {
+        val = (val << 8) | b; bits += 8;
+        while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; }
+      }
+      if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+      return out;
+    }
+
+    function isValidDeviceId(id) { return typeof id === "string" && /^[0-9A-HJKMNP-TV-Z]{24}$/.test(id); }
+    function formatDeviceId(id) { return "MFO-" + (id.match(/.{1,4}/g) || []).join("-"); }
+
+    /* ID único do aparelho: gerado na 1ª abertura e guardado em DOIS lugares (localStorage + IndexedDB) */
+    async function ensureDeviceId() {
+      const a = lsGet(LS_DEVICE);
+      const b = await idbGetKV("device_id");
+      let id = [a, b].find(isValidDeviceId);
+      if (!id) {
+        const bytes = new Uint8Array(15);
+        crypto.getRandomValues(bytes);
+        id = bytesToB32(bytes);
+      }
+      if (a !== id) lsSet(LS_DEVICE, id);
+      if (b !== id) await idbPutKV("device_id", id);
+      deviceId = id;
+      return id;
+    }
+
+    /* Último horário visto: relógio recuado não estende o prazo */
+    async function loadLastSeen() {
+      const a = Number(lsGet(LS_LAST_SEEN)) || 0;
+      const b = Number(await idbGetKV("last_seen")) || 0;
+      lastSeenMs = Math.max(a, b);
+    }
+
+    async function touchLastSeen(force = false) {
+      const now = Date.now();
+      if (now > lastSeenMs && (force || now - lastSeenMs >= 60000)) {
+        lastSeenMs = now;
+        lsSet(LS_LAST_SEEN, String(now));
+        await idbPutKV("last_seen", now);
+      }
+    }
+
+    function trustedNowMs() { return Math.max(Date.now(), lastSeenMs, licenseState.issuedAtMs || 0); }
+
+    function b64uDecode(str) {
+      let s = String(str).replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      const bin = atob(s), out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function importVerifyKey(ver) {
+      const k = String(ver);
+      if (verifyKeyCache.has(k)) return verifyKeyCache.get(k);
+      const b64 = ACTIVATION_PUBLIC_KEYS[k];
+      if (!b64) return null;
+      const key = await crypto.subtle.importKey("raw", b64uDecode(b64), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+      verifyKeyCache.set(k, key);
+      return key;
+    }
+
+    /* Valida formato, chave, assinatura e ID do aparelho. A validade é checada à parte. */
+    async function decodeActivationCode(rawInput) {
+      const cleaned = String(rawInput || "").replace(/[\s\u200B-\u200D\uFEFF"'`“”‘’]/g, "");
+      const m = cleaned.match(/^MFO1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+      if (!m) return { ok: false, code: "format" };
+      if (!(window.crypto && crypto.subtle)) return { ok: false, code: "support" };
+      let p;
+      try { p = JSON.parse(new TextDecoder().decode(b64uDecode(m[1]))); } catch (_) { return { ok: false, code: "format" }; }
+      if (!p || typeof p !== "object") return { ok: false, code: "format" };
+      if (Object.keys(ACTIVATION_PUBLIC_KEYS).length === 0) return { ok: false, code: "nokeys" };
+      const kv = String(p.k);
+      if (!ACTIVATION_PUBLIC_KEYS[kv]) return { ok: false, code: "keyver" };
+      let valid = false;
+      try {
+        const key = await importVerifyKey(kv);
+        valid = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, b64uDecode(m[2]), new TextEncoder().encode("MFO1." + m[1]));
+      } catch (_) { valid = false; }
+      if (!valid) return { ok: false, code: "sig" };
+      if (typeof p.d !== "string" || !LICENSE_PLANS[p.p] || !Number.isFinite(p.i) || !Number.isFinite(p.e) || p.e <= p.i) {
+        return { ok: false, code: "format" };
+      }
+      if (p.d !== deviceId) return { ok: false, code: "device" };
+      return { ok: true, data: p, canonical: cleaned };
+    }
+
+    function applyLicenseData(p) {
+      licenseState = { has: true, plan: p.p, label: LICENSE_PLANS[p.p].label, issuedAtMs: p.i * 1000, expiresAtMs: p.e * 1000 };
+    }
+
+    function isUserPremiumActive() { return licenseState.has && trustedNowMs() < licenseState.expiresAtMs; }
+
+    /* Carrega a licença guardada (re-valida a assinatura a cada abertura; nada é confiado ao appState) */
+    async function loadLicense() {
+      const stored = Array.from(new Set([lsGet(LS_LICENSE), await idbGetKV("license")].filter(Boolean)));
+      let best = null;
+      for (const raw of stored) {
+        const r = await decodeActivationCode(raw);
+        if (r.ok && (!best || r.data.e > best.data.e)) best = r;
+      }
+      if (best) {
+        applyLicenseData(best.data);
+        if (lsGet(LS_LICENSE) !== best.canonical) lsSet(LS_LICENSE, best.canonical);
+        if ((await idbGetKV("license")) !== best.canonical) await idbPutKV("license", best.canonical);
+      }
+    }
+
+    async function activateWithCode(raw) {
+      const res = await decodeActivationCode(raw);
+      if (!res.ok) return res;
+      if (res.data.e * 1000 <= trustedNowMs()) return { ok: false, code: "expired", data: res.data };
+      if (isUserPremiumActive() && licenseState.expiresAtMs >= res.data.e * 1000) return { ok: false, code: "older", data: res.data };
+      lsSet(LS_LICENSE, res.canonical);
+      await idbPutKV("license", res.canonical);
+      applyLicenseData(res.data);
+      await touchLastSeen(true);
+      return { ok: true, data: res.data };
+    }
+
+    function fmtDateMs(ms) { return new Date(ms).toLocaleDateString("pt-BR"); }
+
+    function activationErrorMessage(res) {
+      const free = isUserPremiumActive() ? "" : " Você segue no plano grátis.";
+      switch (res.code) {
+        case "format": return "Código inválido. Cole o código completo, sem cortes." + free;
+        case "sig": return "Código inválido: assinatura não confere." + free;
+        case "device": return "Este código é de outro aparelho." + free;
+        case "expired": return `Código vencido em ${fmtDateMs(res.data.e * 1000)}.` + free;
+        case "older": return "Você já tem um plano ativo com prazo igual ou maior.";
+        case "keyver": return "Código de uma chave não reconhecida por esta versão do app. Atualize o app." + free;
+        case "nokeys": return "Nenhuma chave pública instalada neste build." + free;
+        case "support": return "Este navegador não permite validar o código offline (WebCrypto indisponível)." + free;
+        default: return "Não foi possível validar o código." + free;
+      }
+    }
+
+    function planLabelForUI() {
+      if (isUserPremiumActive()) return `${licenseState.label} • até ${fmtDateMs(licenseState.expiresAtMs)}`;
+      if (licenseState.has) return `Grátis (plano ${licenseState.label} vencido em ${fmtDateMs(licenseState.expiresAtMs)})`;
+      return `Grátis (até ${FREE_VIDEO_LIMIT} vídeos)`;
+    }
+
+    /* Migração: o antigo botão de auto-ativação gravava isPremium/plan no appState. Isso deixa de valer. */
+    function sanitizeLegacyPremium() {
+      let changed = false;
+      if (appState.isPremium) { delete appState.isPremium; changed = true; }
+      if (appState.plan) { delete appState.plan; changed = true; }
+      const legacy = /mensal|trimestral|anual|premium/i;
+      ["account", "session"].forEach((k) => {
+        if (appState[k] && legacy.test(String(appState[k].plan || ""))) { appState[k].plan = "Grátis"; changed = true; }
+      });
+      if (changed) saveState();
+    }
+
+    /* Limite do plano grátis: bloqueia ADICIONAR; o que já existe continua acessível */
+    function freeSlotsLeft() {
+      if (isUserPremiumActive()) return Infinity;
+      return Math.max(0, FREE_VIDEO_LIMIT - appState.videosMeta.length);
+    }
+
+    function notifyLimitReached() {
+      showToast(`Limite de ${FREE_VIDEO_LIMIT} vídeos do plano grátis atingido.`);
+      openActivationModal(true);
+    }
+
+    function openNativeCameraGuarded() {
+      if (freeSlotsLeft() < 1) { notifyLimitReached(); return; }
+      document.getElementById("native-camera-input").click();
+    }
+
+    function copyText(text, okMsg) {
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+          showToast(okMsg);
+        } catch (_) { showToast("Não foi possível copiar. Selecione o texto manualmente."); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function copyDeviceId() { copyText(formatDeviceId(deviceId), "ID do aparelho copiado!"); }
+
+    function refreshActivationUI(limitHit = false) {
+      document.getElementById("act-device-id").textContent = formatDeviceId(deviceId);
+      const total = appState.videosMeta.length;
+      let status;
+      if (isUserPremiumActive()) {
+        const left = Math.max(0, Math.ceil((licenseState.expiresAtMs - trustedNowMs()) / 86400000));
+        status = `✅ Plano ${licenseState.label} ativo até ${fmtDateMs(licenseState.expiresAtMs)} (${left} dia(s)).`;
+      } else if (licenseState.has) {
+        status = `⏳ Plano ${licenseState.label} vencido em ${fmtDateMs(licenseState.expiresAtMs)}. Você voltou ao grátis: seus ${total} vídeo(s) continuam acessíveis, mas não dá para adicionar novos.`;
+      } else if (total > FREE_VIDEO_LIMIT) {
+        status = `Plano grátis: ${total} vídeos no acervo (acima do limite de ${FREE_VIDEO_LIMIT}). Todos continuam acessíveis; adicionar novos exige plano ativo.`;
+      } else {
+        status = `Plano grátis: ${total} de ${FREE_VIDEO_LIMIT} vídeos usados.`;
+      }
+      if (limitHit && !isUserPremiumActive()) status = `🔒 Limite de ${FREE_VIDEO_LIMIT} vídeos para adicionar. Nada foi apagado.\n` + status;
+      document.getElementById("act-status").textContent = status;
+    }
+
+    function openActivationModal(limitHit = false) {
+      closeUserMenu();
+      refreshActivationUI(limitHit === true);
+      document.getElementById("act-code-error").textContent = "";
+      document.getElementById("activation-modal").classList.add("active");
+      if (PIX_ENABLED) selectUpgradePlan(selectedUpgradePlanKey);
+    }
+
+    function closeActivationModal() {
+      document.getElementById("activation-modal").classList.remove("active");
+    }
+
+    async function submitActivationCode() {
+      const input = document.getElementById("act-code-input");
+      const errEl = document.getElementById("act-code-error");
+      const btn = document.getElementById("act-submit-btn");
+      errEl.textContent = "";
+      btn.disabled = true;
+      try {
+        const res = await activateWithCode(input.value);
+        if (res.ok) {
+          input.value = "";
+          showToast(`Plano ${licenseState.label} ativado até ${fmtDateMs(licenseState.expiresAtMs)}!`);
+          closeActivationModal();
+        } else {
+          errEl.textContent = activationErrorMessage(res);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* Pix (somente nas versões fora da Play) — QR gerado aqui dentro, sem serviço externo */
+    function selectUpgradePlan(planKey) {
+      if (!PIX_ENABLED || !PIX_PLANS[planKey]) return;
+      selectedUpgradePlanKey = planKey;
+      const p = PIX_PLANS[planKey];
+      document.querySelectorAll(".plan-option-card").forEach((el) => el.classList.remove("selected"));
+      const activeCard = document.getElementById(p.cardId);
+      if (activeCard) activeCard.classList.add("selected");
+      document.getElementById("upgrade-selected-title").textContent = `${p.label} — Valor Fixo ${p.amountText}`;
+      document.getElementById("upgrade-fixed-amount-label").textContent = `valor fixo de ${p.amountText}`;
+      document.getElementById("upgrade-brcode-text").textContent = p.brcode;
+      document.getElementById("upgrade-qr").innerHTML = QRGen.svg(p.brcode);
+    }
+
+    function copyUpgradePixCode() {
+      if (!PIX_ENABLED) return;
+      const p = PIX_PLANS[selectedUpgradePlanKey] || PIX_PLANS.anual;
+      copyText(p.brcode, `Pix ${p.amountText} (${p.label}) copiado!`);
+    }
+
+    function copyUpgradePixKey() {
+      if (!PIX_ENABLED) return;
+      copyText(PIX_KEY_EVP, "Chave Pix copiada!");
     }
 
     function escapeHtml(str) {
