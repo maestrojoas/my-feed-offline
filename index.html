@@ -96,7 +96,7 @@
       text-transform: uppercase;
     }
 
-    /* TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO (COM IDENTIDADE INSTITUCIONAL E-KEEP LABS) */
+    /* TELAS 02 & 03: PORTAL DE AUTENTICAÇÃO */
     #auth-screen {
       position: fixed;
       inset: 0;
@@ -297,7 +297,6 @@
       line-height: 1.45;
     }
 
-    /* BLOCO INSTITUCIONAL OFICIAL E-KEEP LABS (ENTRADA E RODAPÉ) */
     .ekeep-institutional-box {
       margin-top: 16px;
       background: linear-gradient(180deg, var(--ekeep-blue-surface), var(--ekeep-blue-bg));
@@ -414,8 +413,6 @@
       margin-bottom: 4px;
     }
 
-    
-    /* PLANOS & CHECKOUT PIX (ativação por código) */
     .act-status { font-size: 11.5px; line-height: 1.45; color: var(--text-muted); white-space: pre-line; }
     .act-id-box { font-family: monospace; font-size: 13px; letter-spacing: 0.5px; color: var(--emerald); background: #111917; border: 1px solid rgba(53, 211, 154, 0.25); border-radius: 8px; padding: 9px; word-break: break-all; text-align: center; user-select: all; }
     .act-error { color: #ff8a80; font-size: 11.5px; font-weight: 700; line-height: 1.35; min-height: 14px; }
@@ -508,7 +505,7 @@
       line-height: 1.35;
     }
 
-    /* TELA 04: FEED IMERSIVO COM GAP MÍNIMO E CARDS RENTES ÀS BORDAS */
+    /* TELA 04: FEED IMERSIVO COM ÁREA AMPLIADA E TRILHO LATERAL DIREITO */
     #app-shell {
       display: none;
       flex-direction: column;
@@ -526,11 +523,11 @@
       left: var(--card-edge-x);
       right: var(--card-edge-x);
       z-index: 30;
-      background: var(--bg-card);
+      background: rgba(9, 13, 12, 0.72);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -548,7 +545,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--gold);
     }
@@ -566,13 +563,13 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
+      padding: 4px 9px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .feed-viewport {
@@ -613,10 +610,10 @@
     }
 
     .video-slide video {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
-      width: auto;
-      height: auto;
       object-fit: contain;
     }
 
@@ -633,91 +630,73 @@
       background: var(--bg-deep);
     }
 
-    .slide-card-top {
+    /* TRILHO LATERAL DIREITO */
+    .side-rail-actions {
       position: absolute;
-      top: calc(var(--card-edge-y) + 42px);
-      left: var(--card-edge-x);
-      right: var(--card-edge-x);
-      z-index: 20;
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 7px 10px;
+      right: 8px;
+      bottom: 18px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .slide-card-bottom {
-      position: absolute;
-      bottom: var(--card-edge-y);
-      left: var(--card-edge-x);
-      right: var(--card-edge-x);
-      z-index: 20;
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 7px 10px;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .video-slide.cards-hidden .slide-card-top,
-    .video-slide.cards-hidden .slide-card-bottom {
+    .video-slide.cards-hidden .side-rail-actions {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.99);
+      transform: translateX(8px);
     }
 
-    .hud-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-    }
-
-    .badge-profile {
-      background: var(--gold-dim);
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-    }
-
-    .badge-cat {
-      background: var(--emerald-dim);
-      color: var(--emerald);
-      border: 1px solid rgba(53, 211, 154, 0.45);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-    }
-
-    .video-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .video-note {
-      font-size: 11px;
+    .rail-btn {
+      background: rgba(17, 25, 23, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      line-height: 1.35;
-      margin-top: 2px;
+      border-radius: 14px;
+      padding: 7px 8px;
+      min-width: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .video-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
+    .rail-btn:active {
+      transform: scale(0.92);
+    }
+
+    .rail-btn .rail-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .rail-btn .rail-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .rail-btn .rail-count {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .rail-btn.active-mark {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .rail-btn.active-mark .rail-label {
+      color: var(--gold);
     }
 
     .chip-action {
@@ -737,20 +716,13 @@
       color: var(--gold);
     }
 
-    .chip-action.edit {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--border-subtle);
-      color: var(--text-main);
-      margin-left: auto;
-    }
-
     .chip-action.danger {
       background: rgba(255, 107, 107, 0.14);
       border-color: var(--danger);
       color: var(--danger);
     }
 
-    /* BARRA DE NAVEGAÇÃO INFERIOR — CAP. 4 · V. 2 (MODO ELEGANTE: 5 ÍCONES GRANDES SEM TEXTO) */
+    /* BARRA DE NAVEGAÇÃO INFERIOR — 5 ÍCONES NA ORDEM: FEED, LUPA, CÂMERA, MOSAICO, BONEQUINHO */
     .nav-bar {
       position: fixed;
       bottom: 0;
@@ -776,8 +748,8 @@
     }
 
     .nav-item svg {
-      width: 27px;
-      height: 27px;
+      width: 26px;
+      height: 26px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -811,11 +783,11 @@
     }
 
     .nav-item.nav-camera svg {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
     }
 
-    /* MODAL CÂMERA AO VIVO (CAP. 4 · V. 2) */
+    /* MODAL CÂMERA AO VIVO */
     .camera-stage {
       width: 100%;
       aspect-ratio: 9 / 16;
@@ -950,9 +922,77 @@
 
     .action-mode-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr auto;
       gap: 8px;
       margin-top: 2px;
+      align-items: center;
+    }
+
+    .clip-share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-deep);
+      color: var(--gold);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .clip-share-btn:active {
+      transform: scale(0.94);
+    }
+
+    .channel-videos-box {
+      border-top: 1px solid rgba(147, 163, 158, 0.22);
+      padding-top: 8px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .channel-video-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-deep);
+      border: 1px solid rgba(147, 163, 158, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .lock-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(232, 189, 103, 0.12);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .focus-banner-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .focus-banner-pill.active {
+      display: inline-flex;
     }
 
     .mode-pill {
@@ -1044,9 +1084,164 @@
       display: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
+  
+    /* CONCEITO MOSAICO / UNIVERSO (ITENS AINDA INATIVOS COM AVISO EM BREVE) */
+    .mosaic-concept {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .mc-hero {
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      background: linear-gradient(120deg, #17283c, var(--bg-surface) 75%);
+      display: flex;
+      align-items: center;
+      min-height: 136px;
+    }
+    .mc-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .mc-hero h3 {
+      font-size: 21px;
+      line-height: 1.15;
+      margin: 5px 0;
+      color: var(--gold);
+    }
+    .mc-hero p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 4px 0 11px;
+    }
+    .mc-button {
+      background: var(--gold);
+      color: #17120a;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .mc-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .mc-heading h3 {
+      font-size: 14px;
+      margin: 0;
+      color: var(--text-main);
+    }
+    .mc-heading small {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: block;
+    }
+    .mc-link {
+      border: 0;
+      background: none;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mc-universes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mc-universe {
+      min-height: 70px;
+      text-align: left;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 10px;
+      background: linear-gradient(135deg, #17283c, #0d1420);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .mc-universe .ico { font-size: 22px; }
+    .mc-universe b { display: block; font-size: 11.5px; }
+    .mc-universe small { display: block; color: var(--text-muted); font-size: 10px; }
+    .mc-universe.u-purple { background: linear-gradient(135deg, #351c42, #111522); }
+    .mc-universe.u-green { background: linear-gradient(135deg, #123b2d, #0d1420); }
+    .mc-universe.u-orange { background: linear-gradient(135deg, #4b2a14, #0d1420); }
+    .mc-universe.u-blue { background: linear-gradient(135deg, #123650, #0d1420); }
+    .mc-journey {
+      border: 1px solid #7256a1;
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(100deg, #21152f, #101827 55%, #0b1b24);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .mc-trophy { font-size: 30px; }
+    .mc-journey h3 { font-size: 13px; color: var(--gold); margin: 0; }
+    .mc-journey p { font-size: 10.5px; color: var(--text-muted); margin: 2px 0 0; }
+    .mc-progress {
+      height: 6px;
+      border-radius: 20px;
+      background: #293247;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .mc-progress span {
+      display: block;
+      width: 47%;
+      height: 100%;
+      background: linear-gradient(90deg, #ffc329, #43df8b);
+    }
+    .coming-modal-box {
+      border: 1px solid rgba(232, 189, 103, 0.38);
+      background: linear-gradient(145deg, #172438, #101722);
+      text-align: center;
+    }
+    .coming-kicker {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .coming-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0;
+    }
+    .coming-copy {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
   </style>
 </head>
 <body>
+
+    <!-- MODAL DE NOVIDADE EM CONSTRUÇÃO (APENAS ITENS CONCEITUAIS INATIVOS) -->
+  <div id="coming-soon-modal" class="modal-overlay">
+    <div class="modal-box coming-modal-box">
+      <div style="font-size:32px;">🚧</div>
+      <div class="coming-kicker">Novidade em construção</div>
+      <div id="coming-soon-title" class="coming-title">Função em breve</div>
+      <p id="coming-soon-copy" class="coming-copy">Estamos preparando esta experiência para você. Em breve, ela estará disponível no My Feed Off Line.</p>
+      <button type="button" class="btn-primary" style="margin-top:6px;" onclick="closeComingSoonModal()">Entendi</button>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -1111,7 +1306,6 @@
         🔒 <strong>Privacidade Local (LGPD):</strong> Seus vídeos, perfis e categorias permanecem armazenados exclusivamente no banco local (IndexedDB) do seu dispositivo, sem rastreamento algorítmico.
       </p>
 
-      <!-- BLOCO INSTITUCIONAL OFICIAL E-KEEP LABS -->
       <footer class="ekeep-institutional-box" aria-label="Informações institucionais E-KEEP LABS">
         <div class="ekeep-links-row">
           <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('about')">Sobre / Quem Somos</button>
@@ -1135,7 +1329,7 @@
     </div>
   </section>
 
-  <!-- MODAL INSTITUCIONAL: SOBRE / QUEM SOMOS & TERMOS DE SERVIÇO (E-KEEP LABS) -->
+  <!-- MODAL INSTITUCIONAL -->
   <div id="institutional-modal" class="modal-overlay">
     <div class="modal-box ekeep-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--ekeep-blue-border); padding-bottom:8px;">
@@ -1201,19 +1395,22 @@
 
   <!-- SHELL PRINCIPAL DO APLICATIVO -->
   <main id="app-shell">
-    <!-- CABEÇALHO SUPERIOR COMPACTO -->
     <header class="top-bar-header" id="top-bar-header">
       <div class="header-brand-mini">
         <span class="live-dot"></span>
         <span>MY FEED OFF LINE</span>
+        <span class="focus-banner-pill" id="focus-header-pill">⏱️ Foco</span>
       </div>
-      <div style="display:flex; align-items:center; gap:6px;">
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+        <button type="button" class="chip-action gold" id="marked-filter-btn" onclick="toggleMarkedFilter()">
+          🔖 (<span id="marked-total-badge">0</span>)
+        </button>
         <button type="button" class="chip-action gold" id="filter-chip-btn" onclick="clearCategoryFilter()" style="display:none;">
           🌐 Todas
         </button>
-        <button type="button" class="btn-user-pill" onclick="openUserMenu()">
-          <span>👤</span>
-          <span id="user-badge-header">Soberano</span>
+        <button type="button" class="btn-user-pill" style="border-color:var(--gold); color:var(--gold);" onclick="openPackagesModal()" aria-label="Maestro: Pacotes Plus, Família e Premium">
+          <span>👑</span>
+          <span id="maestro-plan-badge">Maestro</span>
         </button>
       </div>
     </header>
@@ -1221,20 +1418,18 @@
     <!-- TELA 04: FEED VERTICAL IMERSIVO -->
     <section class="feed-viewport" id="feed-viewport"></section>
 
-    <!-- TELA 05: ACERVO DO PERFIL -->
+    <!-- TELA 05: PÁGINA DA LUPA — PERFIS, CATEGORIAS & ACERVO -->
     <section id="view-acervo" class="drawer-view">
-      <div class="section-title">Acervo do Perfil <span id="acervo-profile-label" style="color:var(--emerald);"></span></div>
-      <div class="section-sub">Toque no vídeo para rodar no feed, editar ou remover do perfil.</div>
-      <button type="button" class="btn-primary" style="margin-bottom:14px;" onclick="navigateTo('upload')">
-        📂 Adicionar Vários Vídeos (Lote)
-      </button>
-      <div id="acervo-list"></div>
-    </section>
+      <div class="section-title">Perfis, Categorias &amp; Acervo <span id="acervo-profile-label" style="color:var(--emerald);"></span></div>
+      <div class="section-sub">Crie perfis e categorias aqui, alterne canais e gerencie os vídeos do seu acervo local.</div>
 
-    <!-- TELA 06: CATEGORIAS / DOMÍNIOS -->
-    <section id="view-categories" class="drawer-view">
-      <div class="section-title">Gerenciar Domínios</div>
-      <div class="section-sub">Crie, renomeie, exclua ou filtre categorias do seu acervo.</div>
+      <div class="item-card">
+        <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVO CANAL / PERFIL</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="new-profile-input" class="form-control" placeholder="Ex: Inglês, Direito, Lazer..." />
+          <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 16px;" onclick="createProfile()">+ Criar</button>
+        </div>
+      </div>
 
       <div class="item-card">
         <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVA CATEGORIA</label>
@@ -1243,14 +1438,86 @@
         <button type="button" class="btn-primary" onclick="createCategory()">+ Criar Categoria</button>
       </div>
 
+      <button type="button" class="btn-primary" style="margin-bottom:14px;" onclick="navigateTo('upload')">
+        📂 Adicionar Vários Vídeos (Lote)
+      </button>
+
+      <div class="section-sub" style="margin-bottom:8px;">CANAIS ATIVOS &amp; VÍDEOS</div>
+      <div id="acervo-list"></div>
+      <div id="acervo-profiles-list" style="display:none;"></div>
+    </section>
+
+    <!-- TELA 06: PÁGINA DO MOSAICO — UNIVERSOS, CATEGORIAS & FOCO -->
+    <section id="view-categories" class="drawer-view">
+      <div class="mosaic-concept" id="mosaic-concept-block">
+        <div class="mc-hero">
+          <div>
+            <div class="mc-eyebrow">Seu espaço, suas escolhas</div>
+            <h3>Bem-vindo ao<br><span>seu universo.</span></h3>
+            <p>Aprenda, jogue, descubra e evolua. Tudo organizado por você.</p>
+            <button type="button" class="mc-button" onclick="scrollToMosaicUniverses()">▶ &nbsp; Explorar universos</button>
+          </div>
+        </div>
+        <div class="mc-heading">
+          <div><h3>Escolha seu universo</h3><small>Acesse seus interesses e conteúdos</small></div>
+          <button type="button" class="mc-link" onclick="showComingSoon('Todos os universos', 'A área para explorar e organizar todos os universos está em construção. Em breve, você poderá navegar por cada tema.')">Ver todos →</button>
+        </div>
+        <div class="mc-universes" id="mc-universes-grid">
+          <button type="button" class="mc-universe" onclick="showComingSoon('Conhecimento — em breve', 'Este espaço de conhecimento está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">🧠</span><span><b>Conhecimento</b><small>Filosofia e estudos</small></span></button>
+          <button type="button" class="mc-universe u-purple" onclick="showComingSoon('Consciência — em breve', 'Este espaço de consciência está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">🪷</span><span><b>Consciência</b><small>Meditação e espiritualidade</small></span></button>
+          <button type="button" class="mc-universe u-green" onclick="showComingSoon('Prosperidade — em breve', 'Este espaço de prosperidade está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">📈</span><span><b>Prosperidade</b><small>Finanças e carreira</small></span></button>
+          <button type="button" class="mc-universe u-orange" onclick="showComingSoon('Jogos e diversão — em breve', 'Este espaço de jogos e diversão está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">🎮</span><span><b>Jogos e diversão</b><small>Games e entretenimento</small></span></button>
+          <button type="button" class="mc-universe u-blue" onclick="showComingSoon('Saúde e bem-estar — em breve', 'Este espaço de saúde e bem-estar está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">🏋️</span><span><b>Saúde e bem-estar</b><small>Corpo e mente</small></span></button>
+          <button type="button" class="mc-universe" onclick="showComingSoon('Educação — em breve', 'Este espaço de educação está em construção. Em breve, você encontrará conteúdos e recursos organizados especialmente neste universo.')"><span class="ico">🎓</span><span><b>Educação</b><small>Cursos e aprendizagem</small></span></button>
+        </div>
+        <div class="mc-journey">
+          <div class="mc-trophy">🏆</div>
+          <div style="flex:1; min-width:0;">
+            <h3>Nível 1 · Iniciante</h3>
+            <p>470 / 1.000 XP</p>
+            <div class="mc-progress"><span></span></div>
+          </div>
+          <button type="button" class="chip-action gold" onclick="showComingSoon('Jornada e missões', 'O sistema de missões, níveis e conquistas está em construção. Em breve, sua evolução poderá ser acompanhada por aqui.')">Missões →</button>
+        </div>
+      </div>
+
+      <div class="section-title">Categorias &amp; Foco</div>
+      <div class="section-sub">Filtre suas categorias ativas, defina sessões de foco e faça manutenção do acervo local.</div>
+
       <div class="item-card selected" style="cursor:pointer; flex-direction:row; align-items:center;" onclick="selectCategoryFilter('ALL')">
         <div>
           <strong style="color:var(--emerald);">🌐 Todas as Categorias</strong>
-          <div style="font-size:11px; color:var(--text-muted);">Exibir todos os vídeos do perfil ativo</div>
+          <div style="font-size:11px; color:var(--text-muted);">Exibir todos os vídeos do canal ativo</div>
         </div>
       </div>
 
       <div id="categories-list"></div>
+
+      <div class="item-card" style="border-color: var(--emerald);">
+        <label style="font-size:11px; color:var(--emerald); font-weight:800;">⏱️ SESSÃO DE FOCO OFF LINE</label>
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Defina um limite de vídeos ou minutos antes de entrar no feed para manter a intenção e evitar maratona sem fim.</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="focus-mode-select" class="form-control" style="flex:1;">
+            <option value="none">Sem limite (livre)</option>
+            <option value="videos:5">Meta curta · 5 vídeos</option>
+            <option value="videos:10">Bloco curado · 10 vídeos</option>
+            <option value="minutes:15">Bloco de estudo · 15 min</option>
+            <option value="minutes:30">Revisão profunda · 30 min</option>
+          </select>
+          <button type="button" class="chip-action" style="padding:11px 14px;" onclick="activateFocusSession()">Ativar Foco</button>
+        </div>
+        <div id="focus-session-status" style="font-size:11px; color:var(--gold);">Modo livre ativo.</div>
+      </div>
+
+      <div class="item-card">
+        <label style="font-size:11px; color:var(--gold); font-weight:800;">🧹 MANUTENÇÃO DO ACERVO LOCAL</label>
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Verifique vídeos sem mídia vinculada no aparelho, slots pendentes ou acesse seus marcados.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="chip-action gold" onclick="runLocalMediaAudit()">🔍 Verificar arquivos</button>
+          <button type="button" class="chip-action" onclick="toggleMarkedFilter()">🔖 Ver marcados (<span id="cat-marked-count">0</span>)</button>
+        </div>
+        <div id="local-audit-result" style="font-size:11px; color:var(--text-muted); display:none;"></div>
+      </div>
     </section>
 
     <!-- TELA 07: ADICIONAR VÍDEOS EM LOTE -->
@@ -1285,10 +1552,26 @@
       </div>
     </section>
 
-    <!-- TELA 08: PERFIS SOBERANOS + ACESSO CAPÍTULO 3 (PLAYLIST MESTRE .JSON) -->
+    <!-- TELA 08: BONEQUINHO — CONTA SOBERANA & PLAYLIST MESTRE -->
     <section id="view-profiles" class="drawer-view">
-      <div class="section-title">Perfis Soberanos</div>
-      <div class="section-sub">Crie, alterne, renomeie, remova perfis ou gerencie a Playlist Mestre (.JSON).</div>
+      <div class="section-title">Conta Soberana &amp; Playlist Mestre</div>
+      <div class="section-sub">Gerencie sua conta, planos e a Playlist Mestre (.JSON).</div>
+
+      <div class="item-card" style="border-color: var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">USUÁRIO SOBERANO</div>
+            <div id="profile-view-user-name" style="font-size:15px; font-weight:800; color:var(--gold);">Soberano</div>
+            <div id="profile-view-user-plan" style="font-size:11px; color:var(--emerald);">Plano: Grátis</div>
+          </div>
+          <button type="button" class="chip-action gold" onclick="openUserMenu()">⚙️ Conta &amp; Segurança</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="chip-action" onclick="openActivationModal()">🔑 Meu ID / Ativar</button>
+          <button type="button" class="chip-action gold" onclick="openFamilyModal()">👥 Família</button>
+          <button type="button" class="chip-action gold" onclick="openPackagesModal()">👑 Pacotes</button>
+        </div>
+      </div>
 
       <div class="item-card" style="border-color: var(--emerald);">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1300,16 +1583,6 @@
         </div>
         <div class="cap3-stat-row" id="cap3-profiles-summary"></div>
       </div>
-
-      <div class="item-card">
-        <label style="font-size:11px; color:var(--gold); font-weight:700;">NOVO PERFIL</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="new-profile-input" class="form-control" placeholder="Ex: Inglês, Direito, Lazer..." />
-          <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 16px;" onclick="createProfile()">+ Criar</button>
-        </div>
-      </div>
-
-      <div id="profiles-list"></div>
 
       <footer class="ekeep-institutional-box" style="margin-top:16px;">
         <div class="ekeep-links-row">
@@ -1327,29 +1600,29 @@
       </footer>
     </section>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR — CAP. 4 · V. 2 (MODO ELEGANTE: 5 ÍCONES GRANDES SEM TEXTO) -->
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR: 1. FEED, 2. LUPA, 3. CÂMERA, 4. MOSAICO, 5. BONEQUINHO -->
     <nav class="nav-bar" aria-label="Navegação principal">
       <button type="button" class="nav-item active" id="nav-feed" aria-label="Feed" onclick="navigateTo('feed')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
       </button>
-      <button type="button" class="nav-item" id="nav-acervo" aria-label="Acervo" onclick="navigateTo('acervo')">
+      <button type="button" class="nav-item" id="nav-acervo" aria-label="Buscar / Acervo" onclick="navigateTo('acervo')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <button type="button" class="nav-item nav-camera" id="nav-camera" aria-label="Câmera ao vivo" onclick="openLiveCameraModal()">
+      <button type="button" class="nav-item nav-camera" id="nav-camera" aria-label="Câmera" onclick="openLiveCameraModal()">
         <span class="cam-ring">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>
         </span>
       </button>
-      <button type="button" class="nav-item" id="nav-categories" aria-label="Categorias" onclick="navigateTo('categories')">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      <button type="button" class="nav-item" id="nav-categories" aria-label="Mosaico de Canais e Categorias" onclick="navigateTo('categories')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
       </button>
-      <button type="button" class="nav-item" id="nav-profiles" aria-label="Perfis" onclick="navigateTo('profiles')">
+      <button type="button" class="nav-item" id="nav-profiles" aria-label="Perfil do Usuário" onclick="navigateTo('profiles')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
       </button>
     </nav>
   </main>
 
-  <!-- MODAL PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE — LIVRO 4, CAP. 3 -->
+  <!-- MODAL PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE -->
   <div id="playlist-master-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1385,7 +1658,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE CÂMERA AO VIVO (CAP. 4 · V. 2) -->
+  <!-- MODAL DE CÂMERA AO VIVO -->
   <div id="camera-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1426,7 +1699,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE NOTAS DE IMPACTO (MÚLTIPLAS POR VÍDEO) -->
+  <!-- MODAL DE NOTAS DE IMPACTO -->
   <div id="comments-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1442,8 +1715,87 @@
     </div>
   </div>
 
-  
-  <!-- MODAL DE ATIVAÇÃO POR CÓDIGO (E-KEEP LABS) -->
+  <!-- MODAL PACOTES & ASSINATURAS (MAESTRO: PLUS / FAMÍLIA / PREMIUM) -->
+  <div id="packages-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">👑 MAESTRO • PACOTES &amp; ASSINATURAS</strong>
+        <button type="button" class="chip-action danger" onclick="closePackagesModal()">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Desbloqueie recursos avançados, canais ilimitados e gestão Família sem perder nada do seu acervo local.</div>
+
+      <div class="item-card" style="margin-bottom:0;">
+        <div style="font-size:10.5px; font-weight:800; color:var(--gold);">RECURSOS BLOQUEADOS NO PLANO GRÁTIS</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+          <span>👥 Pacote Família (múltiplos membros + PIN)</span>
+          <span class="lock-tag" id="lock-tag-familia">🔒 Família</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+          <span>∞ Vídeos e canais ilimitados (acima de 30)</span>
+          <span class="lock-tag" id="lock-tag-plus">🔒 Plus</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+          <span>🗂️ Sincronização completa Playlist Mestre</span>
+          <span class="lock-tag" id="lock-tag-premium">🔒 Premium</span>
+        </div>
+      </div>
+
+      <button type="button" class="plan-option-card" onclick="proceedPackageToActivation('mensal')">
+        <div>
+          <div class="plan-opt-title">Plus Mensal</div>
+          <div class="plan-opt-sub">30 dias • Vídeos e canais ilimitados</div>
+        </div>
+        <div class="plan-opt-price">R$ 9,90</div>
+      </button>
+
+      <button type="button" class="plan-option-card" onclick="proceedPackageToActivation('trimestral')">
+        <div>
+          <div class="plan-opt-title">Família Trimestral</div>
+          <div class="plan-opt-sub">90 dias • Até 4 membros com PIN • R$ 8,30/mês</div>
+        </div>
+        <div class="plan-opt-price">R$ 24,90</div>
+      </button>
+
+      <button type="button" class="plan-option-card selected" onclick="proceedPackageToActivation('anual')">
+        <div>
+          <div class="plan-opt-title">Premium Anual ★ Melhor Valor</div>
+          <div class="plan-opt-sub">365 dias • Tudo liberado • R$ 6,66/mês</div>
+        </div>
+        <div class="plan-opt-price">R$ 79,90</div>
+      </button>
+
+      <button type="button" class="btn-gold" onclick="proceedPackageToActivation(selectedUpgradePlanKey)">Assinar / Desbloquear</button>
+      <button type="button" class="btn-provider" style="width:100%;" onclick="closePackagesModal(); openActivationModal();">🔑 Já tenho código (MFO1.…)</button>
+      <button type="button" class="chip-action" style="text-align:center;" onclick="closePackagesModal(); openFamilyModal();">👥 Configurar Membros &amp; PIN (Família)</button>
+    </div>
+  </div>
+
+  <!-- MODAL ATIVAÇÃO FAMÍLIA (MEMBROS E PIN) -->
+  <div id="family-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">👥 ATIVAÇÃO FAMÍLIA • MEMBROS &amp; PIN</strong>
+        <button type="button" class="chip-action danger" onclick="closeFamilyModal()">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); line-height:1.4;">Gerencie os membros familiares e defina um PIN de 4 dígitos para proteger o acesso individual no aparelho.</div>
+      <div id="family-members-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="item-card" style="margin-bottom:0;">
+        <label style="font-size:10.5px; color:var(--gold); font-weight:700;">ADICIONAR MEMBRO FAMILIAR</label>
+        <input type="text" id="family-new-name" class="form-control" placeholder="Nome (Ex: Filho, Esposa, Aluno...)" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="family-new-level" class="form-control">
+            <option value="Adulto">Nível: Adulto</option>
+            <option value="Estudante">Nível: Estudante</option>
+            <option value="Infantil">Nível: Infantil</option>
+          </select>
+          <input type="password" id="family-new-pin" class="form-control" maxlength="4" inputmode="numeric" placeholder="PIN (4 dígitos)" />
+        </div>
+        <button type="button" class="btn-primary" style="margin-top:0;" onclick="addFamilyMember()">+ Adicionar Membro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE ATIVAÇÃO POR CÓDIGO -->
   <div id="activation-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1513,7 +1865,7 @@
     </div>
   </div>
 
-  <!-- MODAL DE EDIÇÃO DE VÍDEO (COM MOVER / COPIAR ENTRE PERFIS — LIVRO 4, CAP. 1, VERS. 1) -->
+  <!-- MODAL DE EDIÇÃO DE VÍDEO (ACESSO VIA HOME / ACERVO / GERENCIAMENTO) -->
   <div id="edit-video-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
@@ -1530,7 +1882,7 @@
         <select id="edit-video-category" class="form-control"></select>
       </div>
       <div class="form-group" style="margin-bottom:4px;">
-        <label for="edit-video-profile">Perfil de Destino</label>
+        <label for="edit-video-profile">Canal / Perfil de Destino</label>
         <select id="edit-video-profile" class="form-control"></select>
         <div class="action-mode-row">
           <label class="mode-pill">
@@ -1541,6 +1893,7 @@
             <input type="radio" name="edit-profile-action" id="action-copy" value="copy" />
             <span>📋 Copiar</span>
           </label>
+          <button type="button" class="clip-share-btn" onclick="shareCurrentEditingVideo()" aria-label="Compartilhar ou copiar resumo do vídeo" title="Compartilhar / Copiar">📎</button>
         </div>
       </div>
       <div class="form-group" style="margin-bottom:4px;">
@@ -1617,6 +1970,7 @@
     let currentIndex = 0;
     let targetVideoIdToPlay = null;
     let pendingFilesBatch = [];
+    let onlyMarkedInFeed = false;
     const memoryMediaCache = new Map();
     const pendingMatchFileRegistry = new Map();
     const activeObjectUrls = [];
@@ -1634,8 +1988,12 @@
         { name: "Coleção Favorita", desc: "Cortes e curadoria pessoal" }
       ],
       videosMeta: [],
+      markedIds: [],
       playlistMaster: null,
-      pendingVideos: []
+      pendingVideos: [],
+      familyMembers: [
+        { name: "Maestro", role: "Titular", pin: "" }
+      ]
     };
 
     function selectAudienceType(type, btnEl) {
@@ -1741,6 +2099,7 @@
           profiles: Array.isArray(saved.profiles) && saved.profiles.length ? saved.profiles : DEFAULT_STATE.profiles,
           categories: Array.isArray(saved.categories) && saved.categories.length ? saved.categories : DEFAULT_STATE.categories,
           videosMeta: metaList,
+          markedIds: Array.isArray(saved.markedIds) ? saved.markedIds : [],
           pendingVideos: Array.isArray(saved.pendingVideos) ? saved.pendingVideos : []
         };
       }
@@ -1895,6 +2254,9 @@
           videosMeta: Array.isArray(mergedMeta)
             ? mergedMeta.map((v, idx) => ensureVideoMetaFields({ ...v }, idx + 1))
             : [],
+          markedIds: Array.isArray(idbState.markedIds)
+            ? idbState.markedIds
+            : (Array.isArray(appState.markedIds) ? appState.markedIds : []),
           pendingVideos: Array.isArray(idbState.pendingVideos)
             ? idbState.pendingVideos
             : (Array.isArray(appState.pendingVideos) ? appState.pendingVideos : [])
@@ -1921,12 +2283,14 @@
 
       saveState();
       await persistStateSnapshotToIDB(appState);
+      refreshMarkedBadge();
       refreshCap3SummaryBadges();
     }
 
     async function saveAllPersistence(stateObj = appState) {
       saveState();
       await persistStateSnapshotToIDB(stateObj);
+      refreshMarkedBadge();
       refreshCap3SummaryBadges();
     }
 
@@ -2135,9 +2499,80 @@
       document.getElementById("auth-screen").classList.remove("hidden");
     }
 
+    function isVideoMarked(id) {
+      return Array.isArray(appState.markedIds) && appState.markedIds.includes(id);
+    }
+
+    function refreshMarkedBadge() {
+      const list = Array.isArray(appState.markedIds) ? appState.markedIds : [];
+      const badge = document.getElementById("marked-total-badge");
+      if (badge) badge.textContent = String(list.length);
+      const catBadge = document.getElementById("cat-marked-count");
+      if (catBadge) catBadge.textContent = String(list.length);
+      const btn = document.getElementById("marked-filter-btn");
+      if (btn) btn.classList.toggle("active-mark", onlyMarkedInFeed);
+    }
+
+    async function toggleVideoBookmark(id) {
+      if (!Array.isArray(appState.markedIds)) appState.markedIds = [];
+      const idx = appState.markedIds.indexOf(id);
+      let markedNow = false;
+      if (idx >= 0) {
+        appState.markedIds.splice(idx, 1);
+        markedNow = false;
+        showToast("Removido de Marcados.");
+      } else {
+        appState.markedIds.unshift(id);
+        markedNow = true;
+        showToast("Marcado em 🔖 Marcados!");
+      }
+      await saveAllPersistence(appState);
+
+      const railBtn = document.getElementById(`mark-btn-${id}`);
+      if (railBtn) railBtn.classList.toggle("active-mark", markedNow);
+
+      if (onlyMarkedInFeed && !markedNow) {
+        await renderFeedSlides();
+      }
+    }
+
+    async function toggleMarkedFilter() {
+      onlyMarkedInFeed = !onlyMarkedInFeed;
+      refreshMarkedBadge();
+      if (onlyMarkedInFeed) {
+        showToast("Exibindo vídeos marcados (🔖)");
+      } else {
+        showToast("Exibindo feed completo do perfil");
+      }
+      if (document.getElementById("view-acervo").classList.contains("active")) {
+        renderAcervo();
+      } else {
+        navigateTo("feed");
+      }
+    }
+
+    async function shareOrCopyVideo(id) {
+      const vid = appState.videosMeta.find((v) => v.id === id);
+      if (!vid) return;
+      const summary = `${vid.title} (${vid.profile} • ${vid.category})${vid.description ? " — " + vid.description : ""}`;
+      copyText(summary, "Informações do vídeo copiadas!");
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: vid.title, text: summary });
+        } catch (_) {}
+      }
+    }
+
     function updateHeaderUserBadge() {
-      const firstName = (appState.session && appState.session.name) ? appState.session.name.split(" ")[0] : "Soberano";
-      document.getElementById("user-badge-header").textContent = firstName;
+      const u = appState.session || appState.account || { name: "Soberano" };
+      const maestroBadge = document.getElementById("maestro-plan-badge");
+      if (maestroBadge) {
+        maestroBadge.textContent = isUserPremiumActive() ? `Maestro · ${licenseState.label}` : "Maestro · Pacotes";
+      }
+      const pvName = document.getElementById("profile-view-user-name");
+      const pvPlan = document.getElementById("profile-view-user-plan");
+      if (pvName) pvName.textContent = u.name || "Soberano";
+      if (pvPlan) pvPlan.textContent = `Plano: ${planLabelForUI()}`;
 
       const filterBtn = document.getElementById("filter-chip-btn");
       if (appState.activeCategoryFilter !== "ALL") {
@@ -2146,6 +2581,7 @@
       } else {
         filterBtn.style.display = "none";
       }
+      refreshMarkedBadge();
     }
 
     async function clearCategoryFilter() {
@@ -2186,6 +2622,7 @@
         if (view === "categories") renderCategories();
         if (view === "upload") populateCategorySelects();
         if (view === "profiles") {
+          updateHeaderUserBadge();
           renderProfiles();
           refreshCap3SummaryBadges();
         }
@@ -2218,11 +2655,14 @@
         appState.activeCategoryFilter = "ALL";
         await saveAllPersistence(appState);
       }
+      if (onlyMarkedInFeed && !isVideoMarked(videoId)) {
+        onlyMarkedInFeed = false;
+      }
       targetVideoIdToPlay = videoId;
       navigateTo("feed");
     }
 
-    /* TELA 04: FEED COM GAP MÍNIMO, CARDS RENTES E TAMANHO NATURAL DO VÍDEO */
+    /* TELA 04: FEED COM ÁREA AMPLIADA E AÇÕES NA LATERAL DIREITA */
     async function renderFeedSlides() {
       updateHeaderUserBadge();
       clearFeedObjectUrls();
@@ -2230,6 +2670,9 @@
       viewport.innerHTML = "";
 
       let list = appState.videosMeta.filter((v) => v.profile === appState.activeProfile);
+      if (onlyMarkedInFeed) {
+        list = appState.videosMeta.filter((v) => isVideoMarked(v.id));
+      }
       if (appState.activeCategoryFilter !== "ALL") {
         list = list.filter((v) => v.category === appState.activeCategoryFilter);
       }
@@ -2239,12 +2682,16 @@
       if (currentVideos.length === 0) {
         viewport.innerHTML = `
           <div class="empty-feed">
-            <div style="font-size:44px;">🎬</div>
-            <div style="color:var(--gold); font-weight:800; font-size:16px;">Nenhum vídeo neste filtro</div>
+            <div style="font-size:44px;">${onlyMarkedInFeed ? "🔖" : "🎬"}</div>
+            <div style="color:var(--gold); font-weight:800; font-size:16px;">${onlyMarkedInFeed ? "Nenhum vídeo marcado ainda" : "Nenhum vídeo neste filtro"}</div>
             <div style="color:var(--text-muted); font-size:12px; max-width:280px;">
-              Perfil ativo: <strong style="color:var(--emerald);">${escapeHtml(appState.activeProfile)}</strong>. Importe vídeos em lote ou grave pela câmera central.
+              ${onlyMarkedInFeed
+                ? "Toque em 🔖 na lateral direita de qualquer vídeo durante a reprodução para marcar e reunir aqui."
+                : `Perfil ativo: <strong style="color:var(--emerald);">${escapeHtml(appState.activeProfile)}</strong>. Importe vídeos em lote ou grave pela câmera central.`}
             </div>
-            <button type="button" class="btn-primary" style="max-width:230px;" onclick="navigateTo('upload')">+ Importar Vídeos</button>
+            <button type="button" class="btn-primary" style="max-width:230px;" onclick="${onlyMarkedInFeed ? "toggleMarkedFilter()" : "navigateTo('upload')"}">
+              ${onlyMarkedInFeed ? "Voltar ao Feed" : "+ Importar Vídeos"}
+            </button>
           </div>
         `;
         return;
@@ -2266,41 +2713,38 @@
         slide.dataset.videoId = vid.id;
         slide.onclick = (ev) => toggleSlideCards(ev, slide);
 
-        let mediaHtml = `<div style="padding:20px; text-align:center; color:var(--gold); font-size:12px;">⚠️ Mídia não encaixada ainda (${escapeHtml(vid.fileName || vid.title)}). Use Reconhecer Vídeos em Perfis.</div>`;
+        let mediaHtml = `<div style="padding:20px; text-align:center; color:var(--gold); font-size:12px;">⚠️ Mídia não encaixada ainda (${escapeHtml(vid.fileName || vid.title)}). Use Reconhecer Vídeos em Conta &amp; Playlist Mestre.</div>`;
         if (blob) {
           const objUrl = URL.createObjectURL(blob);
           activeObjectUrls.push(objUrl);
           mediaHtml = `<video src="${objUrl}" loop playsinline controls></video>`;
         }
 
+        const markedClass = isVideoMarked(vid.id) ? "active-mark" : "";
+
         slide.innerHTML = `
           <div class="video-media-wrap">${mediaHtml}</div>
 
-          <div class="slide-card-top">
-            <div class="hud-row">
-              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                <span class="badge-profile">👤 ${escapeHtml(vid.profile)}</span>
-                <span class="badge-cat">📁 ${escapeHtml(vid.category)}</span>
-              </div>
-              <span style="color:var(--gold); font-weight:700;">[${i + 1}/${currentVideos.length}]</span>
-            </div>
-            <div class="video-title">${escapeHtml(vid.title)}</div>
-            ${vid.description ? `<div class="video-note">${escapeHtml(vid.description)}</div>` : ""}
-          </div>
+          <div class="side-rail-actions" onclick="event.stopPropagation()">
+            <button type="button" class="rail-btn" onclick="markVideoReviewed(${vid.id})">
+              <span class="rail-icon">❤️</span>
+              <span class="rail-count" id="rev-count-${vid.id}">${vid.reviews || 0}</span>
+            </button>
 
+            <button type="button" class="rail-btn ${markedClass}" id="mark-btn-${vid.id}" onclick="toggleVideoBookmark(${vid.id})">
+              <span class="rail-icon">🔖</span>
+              <span class="rail-label">Marcados</span>
+            </button>
 
-          <div class="slide-card-bottom">
-            <div class="video-actions">
-              <button type="button" class="chip-action" onclick="event.stopPropagation(); markVideoReviewed(${vid.id})">
-                ❤️ Revisado (<span id="rev-count-${vid.id}">${vid.reviews || 0}</span>)
-              </button>
-              <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openCommentsModal(${vid.id})">
-                💬 Notas (<span id="note-count-${vid.id}">${(vid.comments || []).length}</span>)
-              </button>
-              <button type="button" class="chip-action edit" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">
-                ✏️ Editar
-              </button>
-            </div>
+            <button type="button" class="rail-btn" onclick="openCommentsModal(${vid.id})">
+              <span class="rail-icon">💬</span>
+              <span class="rail-count" id="note-count-${vid.id}">${(vid.comments || []).length}</span>
+            </button>
+
+            <button type="button" class="rail-btn" onclick="openEditVideoModal(${vid.id})" aria-label="Gerenciar vídeo e clipe" title="Gerenciar vídeo (clipe, mover, copiar, guardar, eliminar)">
+              <span class="rail-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span>
+              <span class="rail-label">Gerir</span>
+            </button>
           </div>
         `;
 
@@ -2351,6 +2795,8 @@
           const video = entry.target.querySelector("video");
           if (entry.isIntersecting) {
             currentIndex = idx;
+            const vId = Number(entry.target.dataset.videoId);
+            if (vId) trackFocusVideoView(vId);
             playVideoAuto(video);
           } else if (video) {
             video.pause();
@@ -2368,13 +2814,10 @@
       await saveAllPersistence(appState);
       const el = document.getElementById(`rev-count-${id}`);
       if (el) el.textContent = vid.reviews;
-      showToast("Revisão registrada!");
+      showToast("Curtida/revisão registrada!");
     }
 
-    /* =====================================================================
-       LIVRO 4, CAPÍTULO 3 — PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE
-       Opção B: Mesclar e Preservar | Duplicatas ex.: (1) tratadas separadamente
-       ===================================================================== */
+    /* PLAYLIST MESTRE (.JSON) & RECONHECIMENTO OFFLINE */
     function buildMasterPlaylistSnapshot() {
       const items = appState.videosMeta.map((v, idx) => {
         const meta = ensureVideoMetaFields({ ...v }, idx + 1);
@@ -2390,6 +2833,7 @@
           dupIndex: meta.dupIndex,
           description: meta.description || "",
           reviews: meta.reviews || 0,
+          marked: isVideoMarked(meta.id),
           comments: Array.isArray(meta.comments) ? meta.comments : []
         };
       });
@@ -2418,6 +2862,7 @@
         summaryEl.innerHTML = `
           <span class="cap3-pill">👤 ${totalProfiles} Perfis</span>
           <span class="cap3-pill">🎬 ${totalVideos} Slots</span>
+          <span class="cap3-pill">🔖 ${(appState.markedIds || []).length} Marcados</span>
           <span class="cap3-pill">⏳ ${pendingList.length} Pendentes</span>
         `;
       }
@@ -2510,6 +2955,7 @@
       let addedCategories = 0;
       let addedSlots = 0;
       let skippedByLimit = 0;
+      if (!Array.isArray(appState.markedIds)) appState.markedIds = [];
 
       for (const pNameRaw of imported.profiles) {
         const pName = String(pNameRaw || "").trim();
@@ -2586,6 +3032,9 @@
             reviews: Number(rawItem.reviews) || 0,
             comments: Array.isArray(rawItem.comments) ? rawItem.comments : []
           }, order));
+          if (rawItem.marked && !appState.markedIds.includes(uniqueId)) {
+            appState.markedIds.push(uniqueId);
+          }
           addedSlots += 1;
         }
       }
@@ -2821,7 +3270,7 @@
       showToast("Item pendente removido.");
     }
 
-    /* CÂMERA AO VIVO (CAP. 4 · V. 2 — MODO ELEGANTE) */
+    /* CÂMERA AO VIVO */
     let liveCameraStream = null;
     let liveMediaRecorder = null;
     let liveRecordedChunks = [];
@@ -3187,6 +3636,9 @@
           reviews: 0,
           comments: Array.isArray(vid.comments) ? JSON.parse(JSON.stringify(vid.comments)) : []
         }, 1));
+        if (isVideoMarked(vid.id) && !appState.markedIds.includes(copiedId)) {
+          appState.markedIds.push(copiedId);
+        }
         toastMsg = `Copiado para "${targetProfile}"!`;
       } else if (isDifferentProfile) {
         vid.profile = targetProfile;
@@ -3197,7 +3649,6 @@
       closeEditVideoModal();
       showToast(toastMsg);
       if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
-      if (document.getElementById("view-profiles").classList.contains("active")) renderProfiles();
       await renderFeedSlides();
     }
 
@@ -3209,6 +3660,9 @@
 
     async function deleteVideoById(id) {
       appState.videosMeta = appState.videosMeta.filter((v) => v.id !== id);
+      if (Array.isArray(appState.markedIds)) {
+        appState.markedIds = appState.markedIds.filter((mId) => mId !== id);
+      }
       const anyRemainingWithSameMediaId = appState.videosMeta.some((v) => v.id === id);
       if (!anyRemainingWithSameMediaId) {
         await removeMediaBlob(id);
@@ -3219,42 +3673,118 @@
       await renderFeedSlides();
     }
 
-    /* ACERVO DO PERFIL */
+    /* ACERVO POR CANAL / PERFIL (LUPA) */
+    const openAcervoChannels = new Set();
+
+    function toggleAcervoChannel(idx) {
+      const box = document.getElementById(`acervo-ch-videos-${idx}`);
+      if (!box) return;
+      const willOpen = box.style.display === "none";
+      box.style.display = willOpen ? "flex" : "none";
+      if (willOpen) openAcervoChannels.add(idx);
+      else openAcervoChannels.delete(idx);
+    }
+
     function renderAcervo() {
       document.getElementById("acervo-profile-label").textContent = `[${appState.activeProfile}]`;
+      renderProfiles();
       const container = document.getElementById("acervo-list");
       container.innerHTML = "";
 
-      const list = appState.videosMeta.filter((v) => v.profile === appState.activeProfile);
-      if (list.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:12px;">Nenhum vídeo neste perfil.</div>`;
+      if (onlyMarkedInFeed) {
+        const markedList = appState.videosMeta.filter((v) => isVideoMarked(v.id));
+        if (markedList.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:12px;">Nenhum vídeo marcado ainda.</div>`;
+          return;
+        }
+        markedList.forEach((vid) => {
+          const row = document.createElement("div");
+          row.className = "item-card";
+          row.style.flexDirection = "row";
+          row.style.alignItems = "center";
+          row.style.cursor = "pointer";
+          row.onclick = () => playVideoInFeed(vid.id, vid.profile);
+          row.innerHTML = `
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:10px; color:var(--emerald); font-weight:700;">🔖 ${escapeHtml(vid.profile)} • 📁 ${escapeHtml(vid.category)}</div>
+              <div style="font-size:13px; font-weight:700; color:var(--gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(vid.title)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(vid.profile)}')">▶</button>
+              <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
         return;
       }
 
-      list.forEach((vid) => {
+      appState.profiles.forEach((prof, idx) => {
+        const isActive = prof === appState.activeProfile;
+        if (isActive && openAcervoChannels.size === 0) {
+          openAcervoChannels.add(idx);
+        }
+        const vidsInChannel = appState.videosMeta.filter((v) => v.profile === prof);
+        const isOpen = openAcervoChannels.has(idx);
+
         const card = document.createElement("div");
-        card.className = "item-card";
-        card.style.flexDirection = "row";
-        card.style.alignItems = "center";
-        card.style.cursor = "pointer";
-        card.onclick = () => playVideoInFeed(vid.id, vid.profile);
+        card.className = `item-card ${isActive ? "selected" : ""}`;
+
+        const videosHtml = vidsInChannel.length === 0
+          ? `<div style="font-size:11.5px; color:var(--text-muted); padding:6px 2px;">Nenhum vídeo neste canal ainda.</div>`
+          : vidsInChannel.map((vid) => `
+              <div class="channel-video-row" onclick="playVideoInFeed(${vid.id}, '${escapeAttr(prof)}')">
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:12.5px; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${isVideoMarked(vid.id) ? "🔖 " : ""}${escapeHtml(vid.title)}</div>
+                  <div style="font-size:10.5px; color:var(--text-muted);">📁 ${escapeHtml(vid.category)} • Notas: ${(vid.comments || []).length}</div>
+                </div>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(prof)}')">▶</button>
+                  <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
+                </div>
+              </div>
+            `).join("");
+
         card.innerHTML = `
-          <div style="flex:1; min-width:0;">
-            <div style="font-size:10px; color:var(--emerald); font-weight:700;">📁 ${escapeHtml(vid.category)} • ▶ Toque para rodar</div>
-            <div style="font-size:13px; font-weight:700; color:var(--gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(vid.title)}</div>
-            <div style="font-size:11px; color:var(--text-muted);">Notas: ${(vid.comments || []).length} • Revisões: ${vid.reviews || 0}</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span>👤</span>
+            <input type="text" id="acervo-prof-name-${idx}" class="form-control" value="${escapeAttr(prof)}" />
           </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(vid.profile)}')">▶ Rodar</button>
-            <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
-            <button type="button" class="chip-action danger" onclick="event.stopPropagation(); deleteVideoById(${vid.id})">🗑</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:11px; color:var(--text-muted);">Vídeos no canal: <strong style="color:var(--emerald);">${vidsInChannel.length}</strong></span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="chip-action" onclick="switchProfile('${escapeAttr(prof)}')">${isActive ? "▶ Rodando" : "Ativar & Rodar"}</button>
+              <button type="button" class="chip-action gold" onclick="renameProfileFromAcervo(${idx})">Salvar Nome</button>
+              <button type="button" class="chip-action" onclick="toggleAcervoChannel(${idx})">✏️ Vídeos (${vidsInChannel.length})</button>
+              ${appState.profiles.length > 1 ? `<button type="button" class="chip-action danger" onclick="deleteProfile(${idx}); renderAcervo();">Excluir</button>` : ""}
+            </div>
+          </div>
+          <div class="channel-videos-box" id="acervo-ch-videos-${idx}" style="display:${isOpen ? "flex" : "none"};">
+            ${videosHtml}
           </div>
         `;
         container.appendChild(card);
       });
     }
 
-    /* CATEGORIAS (CRIAR, RENOMEAR, EXCLUIR E FILTRAR) */
+    async function renameProfileFromAcervo(idx) {
+      const oldName = appState.profiles[idx];
+      const input = document.getElementById(`acervo-prof-name-${idx}`);
+      const newName = input ? input.value.trim() : "";
+      if (!newName || newName === oldName || appState.profiles.includes(newName)) return;
+      appState.profiles[idx] = newName;
+      appState.videosMeta.forEach((v) => {
+        if (v.profile === oldName) v.profile = newName;
+      });
+      if (appState.activeProfile === oldName) appState.activeProfile = newName;
+      await saveAllPersistence(appState);
+      renderAcervo();
+      renderProfiles();
+      updateHeaderUserBadge();
+      showToast("Nome do canal atualizado!");
+    }
+
+    /* CATEGORIAS */
     function renderCategories() {
       const container = document.getElementById("categories-list");
       container.innerHTML = "";
@@ -3349,7 +3879,7 @@
       });
     }
 
-    /* UPLOAD EM LOTE COM ALERTA DE DUPLICADOS */
+    /* UPLOAD EM LOTE */
     function handleBatchFilesChange() {
       const files = Array.from(document.getElementById("batch-files").files || []);
       pendingFilesBatch = files;
@@ -3456,9 +3986,10 @@
       }
     }
 
-    /* PERFIS SOBERANOS (CRIAR, ATIVAR, RENOMEAR, EXCLUIR) */
+    /* PERFIS SOBERANOS (NA PÁGINA DA LUPA) */
     function renderProfiles() {
-      const container = document.getElementById("profiles-list");
+      const container = document.getElementById("acervo-profiles-list");
+      if (!container) return;
       container.innerHTML = "";
       appState.profiles.forEach((prof, idx) => {
         const isActive = prof === appState.activeProfile;
@@ -3491,6 +4022,7 @@
       input.value = "";
       await saveAllPersistence(appState);
       renderProfiles();
+      if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
       updateHeaderUserBadge();
       showToast(`Perfil "${name}" ativado!`);
     }
@@ -3516,6 +4048,7 @@
       if (appState.activeProfile === oldName) appState.activeProfile = newName;
       await saveAllPersistence(appState);
       renderProfiles();
+      if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
       showToast("Perfil renomeado!");
     }
 
@@ -3532,6 +4065,7 @@
       appState.activeCategoryFilter = "ALL";
       await saveAllPersistence(appState);
       renderProfiles();
+      if (document.getElementById("view-acervo").classList.contains("active")) renderAcervo();
       showToast("Perfil removido.");
     }
 
@@ -3570,11 +4104,6 @@
       showToast("Senha atualizada!");
     }
 
-
-    /* =====================================================================
-       QR CODE LOCAL (sem internet) — modo byte, ECC M (fallback L), versões 1–20.
-       Estrutura de referência: Project Nayuki QR Code generator (MIT) — reimplementação compacta.
-       ===================================================================== */
     const QRGen = (() => {
       const PB = { L: [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28], M: [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26] };
       const NB = { L: [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8], M: [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16] };
@@ -3719,11 +4248,6 @@
       return { encode, svg, dataCw };
     })();
 
-    /* =====================================================================
-       ATIVAÇÃO POR CÓDIGO ASSINADO — validação 100% offline (E-KEEP 1)
-       Código: MFO1.<payload_b64url>.<assinatura_b64url>  | ECDSA P-256 + SHA-256
-       Payload: {k: versão da chave, d: ID do aparelho, p: M|T|A, i: emissão (s), e: validade final absoluta (s)}
-       ===================================================================== */
     const FREE_VIDEO_LIMIT = 30;
     const PIX_ENABLED = BUILD_CHANNEL !== "play";
     const LICENSE_PLANS = { M: { label: "Mensal", days: 30 }, T: { label: "Trimestral", days: 90 }, A: { label: "Anual", days: 365 } };
@@ -3752,7 +4276,6 @@
         brcode: "00020126910014BR.GOV.BCB.PIX0136b9db0a32-c260-490b-a4d2-3b477f351f750229E-KEEP LABS/MY FEED OFF LINE 520400005303986540579.905802BR5918JOAS CRUZ DE SOUSA6010LAGO VERDE62140510abundancia63046D32"
       }
     };
-
     /*BUILD:PIX:END*/
 
     let selectedUpgradePlanKey = "anual";
@@ -3804,7 +4327,6 @@
     function isValidDeviceId(id) { return typeof id === "string" && /^[0-9A-HJKMNP-TV-Z]{24}$/.test(id); }
     function formatDeviceId(id) { return "MFO-" + (id.match(/.{1,4}/g) || []).join("-"); }
 
-    /* ID único do aparelho: gerado na 1ª abertura e guardado em DOIS lugares (localStorage + IndexedDB) */
     async function ensureDeviceId() {
       const a = lsGet(LS_DEVICE);
       const b = await idbGetKV("device_id");
@@ -3820,7 +4342,6 @@
       return id;
     }
 
-    /* Último horário visto: relógio recuado não estende o prazo */
     async function loadLastSeen() {
       const a = Number(lsGet(LS_LAST_SEEN)) || 0;
       const b = Number(await idbGetKV("last_seen")) || 0;
@@ -3856,7 +4377,6 @@
       return key;
     }
 
-    /* Valida formato, chave, assinatura e ID do aparelho. A validade é checada à parte. */
     async function decodeActivationCode(rawInput) {
       const cleaned = String(rawInput || "").replace(/[\s\u200B-\u200D\uFEFF"'`“”‘’]/g, "");
       const m = cleaned.match(/^MFO1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
@@ -3887,7 +4407,6 @@
 
     function isUserPremiumActive() { return licenseState.has && trustedNowMs() < licenseState.expiresAtMs; }
 
-    /* Carrega a licença guardada (re-valida a assinatura a cada abertura; nada é confiado ao appState) */
     async function loadLicense() {
       const stored = Array.from(new Set([lsGet(LS_LICENSE), await idbGetKV("license")].filter(Boolean)));
       let best = null;
@@ -3937,7 +4456,6 @@
       return `Grátis (até ${FREE_VIDEO_LIMIT} vídeos)`;
     }
 
-    /* Migração: o antigo botão de auto-ativação gravava isPremium/plan no appState. Isso deixa de valer. */
     function sanitizeLegacyPremium() {
       let changed = false;
       if (appState.isPremium) { delete appState.isPremium; changed = true; }
@@ -3949,7 +4467,6 @@
       if (changed) saveState();
     }
 
-    /* Limite do plano grátis: bloqueia ADICIONAR; o que já existe continua acessível */
     function freeSlotsLeft() {
       if (isUserPremiumActive()) return Infinity;
       return Math.max(0, FREE_VIDEO_LIMIT - appState.videosMeta.length);
@@ -4025,6 +4542,7 @@
           input.value = "";
           showToast(`Plano ${licenseState.label} ativado até ${fmtDateMs(licenseState.expiresAtMs)}!`);
           closeActivationModal();
+          updateHeaderUserBadge();
         } else {
           errEl.textContent = activationErrorMessage(res);
         }
@@ -4033,7 +4551,6 @@
       }
     }
 
-    /* Pix (somente nas versões fora da Play) — QR gerado aqui dentro, sem serviço externo */
     function selectUpgradePlan(planKey) {
       if (!PIX_ENABLED || !PIX_PLANS[planKey]) return;
       selectedUpgradePlanKey = planKey;
@@ -4056,6 +4573,210 @@
     function copyUpgradePixKey() {
       if (!PIX_ENABLED) return;
       copyText(PIX_KEY_EVP, "Chave Pix copiada!");
+    }
+
+    /* SESSÃO DE FOCO & MANUTENÇÃO DO ACERVO LOCAL */
+    let focusSessionConfig = { active: false, type: "none", limit: 0, watchedIds: new Set(), timerId: null, endsAtMs: 0 };
+
+    function activateFocusSession() {
+      const sel = document.getElementById("focus-mode-select");
+      const statusEl = document.getElementById("focus-session-status");
+      const pillEl = document.getElementById("focus-header-pill");
+      if (!sel) return;
+
+      clearTimeout(focusSessionConfig.timerId);
+      focusSessionConfig.watchedIds.clear();
+
+      if (sel.value === "none") {
+        focusSessionConfig.active = false;
+        focusSessionConfig.type = "none";
+        if (statusEl) statusEl.textContent = "Modo livre ativo.";
+        if (pillEl) pillEl.classList.remove("active");
+        showToast("Sessão de foco desativada.");
+        return;
+      }
+
+      const [kind, rawVal] = sel.value.split(":");
+      const val = parseInt(rawVal, 10) || 5;
+      focusSessionConfig.active = true;
+      focusSessionConfig.type = kind;
+      focusSessionConfig.limit = val;
+
+      if (kind === "videos") {
+        if (statusEl) statusEl.textContent = `Foco ativo: até ${val} vídeo(s) nesta sessão.`;
+        if (pillEl) {
+          pillEl.textContent = `⏱️ 0/${val} vídeos`;
+          pillEl.classList.add("active");
+        }
+        showToast(`Foco ativado: limite de ${val} vídeos!`);
+      } else {
+        focusSessionConfig.endsAtMs = Date.now() + val * 60000;
+        if (statusEl) statusEl.textContent = `Foco ativo: bloco de ${val} minuto(s).`;
+        if (pillEl) {
+          pillEl.textContent = `⏱️ ${val} min`;
+          pillEl.classList.add("active");
+        }
+        focusSessionConfig.timerId = setTimeout(() => {
+          focusSessionConfig.active = false;
+          if (pillEl) pillEl.classList.remove("active");
+          const currentSlide = document.querySelectorAll(".video-slide")[currentIndex];
+          const v = currentSlide ? currentSlide.querySelector("video") : null;
+          if (v) v.pause();
+          showToast(`⏰ Tempo de foco (${val} min) concluído!`);
+        }, val * 60000);
+        showToast(`Bloco de foco de ${val} min iniciado!`);
+      }
+      navigateTo("feed");
+    }
+
+    function trackFocusVideoView(videoId) {
+      if (!focusSessionConfig.active || focusSessionConfig.type !== "videos") return;
+      focusSessionConfig.watchedIds.add(videoId);
+      const count = focusSessionConfig.watchedIds.size;
+      const pillEl = document.getElementById("focus-header-pill");
+      if (pillEl) pillEl.textContent = `⏱️ ${count}/${focusSessionConfig.limit} vídeos`;
+      if (count > focusSessionConfig.limit) {
+        focusSessionConfig.active = false;
+        if (pillEl) pillEl.classList.remove("active");
+        const currentSlide = document.querySelectorAll(".video-slide")[currentIndex];
+        const v = currentSlide ? currentSlide.querySelector("video") : null;
+        if (v) v.pause();
+        showToast(`🎯 Meta de ${focusSessionConfig.limit} vídeos concluída!`);
+      }
+    }
+
+    async function runLocalMediaAudit() {
+      const box = document.getElementById("local-audit-result");
+      if (!box) return;
+      box.style.display = "block";
+      box.textContent = "Verificando integridade do acervo local...";
+      const mediaMap = await getAllIDBMediaMap();
+      let linked = 0;
+      let missing = 0;
+      for (const vid of appState.videosMeta) {
+        if (memoryMediaCache.has(vid.id) || mediaMap.has(vid.id)) linked += 1;
+        else missing += 1;
+      }
+      const pending = Array.isArray(appState.pendingVideos) ? appState.pendingVideos.length : 0;
+      box.style.color = missing > 0 ? "var(--gold)" : "var(--emerald)";
+      box.textContent = `Resultado: ${linked} vídeo(s) com arquivo local OK • ${missing} slot(s) sem mídia vinculada • ${pending} pendente(s) de encaixe.`;
+      showToast("Verificação concluída!");
+    }
+
+    function shareCurrentEditingVideo() {
+      const id = Number(document.getElementById("edit-video-id").value);
+      if (id) shareOrCopyVideo(id);
+    }
+
+    /* PACOTES MAESTRO (PLUS / FAMÍLIA / PREMIUM) & ATIVAÇÃO FAMÍLIA */
+    function openPackagesModal() {
+      const active = isUserPremiumActive();
+      const lFam = document.getElementById("lock-tag-familia");
+      const lPlus = document.getElementById("lock-tag-plus");
+      const lPrem = document.getElementById("lock-tag-premium");
+      if (lFam) lFam.textContent = active ? "✅ Liberado" : "🔒 Família";
+      if (lPlus) lPlus.textContent = active ? "✅ Liberado" : "🔒 Plus";
+      if (lPrem) lPrem.textContent = active ? "✅ Liberado" : "🔒 Premium";
+      document.getElementById("packages-modal").classList.add("active");
+    }
+
+    function closePackagesModal() {
+      document.getElementById("packages-modal").classList.remove("active");
+    }
+
+    function proceedPackageToActivation(planKey) {
+      selectedUpgradePlanKey = planKey || "anual";
+      closePackagesModal();
+      openActivationModal(false);
+      const detailsEl = document.querySelector("#activation-modal details.act-pix");
+      if (detailsEl) detailsEl.open = true;
+    }
+
+    function openFamilyModal() {
+      if (!Array.isArray(appState.familyMembers) || appState.familyMembers.length === 0) {
+        appState.familyMembers = [{ name: "Maestro", role: "Titular", pin: "" }];
+      }
+      renderFamilyMembers();
+      document.getElementById("family-modal").classList.add("active");
+    }
+
+    function closeFamilyModal() {
+      document.getElementById("family-modal").classList.remove("active");
+    }
+
+    function renderFamilyMembers() {
+      const listEl = document.getElementById("family-members-list");
+      if (!listEl) return;
+      const members = appState.familyMembers || [];
+      listEl.innerHTML = members.map((m, idx) => `
+        <div class="item-card" style="margin-bottom:0; flex-direction:row; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--gold);">${escapeHtml(m.name)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(m.role)} • ${m.pin ? "🔒 PIN ativo" : "Sem PIN"}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-action gold" onclick="setFamilyMemberPin(${idx})">PIN</button>
+            ${idx > 0 ? `<button type="button" class="chip-action danger" onclick="removeFamilyMember(${idx})">✕</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function addFamilyMember() {
+      const nameEl = document.getElementById("family-new-name");
+      const levelEl = document.getElementById("family-new-level");
+      const pinEl = document.getElementById("family-new-pin");
+      const name = nameEl.value.trim();
+      if (!name) {
+        showToast("Informe o nome do membro.");
+        return;
+      }
+      if (!Array.isArray(appState.familyMembers)) appState.familyMembers = [];
+      appState.familyMembers.push({
+        name,
+        role: `Nível: ${levelEl.value}`,
+        pin: pinEl.value.replace(/\D/g, "").slice(0, 4)
+      });
+      nameEl.value = "";
+      pinEl.value = "";
+      await saveAllPersistence(appState);
+      renderFamilyMembers();
+      showToast(`Membro "${name}" adicionado!`);
+    }
+
+    async function setFamilyMemberPin(idx) {
+      const m = appState.familyMembers && appState.familyMembers[idx];
+      if (!m) return;
+      const novoPin = prompt(`Defina um PIN de 4 dígitos para ${m.name} (deixe vazio para remover):`, m.pin || "");
+      if (novoPin === null) return;
+      m.pin = novoPin.replace(/\D/g, "").slice(0, 4);
+      await saveAllPersistence(appState);
+      renderFamilyMembers();
+      showToast(m.pin ? `PIN salvo para ${m.name}!` : `PIN removido de ${m.name}.`);
+    }
+
+    async function removeFamilyMember(idx) {
+      if (idx <= 0 || !Array.isArray(appState.familyMembers)) return;
+      appState.familyMembers.splice(idx, 1);
+      await saveAllPersistence(appState);
+      renderFamilyMembers();
+      showToast("Membro removido.");
+    }
+
+    
+    function showComingSoon(title, copy) {
+      document.getElementById("coming-soon-title").textContent = title || "Função em breve";
+      document.getElementById("coming-soon-copy").textContent = copy || "Estamos preparando esta experiência para você. Em breve, ela estará disponível no My Feed Off Line.";
+      document.getElementById("coming-soon-modal").classList.add("active");
+    }
+
+    function closeComingSoonModal() {
+      document.getElementById("coming-soon-modal").classList.remove("active");
+    }
+
+    function scrollToMosaicUniverses() {
+      const grid = document.getElementById("mc-universes-grid");
+      if (grid) grid.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function escapeHtml(str) {
