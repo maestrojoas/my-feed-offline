@@ -1,0 +1,18 @@
+{
+  "app": "My Feed Off Line",
+  "latest_version": "3.1.0",
+  "current_terms_version": "1.0",
+  "release_notes": "Canal oficial de notificações da administração, controle de atualizações e gestão rápida de acervo.",
+  "messages": [
+    {
+      "id": "msg-v3-1-0-oficial",
+      "category": "updates",
+      "badge": "VERSÃO ATIVA",
+      "title": "Canal oficial de avisos ativo",
+      "body": "A partir desta versão, futuras atualizações, avisos prévios e novidades da administração aparecerão aqui na Coroa.",
+      "actionLabel": "Ver preferências",
+      "target": "prefs",
+      "termsVersion": "1.0"
+    }
+  ]
+}

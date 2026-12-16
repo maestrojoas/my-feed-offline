@@ -654,6 +654,79 @@
       transform: scale(0.92);
     }
 
+    /* COROA DUPLA COM INDICADOR DE NOTIFICAÇÃO */
+    .btn-crown-only {
+      position: relative;
+    }
+    .crown-notif-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #04130c;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--bg-deep);
+    }
+    .btn-crown-only.has-unread .crown-notif-dot {
+      display: inline-flex;
+    }
+
+    /* DESTAQUE TEMPORÁRIO AO REDIRECIONAR DA CAIXA DE MENSAGENS */
+    .inbox-target-highlight {
+      box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(232, 189, 103, 0.35) !important;
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* SELEÇÃO MÚLTIPLA POR TOQUE LONGO E LIMPEZA NO ACERVO (LUPA) */
+    .channel-video-row {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .channel-video-row.is-selected {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--emerald);
+    }
+    .acervo-batch-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--emerald);
+      font-size: 11.5px;
+    }
+    .acervo-batch-bar.active {
+      display: flex;
+    }
+    .acervo-clear-confirm {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-size: 11.5px;
+    }
+    .acervo-clear-confirm.active {
+      display: flex;
+    }
+
     /* FAIXA SUPERIOR HORIZONTAL DE REELS (SAI AO ARRASTAR P/ PRÓXIMO VÍDEO, VOLTA AO CLICAR NA CASINHA) */
     .reels-tray-wrapper {
       position: absolute;
@@ -1749,8 +1822,9 @@
         <button type="button" class="chip-action gold" id="filter-chip-btn" onclick="clearCategoryFilter()" style="display:none;">
           🌐 Todas
         </button>
-        <button type="button" class="btn-crown-only" onclick="openPackagesModal()" aria-label="Planos Plus, Família e Premium" title="Planos & Assinaturas">
+        <button type="button" class="btn-crown-only" id="btn-crown-packages" onclick="handleCrownButtonClick()" aria-label="Notificações e Planos" title="Notificações & Pacotes">
           👑
+          <span class="crown-notif-dot" id="crown-notif-badge">0</span>
         </button>
       </div>
     </header>
@@ -1926,6 +2000,20 @@
           <button type="button" class="chip-action" onclick="openActivationModal()">🔑 Meu ID / Ativar</button>
           <button type="button" class="chip-action gold" onclick="openFamilyModal()">👥 Família</button>
           <button type="button" class="chip-action gold" onclick="openPackagesModal()">👑 Pacotes</button>
+        </div>
+      </div>
+
+      <!-- NOTIFICAÇÕES & ATUALIZAÇÕES -->
+      <div class="item-card" id="card-profile-notifications" style="border-color: var(--emerald);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--emerald);">🔔 NOTIFICAÇÕES &amp; ATUALIZAÇÕES</div>
+            <div id="profile-inbox-summary" style="font-size:11px; color:var(--text-muted);">Versão v3.1.0 • Em dia</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-action gold" onclick="openInboxModal()">📥 Caixa</button>
+            <button type="button" class="chip-action" onclick="openNotifyPrefsModal()">⚙️ Preferências</button>
+          </div>
         </div>
       </div>
 
@@ -2376,6 +2464,77 @@
     </div>
   </div>
 
+  <!-- MODAL CAIXA DE MENSAGENS E ATUALIZAÇÕES -->
+  <div id="inbox-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--gold);">👑 COMUNICADOS &amp; ATUALIZAÇÕES</strong>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="chip-action gold" onclick="closeInboxModal(); openPackagesModal();">👑 Pacotes</button>
+          <button type="button" class="chip-action danger" onclick="closeInboxModal()">✕</button>
+        </div>
+      </div>
+
+      <div id="inbox-update-banner" style="display:none; flex-direction:column; gap:8px; padding:10px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid var(--emerald);">
+        <div style="font-size:12px; font-weight:800; color:var(--emerald);" id="inbox-update-title">Nova versão disponível</div>
+        <div style="font-size:11.5px; color:var(--text-main); line-height:1.4;" id="inbox-update-notes"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="chip-action gold" onclick="applyAppUpdateNow()">⚡ Atualizar agora</button>
+          <button type="button" class="chip-action" onclick="setAppUpdatePolicy('auto')">🔄 Deixar automático</button>
+          <button type="button" class="chip-action" onclick="deferAppUpdate()">⏳ Deixar para depois</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap;" id="inbox-filter-tabs">
+        <button type="button" class="chip-action gold" data-filter="all" onclick="setInboxFilter('all')">Todas</button>
+        <button type="button" class="chip-action" data-filter="updates" onclick="setInboxFilter('updates')">Atualizações</button>
+        <button type="button" class="chip-action" data-filter="promos" onclick="setInboxFilter('promos')">Pacotes &amp; Promoções</button>
+        <button type="button" class="chip-action" data-filter="terms" onclick="setInboxFilter('terms')">Termos</button>
+      </div>
+
+      <div id="inbox-messages-container" style="display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PREFERÊNCIAS DE NOTIFICAÇÃO, ATUALIZAÇÃO E TERMOS -->
+  <div id="notify-prefs-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
+        <strong style="font-size:13px; color:var(--emerald);">⚙️ PREFERÊNCIAS &amp; AUTORIZAÇÕES</strong>
+        <button type="button" class="chip-action danger" onclick="closeNotifyPrefsModal()">✕</button>
+      </div>
+
+      <div class="item-card" style="margin-bottom:0;">
+        <label style="font-size:11px; color:var(--gold); font-weight:800;">COMO ATUALIZAR O APLICATIVO</label>
+        <select id="modal-update-policy" class="form-control" onchange="setAppUpdatePolicy(this.value)">
+          <option value="notify">Avisar e perguntar antes de atualizar (Padrão)</option>
+          <option value="auto">Atualizar automaticamente quando houver versão nova</option>
+          <option value="manual">Manual (somente quando eu clicar em Atualizar)</option>
+        </select>
+      </div>
+
+      <div class="item-card" style="margin-bottom:0; gap:10px;">
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; cursor:pointer;">
+          <span>Avisos de novas versões e manutenção</span>
+          <input type="checkbox" id="modal-chk-updates" checked onchange="setUserConsent('allow_updates', this.checked)" />
+        </label>
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; cursor:pointer;">
+          <span>Receber ofertas de Pacotes &amp; Promoções</span>
+          <input type="checkbox" id="modal-chk-promos" onchange="setUserConsent('allow_promos', this.checked)" />
+        </label>
+      </div>
+
+      <div class="item-card" style="margin-bottom:0;">
+        <div style="font-size:11px; font-weight:800; color:var(--ekeep-blue-accent);">TERMOS DE SERVIÇO</div>
+        <div id="modal-terms-version-status" style="font-size:11.5px; color:var(--text-muted);">Versão vigente: 1.0</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="chip-action" onclick="closeNotifyPrefsModal(); openInstitutionalModal('terms')">📄 Ler Termos</button>
+          <button type="button" class="chip-action gold" id="btn-modal-accept-terms" onclick="acceptCurrentTermsVersion()">✅ Concordar com esta versão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const BUILD_CHANNEL = "direct";
     const STORAGE_PREFIX = "mfo";
@@ -2427,7 +2586,18 @@
       pendingVideos: [],
       familyMembers: [
         { name: "Maestro", role: "Titular", pin: "" }
-      ]
+      ],
+      userConsent: {
+        allow_updates: true,
+        allow_promos: false,
+        update_policy: "notify",
+        accepted_terms_version: "1.0",
+        current_terms_version: "1.0"
+      },
+      inboxMessages: [],
+      dismissedMessageIds: [],
+      remoteManifestCache: null,
+      deferredUpdateVersion: null
     };
 
     function selectAudienceType(type, btnEl) {
@@ -3390,6 +3560,7 @@
       renderCategories();
       populateCategorySelects();
       refreshCap3SummaryBadges();
+      initCrownAndRemoteManifest();
       await renderFeedSlides();
     }
 
@@ -4511,8 +4682,14 @@
       await renderFeedSlides();
     }
 
-    /* ACERVO POR CANAL / PERFIL (LUPA) */
+    /* ACERVO POR CANAL / PERFIL (LUPA) — LIMPAR TUDO & SELEÇÃO POR TOQUE LONGO */
     const openAcervoChannels = new Set();
+    const MAX_BATCH_DELETE_LIMIT = 50;
+    let videoSelectionChannelIdx = null;
+    const selectedVideoIdsForBatch = new Set();
+    let longPressVideoTimer = null;
+    let longPressTriggered = false;
+    let pendingClearChannelIdx = null;
 
     function toggleAcervoChannel(idx) {
       const box = document.getElementById(`acervo-ch-videos-${idx}`);
@@ -4520,7 +4697,131 @@
       const willOpen = box.style.display === "none";
       box.style.display = willOpen ? "flex" : "none";
       if (willOpen) openAcervoChannels.add(idx);
-      else openAcervoChannels.delete(idx);
+      else {
+        openAcervoChannels.delete(idx);
+        if (videoSelectionChannelIdx === idx) cancelVideoSelectionMode(false);
+        if (pendingClearChannelIdx === idx) pendingClearChannelIdx = null;
+      }
+    }
+
+    function handleVideoPointerDown(event, channelIdx, videoId) {
+      if (event.target.closest("button")) return;
+      longPressTriggered = false;
+      clearTimeout(longPressVideoTimer);
+      longPressVideoTimer = setTimeout(() => {
+        longPressTriggered = true;
+        enterVideoSelectionWithItem(channelIdx, videoId);
+      }, 480);
+    }
+
+    function handleVideoPointerUp() {
+      clearTimeout(longPressVideoTimer);
+    }
+
+    function handleVideoRowClick(event, channelIdx, videoId, prof) {
+      if (event.target.closest("button")) return;
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        return;
+      }
+      if (videoSelectionChannelIdx === channelIdx) {
+        toggleVideoSelection(videoId);
+        return;
+      }
+      playVideoInFeed(videoId, prof);
+    }
+
+    function enterVideoSelectionWithItem(channelIdx, videoId) {
+      if (videoSelectionChannelIdx !== channelIdx) {
+        selectedVideoIdsForBatch.clear();
+        videoSelectionChannelIdx = channelIdx;
+      }
+      pendingClearChannelIdx = null;
+      selectedVideoIdsForBatch.add(videoId);
+      renderAcervo();
+    }
+
+    function toggleVideoSelection(videoId) {
+      if (selectedVideoIdsForBatch.has(videoId)) {
+        selectedVideoIdsForBatch.delete(videoId);
+        if (selectedVideoIdsForBatch.size === 0) {
+          videoSelectionChannelIdx = null;
+        }
+      } else {
+        if (selectedVideoIdsForBatch.size >= MAX_BATCH_DELETE_LIMIT) {
+          showToast(`Limite de ${MAX_BATCH_DELETE_LIMIT} vídeos por lote.`);
+          return;
+        }
+        selectedVideoIdsForBatch.add(videoId);
+      }
+      renderAcervo();
+    }
+
+    function selectUpToBatchLimit(channelIdx) {
+      const prof = appState.profiles[channelIdx];
+      if (!prof) return;
+      const vids = appState.videosMeta.filter((v) => v.profile === prof);
+      videoSelectionChannelIdx = channelIdx;
+      selectedVideoIdsForBatch.clear();
+      vids.slice(0, MAX_BATCH_DELETE_LIMIT).forEach((v) => selectedVideoIdsForBatch.add(v.id));
+      renderAcervo();
+    }
+
+    function cancelVideoSelectionMode(shouldRender = true) {
+      videoSelectionChannelIdx = null;
+      selectedVideoIdsForBatch.clear();
+      if (shouldRender) renderAcervo();
+    }
+
+    async function deleteSelectedChannelVideos() {
+      if (selectedVideoIdsForBatch.size === 0) return;
+      const idsToDelete = new Set(selectedVideoIdsForBatch);
+      appState.videosMeta = appState.videosMeta.filter((v) => !idsToDelete.has(v.id));
+      if (Array.isArray(appState.markedIds)) {
+        appState.markedIds = appState.markedIds.filter((mId) => !idsToDelete.has(mId));
+      }
+      for (const id of idsToDelete) {
+        const stillUsed = appState.videosMeta.some((v) => v.id === id);
+        if (!stillUsed) await removeMediaBlob(id);
+      }
+      const total = idsToDelete.size;
+      cancelVideoSelectionMode(false);
+      await saveAllPersistence(appState);
+      showToast(`${total} vídeo(s) removido(s)!`);
+      renderAcervo();
+      await renderFeedSlides();
+    }
+
+    function promptClearAllChannelVideos(channelIdx) {
+      cancelVideoSelectionMode(false);
+      pendingClearChannelIdx = channelIdx;
+      openAcervoChannels.add(channelIdx);
+      renderAcervo();
+    }
+
+    function cancelClearAllConfirm() {
+      pendingClearChannelIdx = null;
+      renderAcervo();
+    }
+
+    async function confirmClearAllChannelVideos(channelIdx) {
+      const prof = appState.profiles[channelIdx];
+      if (!prof) return;
+      const channelVideos = appState.videosMeta.filter((v) => v.profile === prof);
+      const idsToRemove = new Set(channelVideos.map((v) => v.id));
+      appState.videosMeta = appState.videosMeta.filter((v) => v.profile !== prof);
+      if (Array.isArray(appState.markedIds)) {
+        appState.markedIds = appState.markedIds.filter((mId) => !idsToRemove.has(mId));
+      }
+      for (const id of idsToRemove) {
+        const stillUsed = appState.videosMeta.some((v) => v.id === id);
+        if (!stillUsed) await removeMediaBlob(id);
+      }
+      pendingClearChannelIdx = null;
+      await saveAllPersistence(appState);
+      showToast(`Canal "${prof}" limpo (${idsToRemove.size} vídeo(s))!`);
+      renderAcervo();
+      await renderFeedSlides();
     }
 
     function renderAcervo() {
@@ -4564,24 +4865,54 @@
         }
         const vidsInChannel = appState.videosMeta.filter((v) => v.profile === prof);
         const isOpen = openAcervoChannels.has(idx);
+        const isSelectingHere = videoSelectionChannelIdx === idx;
+        const isConfirmingClear = pendingClearChannelIdx === idx;
 
         const card = document.createElement("div");
         card.className = `item-card ${isActive ? "selected" : ""}`;
 
+        const batchControlsHtml = vidsInChannel.length === 0 ? "" : `
+          <div class="acervo-batch-bar ${isSelectingHere ? "active" : ""}">
+            <span><strong>${selectedVideoIdsForBatch.size}</strong>/${MAX_BATCH_DELETE_LIMIT} selecionado(s)</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="chip-action" onclick="selectUpToBatchLimit(${idx})">Até ${MAX_BATCH_DELETE_LIMIT}</button>
+              <button type="button" class="chip-action danger" onclick="deleteSelectedChannelVideos()">🗑️ Excluir</button>
+              <button type="button" class="chip-action" onclick="cancelVideoSelectionMode()">Cancelar</button>
+            </div>
+          </div>
+          <div class="acervo-clear-confirm ${isConfirmingClear ? "active" : ""}">
+            <span>Remover todos os <strong>${vidsInChannel.length}</strong> vídeo(s) deste canal?</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="chip-action danger" onclick="confirmClearAllChannelVideos(${idx})">Confirmar</button>
+              <button type="button" class="chip-action" onclick="cancelClearAllConfirm()">Cancelar</button>
+            </div>
+          </div>
+        `;
+
         const videosHtml = vidsInChannel.length === 0
           ? `<div style="font-size:11.5px; color:var(--text-muted); padding:6px 2px;">Nenhum vídeo neste canal ainda.</div>`
-          : vidsInChannel.map((vid) => `
-              <div class="channel-video-row" onclick="playVideoInFeed(${vid.id}, '${escapeAttr(prof)}')">
-                <div style="flex:1; min-width:0;">
-                  <div style="font-size:12.5px; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${isVideoMarked(vid.id) ? "🔖 " : ""}${escapeHtml(vid.title)}</div>
-                  <div style="font-size:10.5px; color:var(--text-muted);">📁 ${escapeHtml(vid.category)} • Notas: ${(vid.comments || []).length}</div>
+          : vidsInChannel.map((vid) => {
+              const isChecked = isSelectingHere && selectedVideoIdsForBatch.has(vid.id);
+              return `
+                <div class="channel-video-row ${isChecked ? "is-selected" : ""}"
+                     onpointerdown="handleVideoPointerDown(event, ${idx}, ${vid.id})"
+                     onpointerup="handleVideoPointerUp()"
+                     onpointercancel="handleVideoPointerUp()"
+                     onpointerleave="handleVideoPointerUp()"
+                     onclick="handleVideoRowClick(event, ${idx}, ${vid.id}, '${escapeAttr(prof)}')">
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:12.5px; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                      ${isSelectingHere ? (isChecked ? "☑️ " : "⬜ ") : ""}${isVideoMarked(vid.id) ? "🔖 " : ""}${escapeHtml(vid.title)}
+                    </div>
+                    <div style="font-size:10.5px; color:var(--text-muted);">📁 ${escapeHtml(vid.category)} • Notas: ${(vid.comments || []).length}</div>
+                  </div>
+                  <div style="display:flex; gap:5px;">
+                    <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(prof)}')">▶</button>
+                    <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
+                  </div>
                 </div>
-                <div style="display:flex; gap:5px;">
-                  <button type="button" class="chip-action" onclick="event.stopPropagation(); playVideoInFeed(${vid.id}, '${escapeAttr(prof)}')">▶</button>
-                  <button type="button" class="chip-action gold" onclick="event.stopPropagation(); openEditVideoModal(${vid.id})">✏️</button>
-                </div>
-              </div>
-            `).join("");
+              `;
+            }).join("");
 
         card.innerHTML = `
           <div style="display:flex; gap:8px; align-items:center;">
@@ -4594,10 +4925,12 @@
               <button type="button" class="chip-action" onclick="switchProfile('${escapeAttr(prof)}')">${isActive ? "▶ Rodando" : "Ativar & Rodar"}</button>
               <button type="button" class="chip-action gold" onclick="renameProfileFromAcervo(${idx})">Salvar Nome</button>
               <button type="button" class="chip-action" onclick="toggleAcervoChannel(${idx})">✏️ Vídeos (${vidsInChannel.length})</button>
+              ${vidsInChannel.length > 0 ? `<button type="button" class="chip-action danger" id="btn-clear-all-videos-${idx}" onclick="promptClearAllChannelVideos(${idx})">🧹 Limpar</button>` : ""}
               ${appState.profiles.length > 1 ? `<button type="button" class="chip-action danger" onclick="deleteProfile(${idx}); renderAcervo();">Excluir</button>` : ""}
             </div>
           </div>
           <div class="channel-videos-box" id="acervo-ch-videos-${idx}" style="display:${isOpen ? "flex" : "none"};">
+            ${batchControlsHtml}
             ${videosHtml}
           </div>
         `;
@@ -5939,6 +6272,327 @@
           </div>
         </div>
       `;
+    }
+
+    /* COROA DUPLA, ATUALIZAÇÕES REAIS VIA GITHUB & PREFERÊNCIAS */
+    let currentInboxFilter = "all";
+
+    function ensureUserConsentState() {
+      if (!appState.userConsent || typeof appState.userConsent !== "object") {
+        appState.userConsent = { ...DEFAULT_STATE.userConsent };
+      }
+      if (!Array.isArray(appState.inboxMessages)) appState.inboxMessages = [];
+      if (!Array.isArray(appState.dismissedMessageIds)) appState.dismissedMessageIds = [];
+      return appState.userConsent;
+    }
+
+    function compareSemver(a, b) {
+      const pa = String(a || "0.0.0").split(".").map((n) => parseInt(n, 10) || 0);
+      const pb = String(b || "0.0.0").split(".").map((n) => parseInt(n, 10) || 0);
+      for (let i = 0; i < 3; i++) {
+        if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+        if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+      }
+      return 0;
+    }
+
+    function hasAvailableRemoteUpdate() {
+      const manifest = appState.remoteManifestCache;
+      if (!manifest || !manifest.latest_version) return false;
+      return compareSemver(manifest.latest_version, APP_VERSION) > 0;
+    }
+
+    function getEligibleInboxMessages() {
+      const consent = ensureUserConsentState();
+      const dismissed = new Set(appState.dismissedMessageIds);
+      const list = [...appState.inboxMessages];
+
+      if (hasAvailableRemoteUpdate() && consent.allow_updates !== false) {
+        const latest = appState.remoteManifestCache.latest_version;
+        const updateMsgId = `sys-update-${latest}`;
+        if (!list.some((m) => m.id === updateMsgId)) {
+          list.unshift({
+            id: updateMsgId,
+            category: "updates",
+            badge: `NOVA VERSÃO v${latest}`,
+            title: `Atualização v${latest} disponível no GitHub`,
+            body: appState.remoteManifestCache.release_notes || "Uma nova versão oficial está pronta. Escolha atualizar agora, deixar automático ou deixar para depois.",
+            actionLabel: "Escolher modo de atualização",
+            target: "inbox-update"
+          });
+        }
+      }
+
+      if (consent.current_terms_version && consent.accepted_terms_version !== consent.current_terms_version) {
+        const termsMsgId = `sys-terms-${consent.current_terms_version}`;
+        if (!list.some((m) => m.id === termsMsgId)) {
+          list.unshift({
+            id: termsMsgId,
+            category: "terms",
+            badge: "TERMOS",
+            title: `Atualização dos Termos de Serviço (v${consent.current_terms_version})`,
+            body: "Revise e confirme sua concordância com a versão vigente dos Termos de Serviço.",
+            actionLabel: "Revisar e concordar",
+            target: "prefs"
+          });
+        }
+      }
+
+      return list.filter((msg) => {
+        if (!msg || dismissed.has(msg.id)) return false;
+        if (msg.category === "promos" && !consent.allow_promos) return false;
+        if (msg.category === "updates" && consent.allow_updates === false) return false;
+        return true;
+      });
+    }
+
+    function syncCrownAndConsentUI() {
+      const consent = ensureUserConsentState();
+      const eligible = getEligibleInboxMessages();
+      const unreadCount = eligible.length;
+
+      const crownBtn = document.getElementById("btn-crown-packages");
+      const crownBadge = document.getElementById("crown-notif-badge");
+      if (crownBtn && crownBadge) {
+        crownBtn.classList.toggle("has-unread", unreadCount > 0);
+        crownBadge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+        crownBtn.title = unreadCount > 0
+          ? `${unreadCount} comunicado(s) pendente(s)`
+          : "Planos & Assinaturas";
+      }
+
+      const summaryEl = document.getElementById("profile-inbox-summary");
+      if (summaryEl) {
+        const updatePending = hasAvailableRemoteUpdate();
+        summaryEl.textContent = updatePending
+          ? `Atualização v${appState.remoteManifestCache.latest_version} disponível • ${unreadCount} aviso(s)`
+          : `Versão v${APP_VERSION} • ${unreadCount > 0 ? unreadCount + " aviso(s)" : "Em dia"}`;
+      }
+
+      const chkUpdates = document.getElementById("modal-chk-updates");
+      const chkPromos = document.getElementById("modal-chk-promos");
+      const selPolicy = document.getElementById("modal-update-policy");
+      if (chkUpdates) chkUpdates.checked = consent.allow_updates !== false;
+      if (chkPromos) chkPromos.checked = Boolean(consent.allow_promos);
+      if (selPolicy) selPolicy.value = consent.update_policy || "notify";
+
+      const termsStatus = document.getElementById("modal-terms-version-status");
+      const acceptBtn = document.getElementById("btn-modal-accept-terms");
+      const isAccepted = consent.accepted_terms_version === consent.current_terms_version;
+      if (termsStatus) {
+        termsStatus.textContent = isAccepted
+          ? `Versão v${consent.current_terms_version} aceita.`
+          : `Versão v${consent.current_terms_version} aguardando aceite.`;
+      }
+      if (acceptBtn) {
+        acceptBtn.style.display = isAccepted ? "none" : "inline-flex";
+      }
+    }
+
+    function handleCrownButtonClick() {
+      const eligible = getEligibleInboxMessages();
+      if (eligible.length > 0) {
+        openInboxModal();
+      } else {
+        openPackagesModal();
+      }
+    }
+
+    function openInboxModal() {
+      setReelsTrayVisibility(false);
+      renderInboxMessages();
+      document.getElementById("inbox-modal").classList.add("active");
+    }
+
+    function closeInboxModal() {
+      document.getElementById("inbox-modal").classList.remove("active");
+    }
+
+    function setInboxFilter(filter) {
+      currentInboxFilter = filter || "all";
+      document.querySelectorAll("#inbox-filter-tabs button").forEach((btn) => {
+        btn.classList.toggle("gold", btn.dataset.filter === currentInboxFilter);
+      });
+      renderInboxMessages();
+    }
+
+    function renderInboxMessages() {
+      const banner = document.getElementById("inbox-update-banner");
+      if (banner) {
+        if (hasAvailableRemoteUpdate()) {
+          const m = appState.remoteManifestCache;
+          banner.style.display = "flex";
+          document.getElementById("inbox-update-title").textContent = `Nova versão v${m.latest_version} disponível (atual: v${APP_VERSION})`;
+          document.getElementById("inbox-update-notes").textContent = m.release_notes || "Escolha abaixo como deseja atualizar.";
+        } else {
+          banner.style.display = "none";
+        }
+      }
+
+      const container = document.getElementById("inbox-messages-container");
+      if (!container) return;
+      const eligible = getEligibleInboxMessages().filter((m) => currentInboxFilter === "all" || m.category === currentInboxFilter);
+
+      if (eligible.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:18px; font-size:12px; color:var(--text-muted);">Nenhum comunicado pendente nesta aba.</div>`;
+        return;
+      }
+
+      container.innerHTML = eligible.map((msg) => `
+        <div class="item-card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-size:10px; font-weight:800; color:var(--emerald);">${escapeHtml(msg.badge || "COMUNICADO")}</span>
+            <button type="button" class="chip-action" onclick="dismissInboxMessage('${escapeAttr(msg.id)}')">Marcar lida</button>
+          </div>
+          <div style="font-size:13px; font-weight:800; color:var(--gold);">${escapeHtml(msg.title)}</div>
+          <div style="font-size:11.5px; color:var(--text-main); line-height:1.4;">${escapeHtml(msg.body)}</div>
+          ${msg.actionLabel ? `
+            <div>
+              <button type="button" class="chip-action gold" onclick="handleInboxMessageClick('${escapeAttr(msg.id)}')">${escapeHtml(msg.actionLabel)}</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function dismissInboxMessage(msgId) {
+      ensureUserConsentState();
+      if (!appState.dismissedMessageIds.includes(msgId)) {
+        appState.dismissedMessageIds.push(msgId);
+      }
+      await saveAllPersistence(appState);
+      syncCrownAndConsentUI();
+      renderInboxMessages();
+    }
+
+    function highlightTargetElement(el) {
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("inbox-target-highlight");
+      setTimeout(() => el.classList.remove("inbox-target-highlight"), 2400);
+    }
+
+    async function handleInboxMessageClick(msgId) {
+      const msg = getEligibleInboxMessages().find((m) => m.id === msgId);
+      if (!msg) return;
+      await dismissInboxMessage(msgId);
+      if (msg.target === "packages") {
+        closeInboxModal();
+        openPackagesModal();
+      } else if (msg.target === "prefs") {
+        closeInboxModal();
+        openNotifyPrefsModal();
+      } else if (msg.target === "terms") {
+        closeInboxModal();
+        openInstitutionalModal("terms");
+      } else if (msg.target === "profiles") {
+        closeInboxModal();
+        navigateTo("profiles");
+        setTimeout(() => highlightTargetElement(document.getElementById("card-profile-notifications")), 120);
+      } else if (msg.target === "inbox-update") {
+        const banner = document.getElementById("inbox-update-banner");
+        if (banner) highlightTargetElement(banner);
+      }
+    }
+
+    function openNotifyPrefsModal() {
+      syncCrownAndConsentUI();
+      document.getElementById("notify-prefs-modal").classList.add("active");
+    }
+
+    function closeNotifyPrefsModal() {
+      document.getElementById("notify-prefs-modal").classList.remove("active");
+    }
+
+    async function setUserConsent(key, value) {
+      const consent = ensureUserConsentState();
+      consent[key] = Boolean(value);
+      await saveAllPersistence(appState);
+      syncCrownAndConsentUI();
+      showToast("Preferência salva!");
+    }
+
+    async function setAppUpdatePolicy(policy) {
+      const consent = ensureUserConsentState();
+      consent.update_policy = policy || "notify";
+      await saveAllPersistence(appState);
+      syncCrownAndConsentUI();
+      if (policy === "auto" && hasAvailableRemoteUpdate()) {
+        applyAppUpdateNow();
+        return;
+      }
+      showToast("Modo de atualização atualizado!");
+    }
+
+    async function acceptCurrentTermsVersion() {
+      const consent = ensureUserConsentState();
+      consent.accepted_terms_version = consent.current_terms_version;
+      await dismissInboxMessage(`sys-terms-${consent.current_terms_version}`);
+      syncCrownAndConsentUI();
+      showToast("Termos aceitos!");
+    }
+
+    async function deferAppUpdate() {
+      if (hasAvailableRemoteUpdate()) {
+        const latest = appState.remoteManifestCache.latest_version;
+        appState.deferredUpdateVersion = latest;
+        await dismissInboxMessage(`sys-update-${latest}`);
+      }
+      closeInboxModal();
+      showToast("Atualização adiada. Você pode atualizar quando quiser.");
+    }
+
+    async function applyAppUpdateNow() {
+      showToast("Aplicando nova versão do GitHub...");
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update()));
+        }
+      } catch (_) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", Date.now());
+      window.location.replace(url.toString());
+    }
+
+    async function checkRemoteUpdatesManifest() {
+      const consent = ensureUserConsentState();
+      if (!navigator.onLine) {
+        syncCrownAndConsentUI();
+        return;
+      }
+      try {
+        const res = await fetch(`./updates-manifest.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const manifest = await res.json();
+        if (!manifest || typeof manifest !== "object") return;
+
+        appState.remoteManifestCache = manifest;
+        if (manifest.current_terms_version) {
+          consent.current_terms_version = String(manifest.current_terms_version);
+        }
+        if (Array.isArray(manifest.messages)) {
+          appState.inboxMessages = manifest.messages;
+        }
+        await saveAllPersistence(appState);
+        syncCrownAndConsentUI();
+
+        if (hasAvailableRemoteUpdate() && consent.update_policy === "auto") {
+          applyAppUpdateNow();
+        }
+      } catch (_) {
+        syncCrownAndConsentUI();
+      }
+    }
+
+    function initCrownAndRemoteManifest() {
+      ensureUserConsentState();
+      syncCrownAndConsentUI();
+      checkRemoteUpdatesManifest();
     }
 
     function escapeHtml(str) {
