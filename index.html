@@ -1644,6 +1644,62 @@
       line-height: 1.5;
       color: var(--text-muted);
     }
+  
+    /* BANNER DE COOKIES EQUILIBRADO (LGPD) */
+    .cookie-banner {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 70px;
+      z-index: 950;
+      background: linear-gradient(180deg, var(--ekeep-blue-surface), var(--ekeep-blue-bg));
+      border: 1px solid var(--ekeep-blue-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .cookie-banner.active {
+      display: flex;
+    }
+    .cookie-banner-text {
+      font-size: 11.5px;
+      color: #dce9f8;
+      line-height: 1.45;
+    }
+    .cookie-banner-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .cookie-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--ekeep-blue-border);
+      background: rgba(11, 22, 40, 0.85);
+      color: #e6f1ff;
+    }
+    .cookie-btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #05130e;
+    }
+    .cookie-btn.gold {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .ekeep-tabs-row.three-cols {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
   </style>
 </head>
 <body data-theme="classic">
@@ -1726,7 +1782,11 @@
         <div class="ekeep-links-row">
           <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('about')">Sobre / Quem Somos</button>
           <span style="color:var(--ekeep-blue-border);">•</span>
-          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Serviço</button>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Uso</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('privacy')">Política de Privacidade</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openCookieBanner(true)">Cookies</button>
         </div>
 
         <div class="ekeep-channels-grid">
@@ -1737,6 +1797,9 @@
             💬 +55 99 8170-8409
           </a>
         </div>
+        <a class="ekeep-channel-btn" href="mailto:professorjoascruzdesousa@proton.me" style="width:100%;">
+          ✉️ professorjoascruzdesousa@proton.me
+        </a>
 
         <div class="official-copyright-footer">
           My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
@@ -1746,6 +1809,7 @@
   </section>
 
   <!-- MODAL INSTITUCIONAL -->
+  <!-- MODAL INSTITUCIONAL COMPLETO (SOBRE • TERMOS • PRIVACIDADE LGPD) -->
   <div id="institutional-modal" class="modal-overlay">
     <div class="modal-box ekeep-modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--ekeep-blue-border); padding-bottom:8px;">
@@ -1753,45 +1817,80 @@
         <button type="button" class="chip-action danger" onclick="closeInstitutionalModal()">✕</button>
       </div>
 
-      <div class="ekeep-tabs-row">
-        <button type="button" class="ekeep-tab-btn active" id="inst-tab-about" onclick="switchInstitutionalTab('about')">Sobre / Quem Somos</button>
-        <button type="button" class="ekeep-tab-btn" id="inst-tab-terms" onclick="switchInstitutionalTab('terms')">Termos de Serviço</button>
+      <div class="ekeep-tabs-row three-cols">
+        <button type="button" class="ekeep-tab-btn active" id="inst-tab-about" onclick="switchInstitutionalTab('about')">Sobre</button>
+        <button type="button" class="ekeep-tab-btn" id="inst-tab-terms" onclick="switchInstitutionalTab('terms')">Termos</button>
+        <button type="button" class="ekeep-tab-btn" id="inst-tab-privacy" onclick="switchInstitutionalTab('privacy')">Privacidade</button>
       </div>
 
       <div id="inst-content-about" style="display:flex; flex-direction:column; gap:8px;">
         <div class="ekeep-info-card">
           <h4>Alimentação de Conhecimento Sem Ruído</h4>
-          O <strong>My Feed Off Line</strong> nasceu para devolver o controle da atenção ao usuário. Aqui, "Off Line" significa sair do ruído, da manipulação algorítmica e das distrações externas — mantendo resiliência local total com ou sem conexão.
+          O <strong>My Feed Off Line</strong> nasceu para devolver o controle da atenção ao usuário. Aqui, "Off Line" significa invisibilidade ativa contra algoritmos, rastreamento e anúncios — mantendo o uso online possível e preservando resiliência local total.
         </div>
         <div class="ekeep-info-card">
           <h4>Para Indivíduos, Escolas, Organizações e Grupos</h4>
-          Projetado para pessoas que organizam seus próprios estudos, escolas que entregam conteúdos curados aos alunos com foco total, e organizações ou grupos que distribuem acervos próprios em uma experiência familiar e limpa.
+          Projetado para pessoas que organizam seus próprios estudos, escolas que entregam conteúdos curados aos alunos com foco total, e organizações ou grupos que distribuem acervos próprios em uma experiência limpa.
         </div>
       </div>
 
       <div id="inst-content-terms" style="display:none; flex-direction:column; gap:8px;">
         <div class="ekeep-info-card">
-          <h4>1. Soberania e Armazenamento Local</h4>
-          Os arquivos de mídia e metadados curados permanecem sob responsabilidade e posse do usuário ou da instituição titular no dispositivo local, com exportação leve via <strong>Playlist Mestre (.json)</strong> para backups e migrações.
+          <h4>1. Licenciamento e Ativação (MFO1…)</h4>
+          Os planos pagos (Mensal, Trimestral e Anual) são ativados por código assinado digitalmente (<strong>MFO1…</strong>) vinculado ao ID único do aparelho. O plano grátis permanece funcional com limite de até 30 vídeos para novas adições, sem perda dos arquivos já salvos.
         </div>
         <div class="ekeep-info-card">
-          <h4>2. Uso Individual e Institucional</h4>
-          O usuário, escola ou organização compromete-se a utilizar apenas acervos autorizados ou de uso legítimo. Serviços online futuros (autenticação, assinaturas e licenças) destinam-se exclusivamente à gestão de acesso sem rastreamento publicitário.
+          <h4>2. Links de Terceiros e Visualizador</h4>
+          Ao utilizar o Visualizador por link (Instagram, YouTube, TikTok ou web), o usuário reconhece que os conteúdos permanecem hospedados em plataformas externas sujeitas aos termos e políticas de cada provedor. A E-KEEP LABS não hospeda nem reivindica direitos sobre mídias de terceiros.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>3. Backup (.json) e Responsabilidade Local</h4>
+          A <strong>Playlist Mestre (.json)</strong> exporta apenas o mapa estrutural (perfis, categorias, títulos e metadados), <strong>sem incluir os arquivos de vídeo</strong>. Recomenda-se manter cópia de segurança dos arquivos originais no dispositivo ou armazenamento pessoal.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>4. Direito de Arrependimento (CDC — Art. 49)</h4>
+          Em compras realizadas online/à distância, é garantido o direito de arrependimento e reembolso integral no prazo de <strong>7 (sete) dias corridos</strong> a partir da confirmação do pagamento, pelos canais oficiais de suporte.
+        </div>
+      </div>
+
+      <div id="inst-content-privacy" style="display:none; flex-direction:column; gap:8px;">
+        <div class="ekeep-info-card">
+          <h4>1. Arquitetura Local-First (LGPD)</h4>
+          Seus vídeos, perfis, categorias, notas e marcações são armazenados exclusivamente no seu dispositivo (<strong>IndexedDB</strong> e <strong>localStorage</strong>). Não há envio de acervo para servidores externos nem perfilamento algorítmico.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>2. Dados de Uso e Cookies</h4>
+          Utilizamos apenas armazenamento técnico necessário ao funcionamento do app e às suas preferências. Você pode gerenciar essa escolha a qualquer momento pelo botão <strong>Cookies</strong> no rodapé.
+        </div>
+        <div class="ekeep-info-card">
+          <h4>3. Direitos do Titular e Canal de Privacidade</h4>
+          Para dúvidas, solicitação de arrependimento (7 dias) ou assuntos relacionados à LGPD, entre em contato diretamente com o controlador: <strong>professorjoascruzdesousa@proton.me</strong> ou WhatsApp <strong>+55 99 8170-8409</strong>.
         </div>
       </div>
 
       <div class="ekeep-channels-grid">
-        <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer">
-          📷 Instagram: @ekeeplabs
-        </a>
-        <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer">
-          💬 WhatsApp: +55 99 8170-8409
-        </a>
+        <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer">📷 @ekeeplabs</a>
+        <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer">💬 +55 99 8170-8409</a>
       </div>
+      <a class="ekeep-channel-btn" href="mailto:professorjoascruzdesousa@proton.me" style="width:100%;">
+        ✉️ professorjoascruzdesousa@proton.me
+      </a>
 
       <div class="official-copyright-footer" style="margin-top:2px;">
         My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
       </div>
+    </div>
+  </div>
+
+  <!-- BANNER DE COOKIES EQUILIBRADO -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Preferências de cookies e armazenamento">
+    <div class="cookie-banner-text">
+      <strong>🍪 Privacidade &amp; Cookies:</strong> Usamos armazenamento local estritamente necessário para manter seus perfis, temas e sessão offline sem rastreamento publicitário. Escolha sua preferência:
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="cookie-btn primary" onclick="saveCookiePreference('all')">Aceitar todos</button>
+      <button type="button" class="cookie-btn" onclick="saveCookiePreference('necessary')">Apenas necessários</button>
+      <button type="button" class="cookie-btn gold" onclick="openCookieConfigFromBanner()">Configurar</button>
     </div>
   </div>
 
@@ -2061,16 +2160,29 @@
         <div class="cap3-stat-row" id="cap3-profiles-summary"></div>
       </div>
 
-      <footer class="ekeep-institutional-box" style="margin-top:16px;">
+      <footer class="ekeep-institutional-box" aria-label="Informações institucionais E-KEEP LABS">
         <div class="ekeep-links-row">
           <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('about')">Sobre / Quem Somos</button>
           <span style="color:var(--ekeep-blue-border);">•</span>
-          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Serviço</button>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('terms')">Termos de Uso</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openInstitutionalModal('privacy')">Política de Privacidade</button>
+          <span style="color:var(--ekeep-blue-border);">•</span>
+          <button type="button" class="ekeep-text-link" onclick="openCookieBanner(true)">Cookies</button>
         </div>
+
         <div class="ekeep-channels-grid">
-          <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer">📷 @ekeeplabs</a>
-          <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer">💬 +55 99 8170-8409</a>
+          <a class="ekeep-channel-btn" href="https://instagram.com/ekeeplabs" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial @ekeeplabs">
+            📷 @ekeeplabs
+          </a>
+          <a class="ekeep-channel-btn" href="https://wa.me/559981708409" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp oficial +55 99 8170-8409">
+            💬 +55 99 8170-8409
+          </a>
         </div>
+        <a class="ekeep-channel-btn" href="mailto:professorjoascruzdesousa@proton.me" style="width:100%;">
+          ✉️ professorjoascruzdesousa@proton.me
+        </a>
+
         <div class="official-copyright-footer">
           My Feed Off Line — Um produto E-KEEP LABS | Propriedade de Joas Cruz de Sousa © 2026 Joas Cruz de Sousa — Todos os direitos reservados.
         </div>
@@ -2631,10 +2743,39 @@
 
     function switchInstitutionalTab(tab) {
       const isAbout = tab === "about";
+      const isTerms = tab === "terms";
+      const isPrivacy = tab === "privacy";
+
       document.getElementById("inst-tab-about").classList.toggle("active", isAbout);
-      document.getElementById("inst-tab-terms").classList.toggle("active", !isAbout);
+      document.getElementById("inst-tab-terms").classList.toggle("active", isTerms);
+      document.getElementById("inst-tab-privacy").classList.toggle("active", isPrivacy);
+
       document.getElementById("inst-content-about").style.display = isAbout ? "flex" : "none";
-      document.getElementById("inst-content-terms").style.display = isAbout ? "none" : "flex";
+      document.getElementById("inst-content-terms").style.display = isTerms ? "flex" : "none";
+      document.getElementById("inst-content-privacy").style.display = isPrivacy ? "flex" : "none";
+    }
+
+    const LS_COOKIE_PREF = STORAGE_PREFIX + "_cookie_pref";
+
+    function openCookieBanner(force = false) {
+      const banner = document.getElementById("cookie-banner");
+      if (!banner) return;
+      if (force || !lsGet(LS_COOKIE_PREF)) {
+        banner.classList.add("active");
+      }
+    }
+
+    function saveCookiePreference(level) {
+      lsSet(LS_COOKIE_PREF, level);
+      const banner = document.getElementById("cookie-banner");
+      if (banner) banner.classList.remove("active");
+      showToast(level === "all" ? "Preferências salvas: todos aceitos." : "Preferências salvas: apenas necessários.");
+    }
+
+    function openCookieConfigFromBanner() {
+      const banner = document.getElementById("cookie-banner");
+      if (banner) banner.classList.remove("active");
+      openNotifyPrefsModal();
     }
 
     function analyzeVideoName(rawName) {
@@ -3337,6 +3478,7 @@
         }
       }, 1200);
       setInterval(() => { touchLastSeen(); }, 300000);
+      openCookieBanner(false);
     });
 
     document.addEventListener("visibilitychange", () => {
